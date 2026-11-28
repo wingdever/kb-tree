@@ -35,7 +35,7 @@ name: "AI Agent Development Tutorials"
 
 ## 教程清单
 
-逐条清单在 `tutorials.list.csv`，一行一个教程，列为 `name, group, source, url, note`。正文只保留分类与选择判断，增删教程时直接改表，不再改 Markdown 表格。
+逐条清单在 `tutorials.list.csv`，一行一个教程，列为 `name, group, source, url, note, size`。正文只保留分类与选择判断，增删教程时直接改表，不再改 Markdown 表格。
 
 | 列 | 填什么 |
 |---|---|
@@ -44,6 +44,9 @@ name: "AI Agent Development Tutorials"
 | `source` | 提供方：公司、社区、作者或课程平台 |
 | `url` | 教程直达链接，必须是 `http` 或 `https` |
 | `note` | 一句话说明“学完能做出什么”，不写营销话术 |
+| `size` | 预估体积，带计量对象：网页、仓库、PDF、视频 |
+
+`size` 是估算，不是下载承诺：网页只算页面主体，仓库按平台显示体积，视频课程写“视频，估”，成书 PDF 才附页数。它只用来判断“要下多大、值不值得离线存”，不替代 `note` 里的学习目标。
 
 五个分组的口径：
 

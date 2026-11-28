@@ -102,13 +102,14 @@ description: 按树状知识树规范构建/扩展离线学习资料库（如 ag
 
 每个节点目录可放一份 `<节点名>.list.csv`，承载本节点里**可枚举的条目**（教程、工具、厂商、API、论文、产品等），一行一个，像填表一样维护。它是 C 层附属文件，不是知识节点，不套四字段 front matter；缺失合法。
 
-表头固定为 `name,group,source,url,note`：
+表头为 `name,group,source,url,note`，需要标体积时用 `name,group,source,url,note,size`：
 
 - `name`：条目名称，同一文件内唯一。
 - `group`：本页定义的分组，通常三到六组。
 - `source`：提供方/作者/维护方。
 - `url`：直达链接，必须 `http://` 或 `https://`。
 - `note`：一句话说明，可留空。
+- `size`：可选，预估体积，带计量对象，如 `≈98 MB（PDF，720 页）`；是估算不是精确承诺。
 
 正文只保留定义、分类、选择判断与常见坑，不再重复整张表；清单负责“有哪些、在哪、是什么”。条目增删直接改 CSV，不改 Markdown 表格。
 
@@ -212,5 +213,5 @@ name: "English Full Name"
 - [ ] `questions.jsonl`（若有）每行可解析、字段齐全，`section` 与同级同名 md 的 H2/H3 标题逐字一致。
 - [ ] `object.json`（若有）三轴取值在枚举内，一个节点一个三元组，`canonical` 与 md 所述对象一致。
 - [ ] 每个节点都有 `links.csv`，表头为 `term,target`；单个词或词形组至少一个词形能在正文找到，目标节点存在且不是自己。
-- [ ] 清单型节点若有 `<节点名>.list.csv`，表头为 `name,group,source,url,note`，一行一个条目，`name` 不重复，`url` 为 http(s)。
+- [ ] 清单型节点若有 `<节点名>.list.csv`，表头为 `name,group,source,url,note` 或 `name,group,source,url,note,size`，一行一个条目，`name` 不重复，`url` 为 http(s)，`size` 带计量对象且标明为估算。
 - [ ] 同一问题全树只有一个 `primary`，每条 `perspective` 都有 `owner` 且路径存在。

@@ -370,6 +370,8 @@ OBJ_ENUM = {
 }
 
 LIST_HEADER = ("name", "group", "source", "url", "note")
+LIST_HEADER_WITH_SIZE = LIST_HEADER + ("size",)
+LIST_HEADERS = (LIST_HEADER, LIST_HEADER_WITH_SIZE)
 
 
 def check_lists(root):
@@ -386,21 +388,25 @@ def check_lists(root):
                 reader = csv.reader(f)
                 header = next(reader, None)
                 if not header:
-                    err(fp, "空文件，缺表头 name,group,source,url,note")
+                    err(fp, "空文件，缺表头 name,group,source,url,note[,size]")
                     continue
                 header[0] = header[0].lstrip("\ufeff")
-                if [x.strip() for x in header] != list(LIST_HEADER):
-                    err(fp, f"表头应为 {','.join(LIST_HEADER)}，实际为 {header}")
+                header = [x.strip() for x in header]
+                if tuple(header) not in LIST_HEADERS:
+                    err(fp, "表头应为 name,group,source,url,note 或 name,group,source,url,note,size，实际为 " + ",".join(header))
                     continue
+                expected_cols = len(header)
+                has_size = expected_cols == 6
                 seen = set()
                 for lineno, row in enumerate(reader, 2):
                     if not row or all(not x.strip() for x in row):
                         continue
                     total += 1
-                    if len(row) != 5:
-                        err(fp, f"应为 5 列，实际 {len(row)} 列", lineno)
+                    if len(row) != expected_cols:
+                        err(fp, f"应为 {expected_cols} 列，实际 {len(row)} 列", lineno)
                         continue
-                    name, group, source, url, note = [x.strip() for x in row]
+                    name, group, source, url, note = [x.strip() for x in row[:5]]
+                    size = row[5].strip() if has_size else ""
                     for key, val in (("name", name), ("group", group), ("source", source), ("url", url)):
                         if not val:
                             err(fp, f"{key} 不能为空", lineno)

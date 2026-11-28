@@ -12,8 +12,10 @@
 ## 文件形态
 
 - 文件名固定为 `<节点目录名>.list.csv`，放在该节点目录下。例如节点目录 `tutorials/` 对应 `tutorials.list.csv`。
-- UTF-8，首行必须是表头：
+- UTF-8，首行必须是表头，二选一：
   `name,group,source,url,note`
+  `name,group,source,url,note,size`
+- `size` 是可选列。需要让人判断“这份资料要下多大、占多少空间”时加上；纯入口清单可以不加。同一文件一旦加列，所有数据行都要补齐该列（可留空）。
 - 每行一个条目，字段用英文逗号分隔；字段含逗号、双引号或换行时按 RFC 4180 加双引号转义。
 - 它是 C 层附属文件，不是知识节点，不套四字段 front matter，不计入“目录 + 同名 md”自检；缺失合法。
 
@@ -26,6 +28,9 @@
 | `source` | 是 | 提供方：公司、社区、作者、课程平台或维护方 |
 | `url` | 是 | 直达链接，必须以 `http://` 或 `https://` 开头；不写搜索结果页、短链或需登录的地址 |
 | `note` | 否 | 一句话说明“它是什么/学完能做什么”，不写营销话术；可留空 |
+| `size` | 否 | 预估体积，带计量对象，如 `≈98 MB（PDF，720 页）`、`≈130 MB（仓库）`、`≈0.2 MB（网页）`；是估算不是承诺，不写精确到字节的假数字 |
+
+`size` 只回答“大概多大”，不要塞页数、时长、难度、评分等别的东西；页数只能作为 PDF/书的括号说明。仓库体积按平台显示的仓库大小估算，网页按页面主体体积估算，视频课程写“视频，估”。
 
 `group` 不是自由标签堆场。一个节点内的分组应当能回答“读者按什么分类找条目”，通常三到六组；分组定义写进 Markdown 正文，CSV 只填组名。
 
@@ -41,9 +46,9 @@
 ## 示例
 
 ```csv
-name,group,source,url,note
-OpenAI Agents SDK — Python Quickstart,官方快速入门,OpenAI,https://openai.github.io/openai-agents-python/quickstart/,第一个文本 Agent 与工具循环
-LangGraph — Introduction,框架教程,LangChain Academy,https://academy.langchain.com/courses/intro-to-langgraph,状态图、记忆与 human-in-the-loop
+name,group,source,url,note,size
+OpenAI Agents SDK — Python Quickstart,官方快速入门,OpenAI,https://openai.github.io/openai-agents-python/quickstart/,第一个文本 Agent 与工具循环,≈0.1 MB（网页）
+LangGraph — Introduction,框架教程,LangChain Academy,https://academy.langchain.com/courses/intro-to-langgraph,状态图、记忆与 human-in-the-loop,≈0.5 MB（网页）；视频另计
 ```
 
 正文对应写法：
@@ -61,16 +66,20 @@ LangGraph — Introduction,框架教程,LangChain Academy,https://academy.langch
 ```python
 import csv, glob, os
 
-HEADER = ['name', 'group', 'source', 'url', 'note']
+HEADERS = (
+    ['name', 'group', 'source', 'url', 'note'],
+    ['name', 'group', 'source', 'url', 'note', 'size'],
+)
 for fp in sorted(glob.glob('**/*.list.csv', recursive=True)):
     d = os.path.dirname(fp)
     assert os.path.basename(fp) == os.path.basename(d) + '.list.csv', fp
     rows = list(csv.reader(open(fp, encoding='utf-8')))
-    assert rows and rows[0] == HEADER, fp
+    assert rows and rows[0] in HEADERS, fp
+    ncols = len(rows[0])
     names = set()
     for i, row in enumerate(rows[1:], 2):
-        assert len(row) == 5, (fp, i)
-        name, group, source, url, note = [x.strip() for x in row]
+        assert len(row) == ncols, (fp, i)
+        name, group, source, url, note = [x.strip() for x in row[:5]]
         assert name and group and source and url, (fp, i)
         assert url.startswith(('http://', 'https://')), (fp, i)
         assert name not in names, (fp, i, 'duplicate name')
