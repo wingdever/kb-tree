@@ -1,0 +1,3 @@
+{"q": "CMake 的 configure 和 build 两个阶段分别做什么？", "section": "配置与生成"}
+{"q": "为什么 target_* 比全局 include_directories 更适合现代 CMake？", "section": "目标模型"}
+{"q": "用 file(GLOB) 收集源文件为什么会漏编新增文件？", "section": "常见错误"}

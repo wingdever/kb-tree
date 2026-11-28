@@ -6,7 +6,7 @@
 
 - `trees/<树名>/` — 一棵知识树，树内只放知识文档，不放规则文档；每棵树自足，互不依赖。
 - `skills/` — 可直接加载的 agent 技能，属工具目录。
-- `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查），连同使用说明一起纳入版本管理；凭证放仓库外。
+- `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛），连同使用说明一起纳入版本管理；凭证放仓库外。
 
 ## 组织规则
 

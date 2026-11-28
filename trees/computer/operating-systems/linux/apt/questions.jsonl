@@ -1,0 +1,3 @@
+{"q": "apt update 和 apt upgrade 分别做什么？", "section": "常用操作"}
+{"q": "为什么 apt-key 被弃用，第三方源应该怎么配密钥？", "section": "软件源与索引"}
+{"q": "apt upgrade 和 full-upgrade 的风险差别在哪？", "section": "软件源与索引"}
