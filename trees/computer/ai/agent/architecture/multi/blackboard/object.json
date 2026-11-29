@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Blackboard Pattern",
+  "volatility": "medium",
+  "verify": "经典黑板系统文献与近年 LLM 多 Agent 实验"
+}
