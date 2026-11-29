@@ -1,0 +1,3 @@
+{"q": "MicroPython 上电后执行哪些文件？", "section": "启动与文件"}
+{"q": "MicroPython 的 REPL 快捷键能做什么？", "section": "启动与文件"}
+{"q": "MicroPython 为什么不适合硬实时微秒级时序？", "section": "边界"}

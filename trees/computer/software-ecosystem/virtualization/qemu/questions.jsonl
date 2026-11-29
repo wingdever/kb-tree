@@ -1,0 +1,3 @@
+{"q": "QEMU 的 TCG 和 KVM 模式分别适合什么？", "section": "运行模式"}
+{"q": "qcow2 和 raw 镜像各有什么代价？", "section": "设备与存储"}
+{"q": "QEMU 快照能当备份用吗？", "section": "边界"}

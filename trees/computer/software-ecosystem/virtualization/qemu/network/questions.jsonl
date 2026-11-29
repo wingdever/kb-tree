@@ -1,0 +1,3 @@
+{"q": "QEMU 的 user 模式为什么 ping 不通但 TCP 可用？", "section": "常见模式"}
+{"q": "tap 和 bridge 模式需要什么权限与配置？", "section": "常见模式"}
+{"q": "Guest 服务端口转发不生效，先查什么？", "section": "排查"}
