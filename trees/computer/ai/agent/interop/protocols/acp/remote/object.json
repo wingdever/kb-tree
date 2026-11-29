@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACP Remote Transport",
+  "volatility": "high",
+  "verify": "ACP 传输规范、RFD 与实现文档"
+}

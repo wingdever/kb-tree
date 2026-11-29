@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Agent Ecosystem",
+  "volatility": "high",
+  "verify": "厂商公开资料、协议注册表与标准组织公告"
+}

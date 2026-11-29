@@ -1,0 +1,8 @@
+{"q":"ACP 远程传输现在的标准状态是什么","section":"标准现状：stdio 是唯一正式传输","aliases":["ACP 有正式远程传输吗","ACP 远程是标准还是厂商实现"]}
+{"q":"ACP 远程有哪几种拓扑","section":"三种远程拓扑","aliases":["ACP 远程可以怎么连","ACP 远程用 SSH 还是 WebSocket"]}
+{"q":"手机连服务器上的 ACP Agent 需要什么桥","section":"一条可落地的链路","aliases":["手机怎么远程连 ACP Agent","安卓连服务器 CodeBuddy 怎么搭"]}
+{"q":"安卓上有哪些 ACP 客户端","section":"移动端：已经有客户端，但兼容性要挑","aliases":["Android ACP 客户端有哪些","手机端能跑 ACP 吗"]}
+{"q":"ACP 远程桥要处理哪些事情","section":"桥到底要做什么","aliases":["ACP 远程桥的职责是什么"]}
+{"q":"ACP 远程有哪些安全风险","section":"安全边界：桥比 Agent 更危险","aliases":["远程 ACP 怎么保证安全"]}
+{"q":"ACP 远程断线后任务会怎样","section":"常见失败模式","aliases":["ACP 断线重连会重复执行吗"]}
+{"q":"CodeBuddy 怎么从手机远程连","section":"一条可落地的链路","aliases":["手机用 CodeBuddy 的 ACP 怎么接"]}

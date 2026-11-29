@@ -1,3 +1,4 @@
 term,target
 协议,trees/computer/ai/agent/interop/protocols
 Agent,trees/computer/ai/agent
+远程传输,trees/computer/ai/agent/interop/protocols/acp/remote
