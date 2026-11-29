@@ -1,0 +1,6 @@
+term,target
+知识库,trees/computer/ai/rag/knowledge-base
+向量数据库,trees/computer/ai/rag/vdb
+BM25,trees/computer/ai/rag/retrieval/recall
+RRF,trees/computer/ai/rag/retrieval/fusion
+重排,trees/computer/ai/rag/retrieval/rerank

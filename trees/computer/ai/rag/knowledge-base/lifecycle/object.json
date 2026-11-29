@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "知识库生命周期",
+  "volatility": "medium",
+  "verify": "知识管理标准与项目内构建记录"
+}

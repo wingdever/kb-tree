@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "知识库",
+  "volatility": "medium",
+  "verify": "知识管理标准、RAG 综述与项目内索引记录"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "知识建模",
+  "volatility": "low",
+  "verify": "知识组织标准与领域本体文档"
+}

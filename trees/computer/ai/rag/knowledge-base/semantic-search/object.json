@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "知识库语义检索",
+  "volatility": "medium",
+  "verify": "检索评测与向量索引实现记录"
+}

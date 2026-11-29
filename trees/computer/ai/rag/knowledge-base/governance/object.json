@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "知识库治理",
+  "volatility": "low",
+  "verify": "知识管理与隐私治理标准"
+}
