@@ -1,0 +1,3 @@
+{"q": "PyTorch 的动态图在调试上有什么优势？", "section": "定义"}
+{"q": "训练循环里 zero_grad 为什么不能省？", "section": "训练循环"}
+{"q": "保存 state_dict 和保存整个模型有什么区别？", "section": "训练循环"}

@@ -1,0 +1,3 @@
+{"q": "MCU 的 Flash 和 SRAM 分别放什么？", "section": "类型"}
+{"q": ".data 和 .bss 段在启动时怎么处理？", "section": "地址与链接"}
+{"q": "为什么频繁写 Flash 参数会损坏？", "section": "寿命与掉电"}
