@@ -1,0 +1,27 @@
+name,group,source,url,note
+飞书知识库,国内企业知识库,飞书,https://www.feishu.cn/product/wiki,页面树与精细权限 适合飞书办公体系
+腾讯乐享,国内企业知识库,腾讯,https://www.tencentcloud.com/zh/products/lexiang,企微生态 AI 问答与 Agent 适合中大型企业
+语雀,国内企业知识库,蚂蚁集团,https://www.yuque.com/,文档与目录一体的轻量知识库 编辑器体验强
+钉钉知识库,国内企业知识库,钉钉,https://help.dingtalk.io/docs/knowledge-base/about,钉钉文档内的组织级知识库 适合钉钉深度用户
+WPS 365 知识库,国内企业知识库,金山办公,https://365.wps.cn/,文档集中管理 检索与版本权限 适合 Office 存量
+Confluence,国际 Wiki/Workspace,Atlassian,https://www.atlassian.com/software/confluence,Spaces 与 Pages 结构 与 Jira 深度集成
+Notion,国际 Wiki/Workspace,Notion Labs,https://www.notion.com/,块与数据库组合灵活 适合初创和一体化协作
+SharePoint,国际 Wiki/Workspace,Microsoft,https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration,M365 文档库与企业 Wiki 基座 独立 KB 页面仍为预览
+Slab,国际 Wiki/Workspace,Slab,https://slab.com/,轻量干净的内部 Wiki 适合中小团队
+Nuclino,国际 Wiki/Workspace,Nuclino,https://www.nuclino.com/,上手快的轻协作 Wiki 适合小团队和项目库
+Tettra,国际 Wiki/Workspace,Tettra,https://tettra.com/,Slack 优先的内部知识库 适合聊天工作流
+Document360,客服与对外文档,Document360,https://document360.com/,结构化对外帮助中心 搜索分类和分析较完整
+Helpjuice,客服与对外文档,Helpjuice,https://helpjuice.com/,独立知识库 强调定制与分析 适合客服 FAQ
+Zendesk Guide,客服与对外文档,Zendesk,https://www.zendesk.com/service/help-center/,与 Zendesk 客服套件原生集成
+GitBook,客服与对外文档,GitBook,https://www.gitbook.com/,产品文档与 API 参考 AI 原生并支持 MCP
+Help Scout Docs,客服与对外文档,Help Scout,https://www.helpscout.com/,轻量帮助中心 适合中小客服团队
+Glean,AI 企业搜索/知识助手,Glean,https://www.glean.com/,连接多企业系统 权限感知搜索与 AI 助手
+Guru,AI 企业搜索/知识助手,Guru,https://www.getguru.com/,知识卡片加专家验证 适合客服销售和 HR
+Microsoft 365 Copilot,AI 企业搜索/知识助手,Microsoft,https://www.microsoft.com/en-us/microsoft-365/copilot,在 M365 内调用邮件文档和会议知识
+Atlassian Rovo,AI 企业搜索/知识助手,Atlassian,https://www.atlassian.com/software/rovo,面向 Confluence 和 Jira 的 AI 搜索与智能体
+BookStack,开源/自建,BookStack,https://www.bookstackapp.com/,MIT 许可 层级简单的内部 SOP 与手册
+Wiki.js,开源/自建,Requarks,https://js.wiki/,Node 与 PostgreSQL 现代界面 支持 Git 同步
+Outline,开源/自建,Outline,https://www.getoutline.com/,Notion 风格实时协作 注意 BSL 许可
+MediaWiki,开源/自建,Wikimedia Foundation,https://www.mediawiki.org/,Wikipedia 同款 适合大规模百科型知识库
+DokuWiki,开源/自建,DokuWiki,https://www.dokuwiki.org/,纯文件存储 无需数据库 适合小团队
+XWiki,开源/自建,XWiki SAS,https://www.xwiki.org/,企业权限与结构化数据 扩展能力强
