@@ -13,7 +13,7 @@ Agent 已成形为一个软件品类：有厂商、有运行时、有协议栈�
 
 | 类别 | 代表 | 形态 |
 |---|---|---|
-| 编码 Agent | Claude Code、OpenAI Codex、Cursor、Cline、OpenCode、Gemini CLI、Qoder CN、CodeBuddy | IDE 插件 / CLI / 云任务；事实上的主战场 |
+| 编码 Agent | Claude Code、OpenAI Codex、Cursor、Cline、OpenCode、Gemini CLI、Qoder CN、CodeBody（原 CodeBuddy） | IDE 插件 / CLI / 云任务；事实上的主战场 |
 | 通用 Agent | ChatGPT Work、Claude Cowork、Gemini 的 agent 模式 | 跨文件、桌面与云应用完成交付物 |
 | 知识 Agent | 腾讯 ima | AI 知识库 App |
 | 渠道型 | OpenClaw、Hermes、nanobot | 常驻 + 消息渠道（29+ 渠道、 skills、持久会话） |

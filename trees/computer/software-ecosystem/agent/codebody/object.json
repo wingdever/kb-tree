@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "particular",
+  "canonical": "CodeBody（腾讯代码智能体）",
+  "volatility": "high",
+  "verify": "官方文档与版本发布"
+}

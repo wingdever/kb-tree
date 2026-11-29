@@ -1,0 +1,11 @@
+{"q":"CodeBody 和普通 IDE 插件有什么区别","section":"为什么需要“体”这个概念","aliases":["CodeBody 为什么叫执行体","CodeBody 只是编辑器插件吗"]}
+{"q":"为什么说 CodeBody 的第一外部接口是 API","section":"外部通信：第一接口是 API","aliases":["CodeBody 为什么不靠人手工操作","CodeBody 怎么被外部程序调用"]}
+{"q":"CodeBody 的 REST 和 ACP 两套接口分别适合什么场景","section":"外部通信：第一接口是 API","aliases":["CodeBody REST API 和 ACP 有什么区别"]}
+{"q":"提交 CodeBody 任务后怎么拿到执行结果","section":"一次调用的完整链路","aliases":["CodeBody 任务提交后怎么收结果","CodeBody 的 runId 怎么用"]}
+{"q":"CodeBody 任务一直不结束是什么原因","section":"状态机：blocked 才是关键","aliases":["CodeBody 任务卡住不动","CodeBody 为什么停在 blocked"]}
+{"q":"CodeBody 的 blocked 状态应该怎么处理","section":"状态机：blocked 才是关键","aliases":["CodeBody 等待审批时 API 怎么回复"]}
+{"q":"驱动 CodeBody 应该选 REST、SDK 还是 ACP","section":"三种外部驱动","aliases":["CodeBody 的几种接入方式怎么选"]}
+{"q":"为什么用 API 驱动 Agent 比人手工操作更好","section":"为什么 API 优于人手操作","aliases":["API 化 Agent 的优势和代价"]}
+{"q":"CodeBody 的 API 认证需要带哪些请求头","section":"认证与权限：API 越大，门越要窄","aliases":["CodeBody API 怎么鉴权","CodeBody 的 X-CodeBuddy-Request 是什么"]}
+{"q":"多个 CodeBody 任务并发改同一个仓库怎么办","section":"会话、并发与幂等","aliases":["CodeBody 并发任务怎么隔离工作区"]}
+{"q":"CodeBody 的 API 重试会不会导致任务重复执行","section":"会话、并发与幂等","aliases":["CodeBody 提交任务怎么保证幂等"]}
