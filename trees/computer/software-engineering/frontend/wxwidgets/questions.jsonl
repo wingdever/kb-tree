@@ -1,0 +1,4 @@
+{"q": "wxStaticBitmap 适合显示大图吗？", "section": "wxStaticBitmap 的定位", "aliases": ["wxStaticBitmap 显示大图片", "wxStaticBitmap 和 wxPanel 怎么选"]}
+{"q": "wxImage 和 wxBitmap 有什么区别？", "section": "图像对象：wxImage 与 wxBitmap", "aliases": ["wxBitmap 怎么转 wxImage", "wxImage 能直接绘制吗"]}
+{"q": "wxWidgets 怎么播放 GIF 动画？", "section": "GIF 动画", "aliases": ["wxGIFDecoder 怎么用", "wxWidgets GIF 逐帧播放"]}
+{"q": "wxWidgets 加载 PNG 失败怎么办？", "section": "图像格式与初始化", "aliases": ["wxImage LoadFile 返回 false", "wxInitAllImageHandlers 作用"]}

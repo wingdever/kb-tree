@@ -39,6 +39,35 @@ Docker 官方定义容器为「计算机上的一个普通进程，例如 Node.j
 
 Docker 的镜像和运行时遵守 OCI 规范，因此镜像能被其他符合 OCI 的工具消费；运行时链路是镜像经解包成为 bundle，再由底层运行时创建进程。生产规模的多节点部署通常由 Kubernetes 等编排平台接管，Docker 更多承担**构建镜像与本地/单机运行**的角色；Kubernetes 通过 CRI 调用容器运行时，而非直接调用 dockerd。
 
+## 安装与权限边界
+
+Docker Engine 的安装应以官方仓库或发行版包为准。不同发行版的包名、版本和仓库配置不同，旧教程里的固定版本号、第三方镜像地址不能直接照抄；生产环境应固定版本并记录来源。
+
+**rootless 与 docker 组是两种不同边界：**
+
+- 把用户加入 `docker` 组，等于让该用户获得管理 Docker 的权限。Docker 守护进程通常以 root 运行，能挂载宿主机目录、修改网络与内核参数，因此这个权限实际上接近 root，不适合多用户共享机器。
+- rootless 模式让 Docker 守护进程和容器都以普通用户身份运行，借助 user namespace 隔离。它需要 `newuidmap`/`newgidmap` 和 `/etc/subuid`、`/etc/subgid` 中足够的从属 UID/GID；安装后可用 `dockerd-rootless-setuptool.sh install` 配置用户级服务，再用 `systemctl --user` 管理。
+- 要让 rootless 服务在用户未登录时也启动，需要 `loginctl enable-linger <user>`。rootless 的隔离强度仍低于虚拟机，不能替代对不可信镜像的审查。
+
+**registry mirror 与内核参数：**
+
+- `registry-mirrors` 配在 `/etc/docker/daemon.json`，只应使用可信镜像源；改完需要重启 Docker 守护进程。第三方镜像站可能缓存过期或被篡改，不能当作官方 registry 的等价替代。
+- `vm.max_map_count` 是部分工作负载的要求，例如 Elasticsearch 需要较高的映射计数；它不是所有容器的通用前提，不应无条件写进每台机器的初始化脚本。
+- Docker Compose 优先使用官方插件形态 `docker compose`；单独下载二进制适合特殊环境，但要固定版本并校验来源。
+
+## 常用清理
+
+```bash
+docker ps -a                 # 查看所有容器，包括已停止的
+docker stop <container>      # 停止运行中的容器
+docker rm <container>        # 删除容器
+docker image prune           # 删除悬空镜像
+docker image prune -a        # 删除未被容器使用的镜像
+docker rmi <image>           # 删除指定镜像
+```
+
+容器和镜像是两层对象：`docker rm` 删除容器实例，`docker rmi` 删除镜像；先删容器再删镜像，否则镜像会被容器引用。`docker image prune -a` 会清掉所有未被使用的镜像，执行前要确认没有离线镜像或回滚版本依赖它。
+
 ## 常见失败模式
 
 - 把容器当轻量 VM：在容器里跑多个进程、装 SSH、原地改配置。
@@ -51,3 +80,5 @@ Docker 的镜像和运行时遵守 OCI 规范，因此镜像能被其他符合 O
 ## 参考资料
 
 - Docker 文档：https://docs.docker.com
+- Docker Rootless 模式：https://docs.docker.com/engine/security/rootless/
+- Docker Compose 安装：https://docs.docker.com/compose/install/

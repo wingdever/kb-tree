@@ -1,3 +1,5 @@
 {"q": "systemctl enable 和 start 有什么区别？", "section": "systemctl 操作"}
 {"q": "systemd 的 After 和 Requires 是不是一回事？", "section": "单元与依赖"}
 {"q": "systemd timer 和 cron 的差别是什么？", "section": "定时器"}
+{"q": "怎么用 systemd 托管一个 Python 服务？", "section": "服务单元示例", "aliases": ["Python 程序怎么做成 systemd 服务", "systemd 服务 unit 文件怎么写"]}
+{"q": "Type=notify 的服务为什么要调用 sd_notify？", "section": "Python 服务就绪通知", "aliases": ["systemd notify 模式怎么通知就绪", "sd_notify READY=1 有什么用"]}

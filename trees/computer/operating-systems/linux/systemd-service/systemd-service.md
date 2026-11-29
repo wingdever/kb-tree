@@ -23,7 +23,61 @@ systemd 是 Linux 上常见的初始化系统与服务管理器，通常作为 P
 
 依赖与顺序是两件事：`Wants=` 表示弱依赖，`Requires=` 表示强依赖；`After=`/`Before=` 只决定启动顺序，不表达依赖。常见写法是 `Requires=` 加 `After=`，既要求对方存在，又保证顺序。
 
-unit 文件放在 `/usr/lib/systemd/system/`（发行版提供）或 `/etc/systemd/system/`（管理员覆盖）。同名 unit 以 `/etc` 优先；不要直接改 `/usr/lib` 下的文件，升级会被覆盖。
+unit 文件放在 `/usr/lib/systemd/system/`（发行版提供）或 `/etc/systemd/system/`（管理员覆盖）。同名 unit 以 `/etc` 优先；不要直接改 `/usr/lib` 下的文件，升级会被覆盖。用户级服务放在 `~/.config/systemd/user/`，用 `systemctl --user` 管理；要让用户服务在未登录时也随开机启动，需要为该用户开启 lingering。
+
+## 服务单元示例
+
+一个最小的系统级 Python 服务单元，放在 `/etc/systemd/system/demo.service`：
+
+```ini
+[Unit]
+Description=Demo Python Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/python3 /opt/demo/demo.py
+WorkingDirectory=/opt/demo
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+User=demo
+
+[Install]
+WantedBy=multi-user.target
+```
+
+几个字段的边界：
+
+- `Type=notify` 要求程序在初始化完成后主动通知 systemd；程序不支持通知时应改用 `Type=simple`，否则 systemd 会一直等到超时。
+- `Environment=` 只适合放非敏感的环境变量；密钥、令牌不要写进 unit 文件或命令行，进程列表和日志都可能泄露。
+- `User=` 指定的账号必须已存在；服务以专用低权限用户运行，比直接用 root 更安全。
+- `WantedBy=` 只决定 `enable` 时挂到哪个 target，不会让服务立刻启动；启动仍要执行 `start` 或 `enable --now`。
+
+## Python 服务就绪通知
+
+`Type=notify` 的 Python 程序需要调用 `sd_notify`。常用做法是安装 `python3-systemd`，在资源初始化完成后发送 `READY=1`：
+
+```python
+import time
+import systemd.daemon
+
+
+def main():
+    # 在这里完成端口监听、文件打开等初始化
+    systemd.daemon.notify("READY=1")
+
+    while True:
+        print("working", flush=True)
+        time.sleep(5)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+如果程序要接收停止信号，应注册 `SIGTERM` 处理并在退出前清理资源；systemd 默认会给服务发送 `SIGTERM`，超时后再用 `SIGKILL`。没有 `sd_notify` 支持的程序不要强行使用 `Type=notify`。
 
 ## systemctl 操作
 
@@ -56,4 +110,6 @@ timer 通过 `OnCalendar=`、`OnBootSec=`、`OnUnitActiveSec=` 等触发。`Pers
 
 - systemctl 手册：https://www.freedesktop.org/software/systemd/man/latest/systemctl.html
 - systemd.unit 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
+- systemd.service 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
 - systemd.timer 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
+- python-systemd 项目：https://github.com/systemd/python-systemd

@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "世界语自然语言处理",
+  "volatility": "medium",
+  "verify": "ACL Anthology、LREC 论文与 Apertium 文档"
+}

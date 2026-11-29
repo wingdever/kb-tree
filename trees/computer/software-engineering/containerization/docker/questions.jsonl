@@ -1,2 +1,4 @@
 {"q": "Docker 平台由哪些部分组成", "section": "平台组成"}
 {"q": "Docker 和 OCI、Kubernetes 是什么关系", "section": "与 OCI 和编排的关系"}
+{"q": "Docker 的 rootless 模式和把用户加入 docker 组有什么区别？", "section": "安装与权限边界", "aliases": ["Docker 怎么以普通用户运行", "docker 组为什么不安全"]}
+{"q": "docker image prune 和 docker rmi 有什么区别？", "section": "常用清理", "aliases": ["怎么清理 Docker 镜像", "docker 删除容器和镜像"]}
