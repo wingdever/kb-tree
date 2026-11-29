@@ -9,7 +9,6 @@ name: "Bolt.new Free"
 
 Bolt.new 是浏览器里的 Vibe Coding Agent；免费档按 token 计量，额度在同类产品里较大。
 
-
 ## 免费额度
 
 每月 1,000,000 tokens；每日上限 300,000 tokens；每日额度不累积；免费档带 Bolt 品牌、10MB 上传、1 个可发布项目等限制。
@@ -25,6 +24,10 @@ Bolt.new 是浏览器里的 Vibe Coding Agent；免费档按 token 计量，额�
 ## 适合谁
 
 适合快速做原型与小应用；不适合接入自有 Agent 做后台。
+
+## 复查日期
+
+2026-12-29（高波动，30 天复查）。
 
 ## 参考资料
 

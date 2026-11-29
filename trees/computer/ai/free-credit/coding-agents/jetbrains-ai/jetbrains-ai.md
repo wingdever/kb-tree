@@ -9,7 +9,6 @@ name: "JetBrains AI Free"
 
 JetBrains AI 的 Free 档给少量 AI credits 与无限行内补全；它更像“IDE 自带 AI + 少量 Agent 额度”，不是独立 Coding Agent。
 
-
 ## 免费额度
 
 每 30 天 3 AI credits（1 credit ≈ $1 AI 用量）；AI 补全不限次；首次激活送 30 天 AI Pro 试用（10 credits）；AI Free 在部分 IDE 需 Ultimate/Pro 订阅才可用。
@@ -25,6 +24,10 @@ JetBrains AI 的 Free 档给少量 AI credits 与无限行内补全；它更像�
 ## 适合谁
 
 适合 JetBrains 用户顺手用补全；不适合把 Agent 当免费算力池。
+
+## 复查日期
+
+2026-12-29（高波动，30 天复查）。
 
 ## 参考资料
 

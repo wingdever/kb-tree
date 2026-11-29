@@ -9,7 +9,6 @@ name: "Kilo Code Auto Free"
 
 Kilo Code 是开源 Coding Agent，个人平台免费；它的 Auto Free 档把请求路由到可用免费模型，按 IP 限流。
 
-
 ## 免费额度
 
 Auto Free（`kilo-auto/free`）$0，每 IP 每小时 200 次请求；平台个人版 $0；付费模型、Kilo Pass、云 Agent 计算另计。
@@ -25,6 +24,10 @@ VS Code、JetBrains 与 CLI 都有入口；CLI 可被自有 Agent 调用；免�
 ## 适合谁
 
 适合个人与低频自动化；敏感代码、商业项目应切 BYOK 或付费路由。
+
+## 复查日期
+
+2026-12-29（高波动，30 天复查）。
 
 ## 参考资料
 

@@ -9,7 +9,6 @@ name: "Cursor Free"
 
 Cursor 在 2026 年 10 月并入 X Subscription 后，Free 仍是 $0 档，保留本地 Agent、Chat 与 Tab，但额度是“有限”而非公开固定数字。
 
-
 ## 免费额度
 
 官方只写“有限 Agent 与 Chat 用量”，未公布固定条数；免费档只能用 Cursor 模型（Grok 与 Composer），不能用第三方模型，也不能用自带 API Key；Cloud Agents、Automations、Bugbot 等不包含。
@@ -25,6 +24,10 @@ Cursor 在 2026 年 10 月并入 X Subscription 后，Free 仍是 $0 档，保�
 ## 适合谁
 
 适合个人试用 Cursor 的本地 Agent；不适合作为可计量的外部 Agent 后端。
+
+## 复查日期
+
+2026-12-29（高波动，30 天复查）。
 
 ## 参考资料
 
