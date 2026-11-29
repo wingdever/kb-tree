@@ -6,6 +6,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -35,7 +36,7 @@ def curl_status(url, timeout):
     return (code if code else None), final
 
 
-def fetch_status(url, timeout):
+def _fetch_once(url, timeout):
     if shutil.which("curl"):
         code, final = curl_status(url, timeout)
         if code is not None:
@@ -59,10 +60,24 @@ def fetch_status(url, timeout):
         return None, str(e.reason)
 
 
+def fetch_status(url, timeout, retries=1):
+    """Retry network errors and 5xx; do not retry 4xx."""
+    last = (None, "no attempt")
+    for attempt in range(retries + 1):
+        code, final = _fetch_once(url, timeout)
+        last = (code, final)
+        if code is not None and code < 500:
+            return code, final
+        if attempt < retries:
+            time.sleep(1.5 * (attempt + 1))
+    return last
+
+
 def main():
     ap = argparse.ArgumentParser(description="检查 review-queue.json 的引用")
     ap.add_argument("--queue", default=str(DEFAULT_QUEUE), help="队列 JSON 路径")
     ap.add_argument("--timeout", type=int, default=12, help="单条超时秒数")
+    ap.add_argument("--retries", type=int, default=1, help="网络错误/5xx 重试次数")
     ap.add_argument("--strict", action="store_true", help="有失效或到期条目时返回非零")
     ap.add_argument("--json", action="store_true", help="输出 JSON 结果")
     args = ap.parse_args()
@@ -76,7 +91,7 @@ def main():
     today = dt.date.today()
     results = []
     for e in entries:
-        status, final = fetch_status(e["url"], args.timeout)
+        status, final = fetch_status(e["url"], args.timeout, max(0, args.retries))
         try:
             due = dt.date.fromisoformat(e["next_review"]) <= today
         except ValueError:

@@ -346,8 +346,8 @@
     },
     {
       "path": "trees/computer/ai/agent/advanced/learning/sourcing",
-      "label": "Model Context Protocol 规范",
-      "url": "https://modelcontextprotocol.io/specification/",
+      "label": "Model Context Protocol 规范仓库",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
       "volatility": "medium",
       "last_checked": "2026-11-29",
       "next_review": "2027-02-27"
