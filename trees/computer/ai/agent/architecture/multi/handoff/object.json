@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 交接",
+  "volatility": "medium",
+  "verify": "交接协议、消息日志与运行轨迹"
+}

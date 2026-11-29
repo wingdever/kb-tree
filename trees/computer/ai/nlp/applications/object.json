@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "NLP 应用与预处理",
+  "volatility": "medium",
+  "verify": "教材、工具文档与数据集说明"
+}

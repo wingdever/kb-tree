@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "DeepSeek FIM API",
+  "volatility": "high",
+  "verify": "DeepSeek 官方 API 文档与发布说明"
+}

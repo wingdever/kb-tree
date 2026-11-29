@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Agent 行动面",
+  "volatility": "medium",
+  "verify": "工具协议、浏览器接口与运行日志"
+}

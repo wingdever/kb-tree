@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 数据飞轮",
+  "volatility": "medium",
+  "verify": "轨迹数据、评测记录与版本日志"
+}

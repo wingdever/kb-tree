@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "浏览器 Agent",
+  "volatility": "high",
+  "verify": "浏览器自动化框架文档与运行轨迹"
+}

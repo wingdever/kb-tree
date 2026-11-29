@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "MCP 工具接口",
+  "volatility": "high",
+  "verify": "MCP 规范与 SDK 源码"
+}

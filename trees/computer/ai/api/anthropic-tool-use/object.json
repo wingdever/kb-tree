@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Anthropic 工具调用",
+  "volatility": "high",
+  "verify": "Anthropic 官方 API 文档与 SDK 源码"
+}

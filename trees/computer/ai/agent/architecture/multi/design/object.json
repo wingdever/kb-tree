@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "多智能体拆分",
+  "volatility": "medium",
+  "verify": "框架文档、任务图与运行轨迹"
+}

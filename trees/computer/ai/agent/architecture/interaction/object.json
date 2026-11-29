@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 交互设计",
+  "volatility": "medium",
+  "verify": "产品规范、交互原型与用户反馈"
+}

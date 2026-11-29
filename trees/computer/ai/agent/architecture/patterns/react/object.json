@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ReAct 循环",
+  "volatility": "medium",
+  "verify": "论文、框架源码与 trace"
+}

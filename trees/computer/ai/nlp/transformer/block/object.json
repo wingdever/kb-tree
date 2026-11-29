@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Transformer Block",
+  "volatility": "low",
+  "verify": "论文、实现源码与消融实验"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "LangChain 工具",
+  "volatility": "high",
+  "verify": "LangChain 官方文档与源码"
+}

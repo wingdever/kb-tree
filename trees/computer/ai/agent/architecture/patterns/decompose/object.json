@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "任务分解",
+  "volatility": "medium",
+  "verify": "规划器文档、任务图与执行日志"
+}

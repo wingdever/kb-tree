@@ -1,1 +1,3 @@
 term,target
+模型,trees/computer/ai/model
+MoE,trees/computer/ai/nlp/transformer/moe

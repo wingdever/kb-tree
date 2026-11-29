@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Gemini 函数调用",
+  "volatility": "high",
+  "verify": "Google Gemini 官方文档与 SDK"
+}

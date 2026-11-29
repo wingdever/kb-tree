@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "DeepSeek-V3 架构",
+  "volatility": "medium",
+  "verify": "技术报告、开源实现与模型卡"
+}

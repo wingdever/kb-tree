@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "API 与工具调用规范",
+  "volatility": "high",
+  "verify": "厂商 API 文档、SDK 与调用日志"
+}

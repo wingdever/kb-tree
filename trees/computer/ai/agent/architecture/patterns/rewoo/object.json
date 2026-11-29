@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ReWOO 规划执行",
+  "volatility": "medium",
+  "verify": "论文、实现代码与 trace"
+}
