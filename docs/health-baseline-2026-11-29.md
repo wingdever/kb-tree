@@ -2,6 +2,8 @@
 
 本报告由 `tools/kb-health/kb_health.py` 生成，是优化规划的阶段 0 基线。原始 JSON 在 `raw/health/`（不提交）；本文件只记录结论。
 
+> 本报告是阶段 0 快照。“OpenAI Codex 重复标题”已在阶段 1.1（提交 `0039b88`）修复。
+
 ## 全库与主树
 
 | 指标 | 全库 | 主树（computer + general） |
