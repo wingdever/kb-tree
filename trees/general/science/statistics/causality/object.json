@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Causality",
+  "volatility": "low",
+  "verify": "Pearl, Causality"
+}

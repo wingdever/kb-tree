@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Descriptive statistics",
+  "volatility": "low",
+  "verify": "NIST/SEMATECH e-Handbook"
+}

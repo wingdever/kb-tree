@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Confounding",
+  "volatility": "low",
+  "verify": "Hernán & Robins, Causal Inference"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Sampling",
+  "volatility": "low",
+  "verify": "Cochrane Handbook"
+}

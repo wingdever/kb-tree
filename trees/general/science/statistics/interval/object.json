@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Confidence interval",
+  "volatility": "low",
+  "verify": "NIST/SEMATECH e-Handbook"
+}

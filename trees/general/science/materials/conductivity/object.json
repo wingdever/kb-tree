@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Electrical and thermal conductivity",
+  "volatility": "low",
+  "verify": "NIST MML"
+}

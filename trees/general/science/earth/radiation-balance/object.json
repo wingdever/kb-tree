@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Earth radiation balance",
+  "volatility": "low",
+  "verify": "NASA Earth Observatory"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Water cycle",
+  "volatility": "low",
+  "verify": "USGS"
+}

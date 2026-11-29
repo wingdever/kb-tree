@@ -60,6 +60,15 @@
       ],
       "source": "arXiv 2404.16130（Microsoft GraphRAG）：全局 sensemaking 问题上全面性胜率 72–83%；KDD 2026 讲义转述同口径",
       "verified": "2026-11-28"
+    },
+    {
+      "path": "science/statistics/interval/interval.md",
+      "numbers": [
+        "95%",
+        "99%"
+      ],
+      "source": "OpenStax, Introductory Statistics 2e, 8.1 Confidence Interval：95% 与 99% 是常用置信水平；置信水平提高，区间变宽",
+      "verified": "2026-11-29"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Battery",
+  "volatility": "low",
+  "verify": "U.S. DOE"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Energy system",
+  "volatility": "low",
+  "verify": "U.S. DOE"
+}

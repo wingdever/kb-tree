@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Statistics",
+  "volatility": "low",
+  "verify": "OpenStax Introductory Statistics 2e"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Contract",
+  "volatility": "medium",
+  "verify": "Cornell LII Wex"
+}

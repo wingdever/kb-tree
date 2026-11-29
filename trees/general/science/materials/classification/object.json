@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Materials classification",
+  "volatility": "low",
+  "verify": "NIST MML"
+}
