@@ -6,7 +6,25 @@
 
 - `trees/<树名>/` — 一棵知识树，树内只放知识文档，不放规则文档；每棵树自足，互不依赖。
 - `skills/` — 可直接加载的 agent 技能，属工具目录。
-- `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛），连同使用说明一起纳入版本管理；凭证放仓库外。
+- `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛、`tools/generate-raw/` 的公开 raw 重建），连同使用说明一起纳入版本管理；凭证放仓库外。
+
+## Raw 生成层
+
+`raw/` 被 `.gitignore` 忽略：它放外部原文、PDF、抓取快照，体积大、版权归原作者，不进入公开仓库。为了让别人也能拿到这些非私有的原始材料，仓库用 `tools/generate-raw/` 做一层可重建清单：
+
+- `tools/generate-raw/manifest.json` 进 Git，记录每份材料的公开 URL、目标路径、sha256/大小、版权说明。
+- `tools/generate-raw/generate_raw.py` 按清单下载到 `raw/`，并校验哈希；HTML 文章可额外抽取 Markdown，PDF 可额外抽取文本。
+- `raw/import-audit/` 等私有内容明确列在 `private_paths`，生成器拒绝写入。
+
+用法：
+
+```bash
+python3 tools/generate-raw/generate_raw.py list
+python3 tools/generate-raw/generate_raw.py verify
+python3 tools/generate-raw/generate_raw.py fetch --missing
+```
+
+只从公开、可访问、允许本地研读的来源抓取；不抓登录页、付费墙、盗版镜像，也不把 `raw/` 原文提交进 Git。细节见 `tools/generate-raw/README.md`。
 
 ## 组织规则
 

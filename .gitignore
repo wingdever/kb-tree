@@ -6,7 +6,9 @@ Thumbs.db
 *.swp
 *~
 
-# 外部原文与抓取快照：体积大、版权归原作者，只留本地备查，不入库
+# 外部原文与抓取快照：体积大、版权归原作者，只留本地备查，不入库。
+# 公开 raw 由 tools/generate-raw/manifest.json 记录地址与校验，可重新生成；
+# 私有 raw/import-audit 不在该清单内，永不提交。
 raw/
 
 # Python 缓存：测试运行产物，不入库
