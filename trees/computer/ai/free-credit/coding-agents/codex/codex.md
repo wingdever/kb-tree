@@ -9,6 +9,8 @@ name: "Codex Free Usage"
 
 Codex 不再只属于付费档：OpenAI 官方帮助中心明确它包含在 ChatGPT 所有套餐中，包括 Free 与 Go；但 Codex Cloud 不包含在 Free/Go。
 
+> 本文引用核对截至 2026-11-29；Codex 免费额度 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 Free 与 Go 可使用 Codex 桌面端、CLI、IDE 扩展与网页入口，具体用量上限随套餐变化，官方未公布固定条数；Codex Cloud 仅 Plus/Pro/Business/Enterprise 等符合条件账号可用。

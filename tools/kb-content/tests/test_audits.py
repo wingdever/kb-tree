@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT / "tools/kb-content"))
 sys.path.insert(0, str(ROOT / "tools/kb-index"))
 import tier_a_audit  # noqa: E402
 import product_cards_audit  # noqa: E402
+import stage4_audit  # noqa: E402
 
 
 class ContentAuditTests(unittest.TestCase):
@@ -25,6 +26,13 @@ class ContentAuditTests(unittest.TestCase):
         self.assertTrue(all(r["intro_ok"] for r in rows))
         self.assertTrue(all(r["sources"] for r in rows))
         self.assertTrue(all(r["review_section"] for r in rows))
+
+    def test_stage4_queue_and_dates(self):
+        report = stage4_audit.audit()
+        self.assertGreaterEqual(report["total"], 30)
+        self.assertLessEqual(report["total"], 50)
+        self.assertEqual(report["dated"], report["total"])
+        self.assertEqual(report["problems"], [])
 
 
 if __name__ == "__main__":

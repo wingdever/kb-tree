@@ -9,6 +9,8 @@ name: "Windsurf Free"
 
 Windsurf 的 Free 档是长期免费层，给少量 premium prompt credits；用完后仍可用不消耗积分的模型与无限 Tab。
 
+> 本文引用核对截至 2026-11-29；Windsurf Free 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 每月 25 prompt credits；Windsurf Tab 无限；Previews 无限；每天 1 次 App Deploy；2 周 Pro 试用给 100 prompt credits。

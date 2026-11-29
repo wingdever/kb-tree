@@ -16,6 +16,8 @@ name: "Free Python Hosting"
 
 这四类里，**只有"实例小时"会因为 24 小时常驻而被吃光**——750 小时对 31 天的月份（744 小时）刚好只够一台服务全月开着。
 
+> 本文引用核对截至 2026-11-29；免费 Python 托管 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## PythonAnywhere：CPU-秒按天算
 
 Beginner 免费档，不用绑卡：**1 个 web 应用**（只能跑在 `yourname.pythonanywhere.com` 子域）、**512MiB 磁盘**、**每天 100 CPU-秒**、**2 个控制台**。

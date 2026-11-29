@@ -9,6 +9,8 @@ name: "GitHub Copilot Free"
 
 GitHub Copilot 的免费层是长期免费档，不是一次性试用；它把补全、对话、Agent 模式与 Copilot CLI 打包进个人 GitHub 账号。
 
+> 本文引用核对截至 2026-11-29；GitHub Copilot Free 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 每月 2,000 次行内补全、50 次对话请求（含 Copilot Edits）；免费档只能用 Auto 模型选择；Agent 模式与 Copilot CLI 包含在内；Cloud Agent、代码审查、第三方 Agent 不包含。

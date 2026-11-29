@@ -9,6 +9,8 @@ name: "DeepSeek Responses API"
 
 OpenAI Responses API 格式，**无状态**：服务和对话不存服务端，多轮需每轮在 `input` 带完整历史。
 
+> 本文引用核对截至 2026-11-29；Responses API 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 输入项
 
 - `input`：字符串，或 input item 列表。item 类型：`message`/`function_call`/`function_call_output`/`custom_tool_call`/`custom_tool_call_output`/`reasoning`/`web_search_call`，其他类型忽略。

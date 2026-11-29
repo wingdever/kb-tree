@@ -1,60 +1,404 @@
 {
   "entries": [
     {
+      "path": "trees/computer/ai/free-credit/coding-agents/amazon-q",
+      "label": "Amazon Q Developer Free",
+      "url": "https://aws.amazon.com/q/developer/pricing/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/antigravity",
+      "label": "Google Antigravity Free",
+      "url": "https://antigravity.google/pricing/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/bolt",
+      "label": "Bolt.new Free",
+      "url": "https://bolt.new/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/codearts",
+      "label": "Huawei CodeArts Free",
+      "url": "https://codearts.huaweicloud.com/pricing.html",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/codebuddy",
+      "label": "CodeBuddy Free",
+      "url": "https://www.codebuddy.ai/docs/ide/Account/Subscription",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/codex",
+      "label": "Codex 免费额度",
+      "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/comate",
+      "label": "Baidu Comate Free",
+      "url": "https://comate.baidu.com/zh/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/copilot",
+      "label": "GitHub Copilot Free",
+      "url": "https://github.com/features/copilot/plans",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/cursor",
+      "label": "Cursor Free",
+      "url": "https://cursor.com/docs/models-and-pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/iflow-cli",
+      "label": "iFlow CLI",
+      "url": "https://cli.iflow.cn/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/jetbrains-ai",
+      "label": "JetBrains AI Free",
+      "url": "https://www.jetbrains.com/store/ai/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/kilo-code",
+      "label": "Kilo Code Auto Free",
+      "url": "https://kilo.ai/docs/getting-started/rate-limits-and-costs",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/lovable",
+      "label": "Lovable Free",
+      "url": "https://lovable.dev/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/qoder",
+      "label": "Qoder Free",
+      "url": "https://help.aliyun.com/zh/lingma/product-overview/product-billing/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/qwen-code",
+      "label": "Qwen Code",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/trae",
+      "label": "Trae Free",
+      "url": "https://www.trae.cn/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/v0",
+      "label": "v0 Free",
+      "url": "https://v0.app/docs/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/windsurf",
+      "label": "Windsurf Free",
+      "url": "https://docs.windsurf.com/windsurf/accounts/usage",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/workbuddy",
+      "label": "WorkBuddy Free",
+      "url": "https://www.workbuddy.cn/pricing/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/coding-agents/zcode",
+      "label": "ZCode Free Trial",
+      "url": "https://zcode.z.ai/en/docs/configuration",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit",
+      "label": "免费额度与薅羊毛",
+      "url": "https://www.xfyun.cn/activities/discount",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
       "path": "trees/computer/ai/free-credit/gen-apis",
       "label": "Cloudflare Workers AI 定价",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "volatility": "high",
-      "last_checked": "2026-11-28",
-      "next_review": "2026-12-28"
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/ark",
+      "label": "方舟免费额度",
+      "url": "https://docs.volcengine.com/docs/ark/free-inference-quota",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/bailian",
+      "label": "阿里云百炼新人额度",
+      "url": "https://developer.aliyun.com/article/1781497",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/cloudflare",
+      "label": "Cloudflare 免费档",
+      "url": "https://www.cloudflare.com/plans/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/search-apis",
+      "label": "免费搜索 API",
+      "url": "https://www.algolia.com/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/tool-apis",
+      "label": "工具型免费 API",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/storage",
+      "label": "免费图片与文件存储",
+      "url": "https://developer.qiniu.com/af/12968/freequota",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/vector",
+      "label": "免费向量检索",
+      "url": "https://www.pinecone.io/blog/turn-azure-data-into-an-ai-ready-knowledge-base",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/database",
+      "label": "免费数据库与缓存",
+      "url": "https://supabase.com/pricing?id=12",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/notify",
+      "label": "免费邮箱与推送",
+      "url": "https://developers.cloudflare.com/email-routing/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/web-hosting",
+      "label": "免费 Web 托管",
+      "url": "https://vercel.com/docs/plans/hobby",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/python-hosting",
+      "label": "免费 Python 托管",
+      "url": "https://www.pythonanywhere.com/pricing/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/sandbox",
+      "label": "免费 AI 沙箱",
+      "url": "https://e2b.dev/pricing.md",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/domains",
+      "label": "免费域名",
+      "url": "https://nic.eu.org/",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/cicd",
+      "label": "GitHub 定价（Actions/Codespaces）",
+      "url": "https://github.com/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/observability",
+      "label": "免费监控与可观测",
+      "url": "https://sentry.io/pricing/?gad_source=1",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/cloud-computer",
+      "label": "TeleAgent 定价（云电脑）",
+      "url": "https://ta.teleai.com.cn/pricing",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/tokenhub",
+      "label": "腾讯云 TokenHub 新人体验包",
+      "url": "https://cloud.tencent.com/document/product/1823/130053",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/cross-border-network",
+      "label": "跨境网络访问的合规通道",
+      "url": "https://www.gov.cn/gongbao/content/2000/content_60531.htm",
+      "volatility": "medium",
+      "last_checked": "2026-11-29",
+      "next_review": "2027-02-27"
+    },
+    {
+      "path": "trees/computer/ai/free-credit/zhihu",
+      "label": "知乎搜索 API",
+      "url": "https://developer.zhihu.com",
+      "volatility": "high",
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
     },
     {
       "path": "trees/computer/ai/api/deepseek/responses",
-      "label": "DeepSeek API 文档",
+      "label": "Responses API",
       "url": "https://api-docs.deepseek.com",
       "volatility": "high",
-      "last_checked": "2026-11-28",
-      "next_review": "2026-12-28"
+      "last_checked": "2026-11-29",
+      "next_review": "2026-12-29"
+    },
+    {
+      "path": "trees/computer/ai/agent/fundamentals/context",
+      "label": "上下文工程",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "volatility": "medium",
+      "last_checked": "2026-11-29",
+      "next_review": "2027-02-27"
     },
     {
       "path": "trees/computer/ai/agent/advanced/learning/sourcing",
       "label": "Model Context Protocol 规范",
       "url": "https://modelcontextprotocol.io/specification/",
-      "volatility": "high",
-      "last_checked": "2026-11-28",
-      "next_review": "2026-12-28"
-    },
-    {
-      "path": "trees/computer/ai/agent/advanced/learning/sourcing",
-      "label": "GitHub 代码搜索语法",
-      "url": "https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax",
       "volatility": "medium",
-      "last_checked": "2026-11-28",
-      "next_review": "2027-02-28"
-    },
-    {
-      "path": "trees/computer/ai/agent/fundamentals/context",
-      "label": "Anthropic 上下文工程",
-      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
-      "volatility": "medium",
-      "last_checked": "2026-11-28",
-      "next_review": "2027-02-28"
+      "last_checked": "2026-11-29",
+      "next_review": "2027-02-27"
     },
     {
       "path": "trees/computer/ai/rag/embedding",
       "label": "MTEB 基准论文",
       "url": "https://arxiv.org/abs/2210.07316",
       "volatility": "low",
-      "last_checked": "2026-11-28",
+      "last_checked": "2026-11-29",
       "next_review": "2027-05-28"
     },
     {
       "path": "trees/computer/ai/world-model",
-      "label": "World Models 论文",
+      "label": "世界模型",
       "url": "https://arxiv.org/abs/1803.10122",
       "volatility": "low",
-      "last_checked": "2026-11-28",
+      "last_checked": "2026-11-29",
       "next_review": "2027-05-28"
+    },
+    {
+      "path": "trees/computer/ai/model/fine-tune/peft",
+      "label": "PEFT 参数高效微调",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "volatility": "low",
+      "last_checked": "2026-11-29",
+      "next_review": "2027-05-28"
+    },
+    {
+      "path": "trees/computer/ai/model/fine-tune/sft",
+      "label": "SFT 监督微调",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "volatility": "low",
+      "last_checked": "2026-11-29",
+      "next_review": "2027-05-28"
+    },
+    {
+      "path": "trees/computer/ai/model/inference",
+      "label": "推理加速与部署",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "volatility": "medium",
+      "last_checked": "2026-11-29",
+      "next_review": "2027-02-27"
+    },
+    {
+      "path": "trees/computer/ai/agent/operations/cloud",
+      "label": "云端 Agent 运行",
+      "url": "https://code.visualstudio.com/docs/remote/remote-overview",
+      "volatility": "medium",
+      "last_checked": "2026-11-29",
+      "next_review": "2027-02-27"
     }
   ]
 }

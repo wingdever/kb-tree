@@ -9,6 +9,8 @@ name: "Amazon Q Developer Free"
 
 Amazon Q Developer 有永久免费层，覆盖 IDE 插件与 CLI 的 Agent 对话和 Agent 编码；Pro 才提高额度与企业管理能力。
 
+> 本文引用核对截至 2026-11-29；Amazon Q Developer Free 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 每月 50 次 Agent 请求（Q&A 对话 + Agent 编码合并计算）；Java 升级每月 1,000 行代码；AWS 资源查询每月 25 次/账号；IDE 免费额度只对 Builder ID 用户开放。

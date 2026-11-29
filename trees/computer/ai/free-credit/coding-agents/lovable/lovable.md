@@ -9,6 +9,8 @@ name: "Lovable Free"
 
 Lovable 是自然语言应用生成 Agent；免费档给每日 credits，但按月封顶。
 
+> 本文引用核对截至 2026-11-29；Lovable Free 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 每天 5 credits，每月最多 30 credits；无需信用卡；新用户通过邀请链接可另得 10 bonus credits（按邀请条款）。

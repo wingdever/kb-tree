@@ -55,7 +55,7 @@ python3 tools/kb-content/tier_a_audit.py --strict
 - 20/20 有 `免费额度`、`接入方式`、`限制与风险`、`适合谁`、`参考资料`
 - 20/20 有来源
 - 20/20 有 `复查日期` 段，统一写 2026-12-29（高波动，30 天）
-- review queue 尚未登记这 20 条，留给阶段 4 做机器可查的到期提醒
+- review queue 已登记这 20 条，2026-12-29 到期提醒可被 `ref_check` 与 `kb-health` 读取
 
 ## 边界
 

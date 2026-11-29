@@ -9,6 +9,8 @@ name: "iFlow CLI"
 
 iFlow CLI 是阿里心流团队的终端 Agent，官方定位“面向个人用户永久免费”，并内置多家国产模型的免费托管额度。
 
+> 本文引用核对截至 2026-11-29；iFlow CLI 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 个人用户免费；内置 Kimi K2、Qwen3 Coder、GLM 等模型，官方未公布固定请求条数；按平台限流与模型可用性动态调整；支持 MCP、SubAgent、Headless 模式。

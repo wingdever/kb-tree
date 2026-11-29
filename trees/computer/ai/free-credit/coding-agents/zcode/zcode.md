@@ -9,6 +9,8 @@ name: "ZCode Free Trial"
 
 ZCode 是智谱的 Agentic Coding 桌面端；免费部分是 5 天 Start Plan 试用，不是长期免费层。
 
+> 本文引用核对截至 2026-11-29；ZCode Free Trial 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 新用户 Start Plan：5 天，每天 800 万 tokens（GLM-5.4 300 万 + GLM-5.3-Flash 500 万）；试用到期后停止，不是每日长期额度；另有 300M GLM-5.3-Flash 的限时活动，需按活动规则领取。

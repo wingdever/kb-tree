@@ -9,6 +9,8 @@ name: "Google Antigravity Free"
 
 Antigravity 是 Google 在 2026 年整合 Gemini Code Assist 与 Gemini CLI 后的 Agent 平台；个人 Free 档 $0，给按周刷新的基础 Agent 额度。
 
+> 本文引用核对截至 2026-11-29；Google Antigravity Free 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 官方写“有意义的每周基础额度”，未公布固定条数；额度按 Agent 实际工作量扣减，复杂任务消耗更多；第三方实测约 300 credits/月（2026-07），仅作参考，不是官方承诺。

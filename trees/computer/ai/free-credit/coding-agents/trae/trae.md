@@ -9,6 +9,8 @@ name: "Trae Free"
 
 Trae 是字节的 AI IDE/Agent；国内版（Trae CN）免费档每月 500 积分，国际版 Free 只写有限用量与 Auto 模式。
 
+> 本文引用核对截至 2026-11-29；Trae Free 涉及的价格、额度、模型名与 API 形态以所引官方页面为准。
+
 ## 免费额度
 
 Trae CN：每月 500 积分，所有功能可用，2 个云端任务并发；签到活动另给积分。Trae International：Free $0，仅 Auto 模式、有限用量、每月 5,000 次补全、2 个云端任务。
