@@ -1,11 +1,11 @@
 ---
-description: "OpenAI Codex: included in ChatGPT Free and Go with plan-dependent limits"
-描述: "OpenAI Codex：ChatGPT Free/Go 也包含，额度随套餐变化"
-name: "OpenAI Codex"
-名称: "OpenAI Codex"
+description: "Codex 免费额度：ChatGPT Free/Go 包含 Codex，额度随套餐变化"
+描述: "Codex 免费额度：ChatGPT Free/Go 包含 Codex，额度随套餐变化"
+name: "Codex Free Usage"
+名称: "Codex 免费额度"
 ---
 
-# OpenAI Codex
+# Codex 免费额度
 
 Codex 不再只属于付费档：OpenAI 官方帮助中心明确它包含在 ChatGPT 所有套餐中，包括 Free 与 Go；但 Codex Cloud 不包含在 Free/Go。
 

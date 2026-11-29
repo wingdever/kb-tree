@@ -110,10 +110,10 @@
 
 ### 5.1 修重复 Codex
 
-- [ ] 保留 `trees/computer/software-ecosystem/agent/codex` 为 canonical 全量节点。
-- [ ] 把 `trees/computer/ai/free-credit/coding-agents/codex` 的标题改为“Codex 免费额度”，正文只讲 Free/Go 额度、入口、限制与风险。
-- [ ] 在该节点 `links.csv` 增加指向 canonical Codex 的链接；不要复制两份完整介绍。
-- [ ] 跑 `bash tools/check.sh`，确认链接目标与标题不冲突。
+- [x] 保留 `trees/computer/software-ecosystem/agent/codex` 为 canonical 全量节点。
+- [x] 把 `trees/computer/ai/free-credit/coding-agents/codex` 的标题改为“Codex 免费额度”，正文只讲 Free/Go 额度、入口、限制与风险。
+- [x] 在该节点 `links.csv` 增加指向 canonical Codex 的链接；不要复制两份完整介绍。
+- [x] 跑 `bash tools/check.sh`，确认链接目标与标题不冲突。
 
 ### 5.2 `object.json` 政策
 
@@ -256,8 +256,8 @@
 
 | 阶段 | 状态 | 提交 | 备注 |
 |---|---|---|---|
-| 0 健康度基线 | 完成 | 本提交 | 基线 `docs/health-baseline-2026-11-29.md`；strict 仍失败 3 项 |
-| 1 结构修复 | 未开始 | - | 先修 Codex 重复 |
+| 0 健康度基线 | 完成 | `925cbb6` | 基线 `docs/health-baseline-2026-11-29.md`；strict 仍失败 2 项（aliases/object） |
+| 1 结构修复 | 进行中 | 本提交 | 1.1 Codex 重复已修；1.2–1.4 待做 |
 | 2 检索索引 | 未开始 | - | 先建 50 条评测集 |
 | 3 核心深度 | 未开始 | - | 只治理 Tier A |
 | 4 时效来源 | 未开始 | - | 扩 review queue |
