@@ -1,12 +1,18 @@
 {"q":"CodeBuddy 和普通 IDE 插件有什么区别","section":"为什么把 CodeBuddy 看成“执行体”","aliases":["CodeBuddy 为什么叫执行体","CodeBuddy 只是编辑器插件吗"]}
-{"q":"CodeBuddy 可以通过哪些外部接口通信","section":"外部通信：REST 与 ACP 两条路","aliases":["CodeBuddy 怎么被外部程序调用","CodeBuddy 有哪些 API"]}
+{"q":"CodeBuddy 可以通过哪些外部接口通信","section":"外部通信：REST、ACP 与 A2A 三条路","aliases":["CodeBuddy 怎么被外部程序调用","CodeBuddy 有哪些 API"]}
 {"q":"CodeBuddy 怎么用 ACP 接入编辑器","section":"ACP：把执行体接进编辑器或自有客户端","aliases":["CodeBuddy 的 --acp 怎么启动","CodeBuddy 怎么接入 Zed"]}
 {"q":"CodeBuddy 的 ACP 支持哪些客户端能力","section":"ACP：把执行体接进编辑器或自有客户端","aliases":["CodeBuddy ACP 的文件和终端代理是什么"]}
 {"q":"提交 CodeBuddy 任务后怎么拿到执行结果","section":"一次 REST 调用的完整链路","aliases":["CodeBuddy 任务提交后怎么收结果","CodeBuddy 的 runId 怎么用"]}
 {"q":"CodeBuddy 任务一直不结束是什么原因","section":"状态机：blocked 才是关键","aliases":["CodeBuddy 任务卡住不动","CodeBuddy 为什么停在 blocked"]}
 {"q":"CodeBuddy 的 blocked 状态应该怎么处理","section":"状态机：blocked 才是关键","aliases":["CodeBuddy 等待审批时 API 怎么回复"]}
-{"q":"驱动 CodeBuddy 应该选 REST、SDK、ACP 还是无头模式","section":"四种外部驱动","aliases":["CodeBuddy 的几种接入方式怎么选"]}
+{"q":"驱动 CodeBuddy 应该选 REST、SDK、ACP、A2A 还是无头模式","section":"五种外部驱动","aliases":["CodeBuddy 的几种接入方式怎么选"]}
 {"q":"为什么用 API 或 ACP 驱动 Agent 比人手工操作更好","section":"为什么外部驱动优于人手操作","aliases":["外部驱动 Agent 的优势和代价"]}
 {"q":"CodeBuddy 的 REST API 认证需要带哪些请求头","section":"认证与权限：接口越大，门越要窄","aliases":["CodeBuddy API 怎么鉴权","CodeBuddy 的 X-CodeBuddy-Request 是什么"]}
 {"q":"多个 CodeBuddy 任务并发改同一个仓库怎么办","section":"会话、并发与幂等","aliases":["CodeBuddy 并发任务怎么隔离工作区"]}
 {"q":"CodeBuddy 的 API 重试会不会导致任务重复执行","section":"会话、并发与幂等","aliases":["CodeBuddy 提交任务怎么保证幂等"]}
+{"q":"CodeBuddy 支持 A2A 吗","section":"A2A：Agent 与 Agent 之间的协作","aliases":["CodeBuddy 的 Agent to Agent 协议","CodeBuddy 能不能被其他 Agent 调用"]}
+{"q":"CodeBuddy 作为 A2A 服务端怎么启动","section":"入站：把 CodeBuddy 当 A2A 服务端","aliases":["CodeBuddy --a2a 怎么用","CodeBuddy A2A 入站支持哪些方法"]}
+{"q":"CodeBuddy 的 A2A 和 ACP 能同时开吗","section":"入站：把 CodeBuddy 当 A2A 服务端","aliases":["--a2a 和 --acp 冲突吗","CodeBuddy 为什么不能同时做 A2A 和 ACP"]}
+{"q":"CodeBuddy 出站 A2A 为什么默认不可用","section":"出站：让 CodeBuddy 调其他 Agent","aliases":["CODEBUDDY_A2A_OUTBOUND_ENABLED 怎么开","CodeBuddy 怎么调用其他 Agent"]}
+{"q":" CloudAgent 的 A2A 能做什么","section":"云端：CloudAgent 的 A2A","aliases":["CodeBuddy 云端 A2A 怎么委派","CloudAgent 能不能接外部 Agent"]}
+{"q":"CodeBuddy 用 A2A 远程连要注意什么","section":"边界与坑","aliases":["A2A 入站只有 stdio 怎么远程","CodeBuddy A2A 的安全边界"]}

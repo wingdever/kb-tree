@@ -1,6 +1,6 @@
 ---
-description: "CodeBuddy: Tencent's code agent driven through REST, ACP and SDK instead of manual IDE operation"
-描述: "CodeBuddy：可用 REST、ACP 与 SDK 从外部驱动的腾讯代码智能体，而非只能人工操作 IDE"
+description: "CodeBuddy: Tencent's code agent driven through REST, ACP, A2A and SDK instead of manual IDE operation"
+描述: "CodeBuddy：可用 REST、ACP、A2A 与 SDK 从外部驱动的腾讯代码智能体，而非只能人工操作 IDE"
 name: "CodeBuddy"
 名称: "CodeBuddy（腾讯云代码助手）"
 ---
@@ -9,7 +9,7 @@ name: "CodeBuddy"
 
 CodeBuddy 是腾讯云的代码智能体，覆盖 CLI、IDE 与云端三种形态。它不只是一个等人打开编辑器、敲提示词的插件，而是一具能读仓库、改文件、跑命令、保留会话的**执行体**；终端、网页与编辑器都是接在它身上的客户端。
 
-这个区分决定了接入方式：**CodeBuddy 可以被外部程序驱动，不必由人守在界面前一步步操作。** 外部通信有两条主路：面向服务端的 REST API，以及面向客户端的 ACP（Agent Client Protocol）。人仍然定目标、批高风险动作、验收结果，但重复执行与批量派发可以交给程序。
+这个区分决定了接入方式：**CodeBuddy 可以被外部程序驱动，不必由人守在界面前一步步操作。** 外部通信有三条主路：面向服务端的 REST API、面向客户端的 ACP（Agent Client Protocol），以及面向其他 Agent 的 A2A（Agent2Agent）。人仍然定目标、批高风险动作、验收结果，但重复执行与批量派发可以交给程序。
 
 ## 为什么把 CodeBuddy 看成“执行体”
 
@@ -24,7 +24,7 @@ CodeBuddy 是腾讯云的代码智能体，覆盖 CLI、IDE 与云端三种形�
 
 “体”强调的是这四件东西绑在一起、长期存在并可被外部寻址。界面可以换：终端 TUI、Web UI、IDE 面板、IM 渠道都能接；换界面不改变执行体本身。一个只有聊天框、没有工作区与任务生命周期的产品，不构成独立的代码执行体。
 
-## 外部通信：REST 与 ACP 两条路
+## 外部通信：REST、ACP 与 A2A 三条路
 
 CodeBuddy 公开的接口面向“另一个程序”，不是“另一只手”：
 
@@ -33,8 +33,10 @@ CodeBuddy 公开的接口面向“另一个程序”，不是“另一只手”�
 | REST API | `codebuddy --serve` 后的 `/api/v1/*` | 无状态 HTTP 请求 / 响应 | Webhook、管理操作、CI、简单查询 |
 | HTTP ACP | `/api/v1/acp` | 有状态 JSON-RPC over SSE | 远程 Agent 客户端、需要流式会话的应用 |
 | stdio ACP | `codebuddy --acp` | JSON-RPC over stdio | 编辑器直接拉起本地 Agent 进程 |
+| A2A 服务端 | `codebuddy --a2a` | A2A JSON-RPC over stdio | 其他 Agent 把任务委派给 CodeBuddy |
+| A2A 客户端 | 四个 A2A 工具 | 先发现 Agent Card，再调用远端 Agent | 让 CodeBuddy 主动调用其他 Agent |
 
-REST 与 ACP 不是两个产品，而是同一执行体的两个通信面：REST 适合“派一件事、拿一个结果”，ACP 适合“建一个会话、持续收发事件、中途审批与取消”。
+REST、ACP 与 A2A 不是三个产品，而是同一执行体的三个通信面：REST 适合“派一件事、拿一个结果”，ACP 适合“建一个会话、持续收发事件、中途审批与取消”，A2A 适合“把一段任务连同上下文交给另一个 Agent”。
 
 ## ACP：把执行体接进编辑器或自有客户端
 
@@ -78,6 +80,43 @@ ACP 有几个对“外部通信”很关键的设计：
 
 一个入口限制要注意：ACP 与 `--serve` 都不接受 `--agent multitask` 或 `--multitask`，入口守卫会直接拒绝并以非零退出。多任务协同是会话级覆盖层，不是启动模式。
 
+## A2A：Agent 与 Agent 之间的协作
+
+A2A 与 ACP 解决的不是同一件事。ACP 连接 Agent 与客户端，重点是会话、界面与审批；A2A 连接 Agent 与 Agent，重点是把任务、上下文和结果交给另一个执行体。CodeBuddy 同时提供入站服务端与出站客户端两种角色：
+
+| 角色 | 入口 | 传输 | 能做什么 |
+|---|---|---|---|
+| 入站 A2A 服务端 | `codebuddy --a2a` | stdio 上的 A2A JSON-RPC | 接收 `SendMessage`；TaskStore 支持 `GetTask`、`ListTasks`、`CancelTask` |
+| 出站 A2A 客户端 | `A2AGetAgentCard` 等四个工具 | 发现 Agent Card 后调用远端 Agent | 发现能力、发消息、查任务、取消任务 |
+| 云端平台 | CloudAgent | 平台级 A2A | 跨平台发现与委派，编码 Agent 在沙箱中执行 |
+
+### 入站：把 CodeBuddy 当 A2A 服务端
+
+用 `codebuddy --a2a` 启动，从 stdio 接收 A2A JSON-RPC。`SendMessage` 可直接处理；进程内 TaskStore 支持 `GetTask`、`ListTasks`、`CancelTask`；其他方法交给 A2A SDK，按服务端实际能力处理，没有对应能力时返回协议错误。
+
+单独使用时 A2A 独占 stdio；与 `--input-format stream-json --output-format stream-json` 组合时，两种协议按行分流并复用同一会话。它**不能与 `--acp` 同时启用**，所以“既做编辑器客户端、又做 A2A 服务端”要拆成两个进程，或在前面加一层网关。
+
+CLI 参考只给出了 `--a2a` 的 stdio 入口，没有给 CLI 直接监听 HTTP 的 A2A 参数。本地接入可以由父进程拉起子进程、直接把 stdin/stdout 当协议通道；要跨机使用，需要外层做 stdio 到网络的转发，不能假设 CodeBuddy 自己就是一个 HTTP A2A 服务。
+
+### 出站：让 CodeBuddy 调其他 Agent
+
+出站由四个工具组成：`A2AGetAgentCard` 先读远端 Agent 的能力声明，`A2ASendMessage` 发起任务，`A2AGetTask` 查进度，`A2ACancelTask` 取消。Agent Card 的发现列表来自 `CODEBUDDY_REMOTE_AGENTS_URL`，结果会按 `CODEBUDDY_A2A_DISCOVERY_TTL_MS` 缓存，避免每次工具调用都重新拉取。
+
+出站默认关闭，受云端 `ProductFeature.A2AOutbound` 控制。本地开发可用 `CODEBUDDY_A2A_OUTBOUND_ENABLED=1` 强制打开；这个变量只能“开”，显式设 0 不等于强制关闭，云端仍可下发 false 作为 kill-switch。
+
+### 云端：CloudAgent 的 A2A
+
+CodeBuddy 的云端形态 CloudAgent 把 A2A 做成平台能力：外部 Agent 通过 Agent Card 发现它，跨平台发起协作，CodeBuddy Code 在 Runtime 沙箱中拉仓库、改代码、跑测试，再把 PR 链接、变更摘要与测试状态回传给调用方。这条链路适合“客服 Agent 接单、编码 Agent 干活”这类跨平台委派。
+
+### 边界与坑
+
+- **A2A 不是 ACP 的替代品**。要给人看流式输出、做审批面板，仍用 ACP 或 REST；A2A 交付的是任务与结果，不负责渲染会话界面。
+- **入站只有 stdio，不等于远程不可用**。远程要靠外层桥接或 CloudAgent 的平台入口，别把 `--acp-transport streamable-http` 误当成 A2A 的 HTTP 入口。
+- **权限按任务隔离**。A2A 调用方拿到的是执行能力，不是整台机器；给远端 Agent 独立工作区、只读挂载或受限工具集，不要把高权限 token 交给不受信任的调用方。
+- **重试前先查任务**。网络超时后盲目重发 `SendMessage` 可能产生第二个任务；先用 `GetTask` 看原任务状态，再决定重试或取消。
+
+> 判断：A2A 让 CodeBuddy 从“被程序驱动的执行体”变成“可被其他 Agent 委派的执行节点”。协议只解决消息与任务模型，真正决定安全的是工作区隔离、权限映射与任务幂等。
+
 ## 一次 REST 调用的完整链路
 
 1. **起服务并认证**。`codebuddy --serve --port 8080 --session-id my-session`；请求带自定义头 `X-CodeBuddy-Request: 1`。
@@ -113,7 +152,7 @@ ACP 有几个对“外部通信”很关键的设计：
 
 **`blocked` 是外部驱动里最重要的状态。** 没有界面时，Agent 一样会停在“需要人确认”的节点上；如果客户端不识别 `blocked`、不回应审批，任务会在后台一直挂着，看起来像超时，实际是在等人。把人的确认变成一条协议事件，才是“无人值守但不失控”的关键。
 
-## 四种外部驱动
+## 五种外部驱动
 
 | 方式 | 入口 | 适合 | 代价 |
 |---|---|---|---|
@@ -121,8 +160,9 @@ ACP 有几个对“外部通信”很关键的设计：
 | Agent SDK | TypeScript / Python 的 `query()` 与会话对象 | 在自己的应用里嵌入 Agent | SDK 默认不加载文件配置，行为要显式指定 |
 | ACP | `--acp` 或 `/api/v1/acp` | 编辑器、自有客户端、远程面板 | 客户端要实现会话、通知、审批与重连 |
 | 无头单次 | `-p` 或 headless 输出模式 | 一次性脚本、流水线 | 无中途进度、无法 steer，只能整体验收 |
+| A2A | `--a2a` 或出站 A2A 工具 | 其他 Agent 委派任务、CodeBuddy 调远端 Agent | 入站只走 stdio；出站受云端开关控制 |
 
-四者不是替代关系：REST 负责“把活派出去”，SDK 负责“在自己的进程里编排”，ACP 负责“做一个像样的客户端”，无头模式负责“一次性跑完就走”。
+五者不是替代关系：REST 负责“把活派出去”，SDK 负责“在自己的进程里编排”，ACP 负责“做一个像样的客户端”，A2A 负责“在 Agent 之间转交任务”，无头模式负责“一次性跑完就走”。
 
 ## 为什么外部驱动优于人手操作
 
@@ -202,11 +242,14 @@ ACP 有几个对“外部通信”很关键的设计：
 
 ## 一句话主线
 
-**CodeBuddy 的价值不只是“会写代码”，而是能被 REST、ACP 与 SDK 从外部驱动的代码执行体：REST 派活、ACP 接客户端、SSE 收事件、审批回填、权限收窄；界面只是客户端，人只在目标、审批与验收处出现。**
+**CodeBuddy 的价值不只是“会写代码”，而是能被 REST、ACP、A2A 与 SDK 从外部驱动的代码执行体：REST 派活、ACP 接客户端、A2A 接其他 Agent、SSE 收事件、审批回填、权限收窄；界面只是客户端，人只在目标、审批与验收处出现。**
 
 ## 参考资料
 
 - CodeBuddy Code ACP 协议集成（`--acp`、Zed 配置、工具代理、命令推送与 Agent Teams 扩展）：https://www.codebuddy.ai/docs/cli/acp-protocol
+- CodeBuddy Code CLI 参考（2026-10-26，`--a2a` 的 stdio 入口、任务方法与 `--acp` 互斥）：https://www.codebuddy.ai/docs/zh/cli/cli-reference
+- CodeBuddy Code 环境变量参考（2026-11-25，出站 A2A 开关与 Agent Card 发现缓存）：https://www.codebuddy.ai/docs/zh/cli/env-vars
+- 腾讯云 CloudAgent 课程（A2A 多智能体协作与沙箱编码 Agent）：https://cloud.tencent.com/edu/learning/course-4659-82951
 - CodeBuddy Code HTTP API（Beta，REST 与 `/api/v1/acp` 两套接口、端点与认证）：https://www.codebuddy.ai/docs/cli/http-api
 - CodeBuddy Agent SDK（TypeScript / Python 的程序化调用与会话）：https://www.codebuddy.ai/docs/cli/sdk
 - CodeBuddy OpenAPI 文档（服务地址、API Key 与鉴权头）：https://copilot.tencent.com/apiDocs/index.html

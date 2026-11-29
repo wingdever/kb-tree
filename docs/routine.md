@@ -54,7 +54,7 @@ bash tools/routine/monthly.sh
 
 ## 当前基线（2026-11-29）
 
-- 节点 570，links 边 788，alias 2,886。
+- 节点 570，links 边 788，alias 2,898。
 - 问题 2,586，带 aliases 991（38.3%）。
 - `object.json` 234/570（41.1%）。
 - 零入边 266，双向皆零 36。
