@@ -150,26 +150,26 @@
 
 新增 `tools/kb-index/`，从源文件生成，不手写索引副本：
 
-- [ ] `index/nodes.jsonl`：一行一个节点，字段包括 `path`、`title`、`aliases`、`sections`、`links`、`sources`、`volatility`、`review_after`。
-- [ ] `index/fts.sqlite`：SQLite FTS5，字段权重为标题/aliases > 问题 > H2/H3 > 正文。
-- [ ] `index/graph.json`：从 `links.csv` 生成节点图，供 1 跳扩展。
-- [ ] `index/aliases.json`：从 `questions.jsonl` 的 aliases、`object.json` 的 canonical、手工 alias 表合并生成。
-- [ ] `index/` 默认 gitignore；`tools/kb-index/verify.py` 检查索引是否与源文件同步。
+- [x] `index/nodes.jsonl`：一行一个节点，字段包括 `path`、`title`、`aliases`、`sections`、`links`、`sources`、`volatility`、`review_after`。
+- [x] `index/fts.sqlite`：SQLite FTS5，字段权重为标题/aliases > 问题 > H2/H3 > 正文。
+- [x] `index/graph.json`：从 `links.csv` 生成节点图，供 1 跳扩展。
+- [x] `index/aliases.json`：从 `questions.jsonl` 的 aliases、`object.json` 的 canonical、手工 alias 表合并生成。
+- [x] `index/` 默认 gitignore；`tools/kb-index/verify.py` 检查索引是否与源文件同步。
 
 ### 6.2 查询流程
 
-- [ ] 查询归一化：大小写、全半角、中英文空格、常见缩写。
-- [ ] FTS5 BM25 召回 top 20。
-- [ ] 用 `links.csv` 做 1 跳扩展，补充近邻节点。
-- [ ] 可选 Cross-Encoder 或 LLM 重排；没有评测集前不默认启用。
-- [ ] 返回 `节点路径#章节`、命中问题、来源链接、`review_after`。
+- [x] 查询归一化：大小写、全半角、中英文空格、常见缩写。
+- [x] FTS5 BM25 召回 top 20。
+- [x] 用 `links.csv` 做 1 跳扩展，补充近邻节点。
+- [ ] 可选 Cross-Encoder 或 LLM 重排；当前不做，先保留 BM25 + 图扩展。
+- [x] 返回 `节点路径#章节`、命中问题、来源链接、`review_after`。
 
 ### 6.3 评测集
 
 - [x] 建 `tools/kb-index/eval.jsonl`，50 条查询；类型分布 20/15/10/5。
-- [ ] 类型分布：20 条实体名查询、15 条 how-to、10 条对比、5 条排障。
-- [ ] 每条记录期望节点/章节、可接受近邻、是否必须引用来源。
-- [ ] 指标：recall@5、MRR、章节命中率、引用支撑率。
+- [x] 类型分布：20 条实体名查询、15 条 how-to、10 条对比、5 条排障。
+- [x] 每条记录期望节点/章节、可接受近邻、是否必须引用来源。
+- [x] 指标：recall@5、MRR、章节命中率、引用支撑率。
 
 ### 验收
 
@@ -258,7 +258,7 @@
 |---|---|---|---|
 | 0 健康度基线 | 完成 | `925cbb6` | 基线 `docs/health-baseline-2026-11-29.md`；strict 仍失败 2 项（aliases/object） |
 | 1 结构修复 | 进行中 | `0039b88` | 1.1 Codex 重复已修；1.2–1.4 待做 |
-| 2 检索索引 | 进行中 | 本提交 | 2.3 评测集已完成；2.1/2.2 索引与查询待做 |
+| 2 检索索引 | 完成 | 本提交 | 2.1 索引、2.2 查询、2.3 评测集完成；recall@5=1.0，章节命中=1.0 |
 | 3 核心深度 | 未开始 | - | 只治理 Tier A |
 | 4 时效来源 | 未开始 | - | 扩 review queue |
 | 5 通用树 | 进行中 | `d1c7ced` | 已有 20 个节点 |

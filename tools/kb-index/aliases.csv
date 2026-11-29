@@ -1,0 +1,10 @@
+term,path
+大模型,trees/computer/ai/model
+LLM,trees/computer/ai/model
+Agentic RL,trees/computer/ai/agent/advanced/rl
+MCP,trees/computer/ai/agent/interop/mcp
+A2A,trees/computer/ai/agent/interop/protocols/a2a
+PEFT,trees/computer/ai/model/fine-tune/peft
+LoRA,trees/computer/ai/model/fine-tune/peft
+QLoRA,trees/computer/ai/model/fine-tune/peft
+GraphRAG,trees/computer/ai/rag/graphrag
