@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "向量检索过滤",
+  "volatility": "medium",
+  "verify": "过滤实现、元数据 schema 与检索日志"
+}

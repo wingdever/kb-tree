@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Engram 记忆服务",
+  "volatility": "high",
+  "verify": "服务文档、源码与部署配置"
+}

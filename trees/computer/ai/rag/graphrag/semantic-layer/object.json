@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "语义层与指标平台",
+  "volatility": "high",
+  "verify": "指标定义、SQL 生成记录与治理文档"
+}

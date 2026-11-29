@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "GraphRAG 实现选型",
+  "volatility": "high",
+  "verify": "框架源码、版本说明与对比评测"
+}

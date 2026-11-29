@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "RAG 框架选型",
+  "volatility": "high",
+  "verify": "框架文档、版本说明与评测记录"
+}

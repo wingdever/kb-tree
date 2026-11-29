@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "MCP 记忆挂载",
+  "volatility": "medium",
+  "verify": "配置样例、服务文档与运行日志"
+}

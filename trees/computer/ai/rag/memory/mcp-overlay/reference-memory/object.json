@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "MCP Reference Memory",
+  "volatility": "high",
+  "verify": "服务文档、源码与限制说明"
+}

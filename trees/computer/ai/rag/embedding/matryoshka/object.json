@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Matryoshka 表示学习",
+  "volatility": "low",
+  "verify": "论文、模型卡与降维实验"
+}
