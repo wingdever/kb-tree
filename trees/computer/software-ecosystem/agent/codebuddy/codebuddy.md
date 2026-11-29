@@ -64,6 +64,8 @@ Zed 的配置写在 `~/.config/zed/settings.json`：
 
 **远程 HTTP 模式**：先 `codebuddy --serve`，再走 `/api/v1/acp`。连接由 `POST /api/v1/acp/connect` 建立，返回 `connectionId` 与 `sessionToken`；`GET /api/v1/acp` 订阅 SSE 通知，`POST /api/v1/acp` 发 JSON-RPC 请求（`newSession`、`prompt`、`cancelRun` 等），`DELETE` 断开。
 
+两条通道要分清边界：**stdio 是 ACP 的标准传输；HTTP/SSE 是 CodeBuddy 在 HTTP API 层对同一套 ACP 会话语义的承载，该 HTTP API 目前标为 Beta。** 因此不能说“ACP 协议本身定义了 HTTP”，只能说同一个执行体同时暴露了本地 stdio 与远程 HTTP 两个入口。
+
 ACP 有几个对“外部通信”很关键的设计：
 
 - **客户端能力代理**。客户端声明支持 `fs.readTextFile`、`fs.writeTextFile` 与 `terminal` 后，CodeBuddy 会把相关文件与终端工具调用代理给客户端执行。这样文件留在客户端一侧，Agent 不必把整个仓库搬到服务端。
