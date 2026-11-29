@@ -15,10 +15,11 @@ Helpjuice,客服与对外文档,Helpjuice,https://helpjuice.com/,独立知识库
 Zendesk Guide,客服与对外文档,Zendesk,https://www.zendesk.com/service/help-center/,与 Zendesk 客服套件原生集成
 GitBook,客服与对外文档,GitBook,https://www.gitbook.com/,产品文档与 API 参考 AI 原生并支持 MCP
 Help Scout Docs,客服与对外文档,Help Scout,https://www.helpscout.com/,轻量帮助中心 适合中小客服团队
-Glean,AI 企业搜索/知识助手,Glean,https://www.glean.com/,连接多企业系统 权限感知搜索与 AI 助手
-Guru,AI 企业搜索/知识助手,Guru,https://www.getguru.com/,知识卡片加专家验证 适合客服销售和 HR
-Microsoft 365 Copilot,AI 企业搜索/知识助手,Microsoft,https://www.microsoft.com/en-us/microsoft-365/copilot,在 M365 内调用邮件文档和会议知识
-Atlassian Rovo,AI 企业搜索/知识助手,Atlassian,https://www.atlassian.com/software/rovo,面向 Confluence 和 Jira 的 AI 搜索与智能体
+腾讯 ima,AI 知识库/企业搜索,腾讯,https://ima.qq.com/,个人与共享知识库 微信小程序 多格式导入与溯源问答
+Glean,AI 知识库/企业搜索,Glean,https://www.glean.com/,连接多企业系统 权限感知搜索与 AI 助手
+Guru,AI 知识库/企业搜索,Guru,https://www.getguru.com/,知识卡片加专家验证 适合客服销售和 HR
+Microsoft 365 Copilot,AI 知识库/企业搜索,Microsoft,https://www.microsoft.com/en-us/microsoft-365/copilot,在 M365 内调用邮件文档和会议知识
+Atlassian Rovo,AI 知识库/企业搜索,Atlassian,https://www.atlassian.com/software/rovo,面向 Confluence 和 Jira 的 AI 搜索与智能体
 BookStack,开源/自建,BookStack,https://www.bookstackapp.com/,MIT 许可 层级简单的内部 SOP 与手册
 Wiki.js,开源/自建,Requarks,https://js.wiki/,Node 与 PostgreSQL 现代界面 支持 Git 同步
 Outline,开源/自建,Outline,https://www.getoutline.com/,Notion 风格实时协作 注意 BSL 许可

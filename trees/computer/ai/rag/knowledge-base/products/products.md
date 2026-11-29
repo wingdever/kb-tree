@@ -16,7 +16,7 @@ name: "Knowledge Base Products"
 - **国内企业知识库**：以飞书、企业微信、钉钉、WPS 等办公套件为底座，强调组织架构权限、文档协作和中文办公体验。
 - **国际 Wiki / Workspace**：以页面、空间、块或数据库组织内容，常与 Jira、Microsoft 365 等工具链集成，适合技术团队和跨国组织。
 - **客服与对外文档**：面向外部读者，重点在帮助中心结构、搜索、分析和多语言发布，而不是内部权限体系。
-- **AI 企业搜索 / 知识助手**：连接多个企业系统，做权限感知的检索、问答和 Agent 调用，解决“知识散落在各处”的问题。
+- **AI 知识库 / 企业搜索**：既有连接多个企业系统的权限感知检索与问答，也有面向个人与团队的 AI 原生知识库；重点在问答、溯源和知识产物，而不是页面编辑。
 - **开源 / 自建**：可私有部署、可改代码，适合数据不能出内网或需要深度定制的组织，但运维与升级成本要自己承担。
 
 逐条清单在 `products.list.csv`，列为 `name,group,source,url,note`；正文只保留分类与选型判断。
@@ -53,6 +53,8 @@ name: "Knowledge Base Products"
 - ONES《10 Best Knowledge Base Platforms for 2026》（2026-07-24）：https://ones.com/blog/10-best-knowledge-base-platforms-for-2026-our-top-picks/
 - 飞书知识库产品页：https://www.feishu.cn/product/wiki
 - 腾讯乐享 AI 知识库产品页：https://www.tencentcloud.com/zh/products/lexiang
+- 腾讯 ima 官网：https://ima.qq.com/
+- 腾讯云《WorkBuddy 企业 ima 知识库》：https://cloud.tencent.cn/document/product/1831/134397
 - Glean 企业 AI 平台：https://glean.com
 - GitBook 文档平台：https://gitbook.com/docs/documentation/zh
 - BookStack 官方站：https://www.bookstackapp.com/
