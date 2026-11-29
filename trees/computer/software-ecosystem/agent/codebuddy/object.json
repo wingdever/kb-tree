@@ -2,7 +2,7 @@
   "realm": "material",
   "kind": "thing",
   "generality": "particular",
-  "canonical": "CodeBody（腾讯代码智能体）",
+  "canonical": "CodeBuddy（腾讯云代码助手）",
   "volatility": "high",
   "verify": "官方文档与版本发布"
 }
