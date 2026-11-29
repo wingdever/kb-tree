@@ -1,0 +1,3 @@
+{"q": "Flutter 的 Widget、Element 和 RenderObject 分别是什么？", "section": "Widget 与渲染"}
+{"q": "热重载和热重启有什么区别？", "section": "Widget 与渲染"}
+{"q": "跨平台 UI 为什么仍要按平台做适配？", "section": "边界"}

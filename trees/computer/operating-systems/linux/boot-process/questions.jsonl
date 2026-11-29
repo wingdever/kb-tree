@@ -1,0 +1,3 @@
+{"q": "Linux 从固件到用户态初始化，控制权是怎么交接的？", "section": "启动链"}
+{"q": "initramfs 和真正的根文件系统有什么区别？", "section": "启动链"}
+{"q": "开机失败时先看 dmesg 还是 journalctl？", "section": "排障入口"}
