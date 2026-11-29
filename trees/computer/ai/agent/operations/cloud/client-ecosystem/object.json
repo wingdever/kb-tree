@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "开源客户端接入",
+  "volatility": "medium",
+  "verify": "客户端源码、协议规范与接入记录"
+}

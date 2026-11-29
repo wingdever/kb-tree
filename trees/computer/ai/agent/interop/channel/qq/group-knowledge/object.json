@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "群聊知识沉淀",
+  "volatility": "medium",
+  "verify": "群聊记录、抽取样本与知识库条目"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "群成员画像",
+  "volatility": "high",
+  "verify": "成员数据、标签证据与隐私审计"
+}

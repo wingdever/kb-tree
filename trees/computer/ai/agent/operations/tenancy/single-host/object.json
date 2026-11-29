@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "单机多租户",
+  "volatility": "high",
+  "verify": "cgroup 配置、容器加固与隔离测试"
+}

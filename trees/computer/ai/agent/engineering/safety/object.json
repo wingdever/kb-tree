@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 安全护栏",
+  "volatility": "high",
+  "verify": "威胁模型、攻击样本与红队记录"
+}

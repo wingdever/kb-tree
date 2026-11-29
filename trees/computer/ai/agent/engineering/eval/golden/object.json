@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "黄金评测集",
+  "volatility": "medium",
+  "verify": "线上轨迹、标注记录与版本日志"
+}

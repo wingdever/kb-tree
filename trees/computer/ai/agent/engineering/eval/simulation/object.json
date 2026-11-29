@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "评测仿真",
+  "volatility": "medium",
+  "verify": "用户模拟器、环境配置与仿真记录"
+}

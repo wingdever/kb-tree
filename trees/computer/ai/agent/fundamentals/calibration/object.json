@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "不确定性与弃权",
+  "volatility": "medium",
+  "verify": "校准实验、置信度数据与评测记录"
+}

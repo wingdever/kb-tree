@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "移动端推送",
+  "volatility": "high",
+  "verify": "推送平台文档、通道配置与到达率记录"
+}
