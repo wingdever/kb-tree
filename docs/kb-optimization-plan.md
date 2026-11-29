@@ -40,9 +40,11 @@
 | 叶子节点 | 391 | 其中 219 个 <2,000 字符 |
 | `.list.csv` | 3 个 / 78 条 | 清单型内容外置不足 |
 | 无 `## 参考资料` 节点 | 18 | 多为父节点，不是主要问题 |
-| 提到额度/价格/API 的节点 | 237 | 高波动面很大 |
+| 提到额度/价格/API 的节点 | 242 | 高波动面很大 |
 | `review-queue.json` 条目 | 7 | 远少于高波动节点数 |
 | 重复标题 | 1 组 | `OpenAI Codex` 出现在两个位置 |
+
+基线报告：[`docs/health-baseline-2026-11-29.md`](health-baseline-2026-11-29.md)。
 
 结论：**内容量不是瓶颈；索引、别名、时效、深度分层是瓶颈。**
 
@@ -79,11 +81,11 @@
 
 ### 任务
 
-- [ ] 新增 `tools/kb-health/kb_health.py`。
-- [ ] 输出人类可读摘要与 `--json` 机器结果。
-- [ ] 指标至少包含：节点数、正文长度分布、短叶节点、aliases 覆盖率、`object.json` 覆盖率、空 links、零入边、双向皆零、重复标题、无参考资料、高波动节点、复查逾期、list 覆盖。
-- [ ] 把健康度报告纳入 `tools/check.sh` 的非阻塞步骤，或在独立命令 `python3 tools/kb-health/kb_health.py` 中运行。
-- [ ] 写 `tools/kb-health/README.md`，说明指标口径与阈值。
+- [x] 新增 `tools/kb-health/kb_health.py`。
+- [x] 输出人类可读摘要与 `--json` 机器结果。
+- [x] 指标至少包含：节点数、正文长度分布、短叶节点、aliases 覆盖率、`object.json` 覆盖率、空 links、零入边、双向皆零、重复标题、无参考资料、高波动节点、复查逾期、list 覆盖。
+- [x] 健康度通过独立命令 `python3 tools/kb-health/kb_health.py` 运行；单元测试已接入 `tools/check.sh`，报告本身不阻塞提交。
+- [x] 写 `tools/kb-health/README.md`，说明指标口径与阈值。
 
 ### 验收
 
@@ -254,7 +256,7 @@
 
 | 阶段 | 状态 | 提交 | 备注 |
 |---|---|---|---|
-| 0 健康度基线 | 未开始 | - | 先做指标，不改内容 |
+| 0 健康度基线 | 完成 | 本提交 | 基线 `docs/health-baseline-2026-11-29.md`；strict 仍失败 3 项 |
 | 1 结构修复 | 未开始 | - | 先修 Codex 重复 |
 | 2 检索索引 | 未开始 | - | 先建 50 条评测集 |
 | 3 核心深度 | 未开始 | - | 只治理 Tier A |
