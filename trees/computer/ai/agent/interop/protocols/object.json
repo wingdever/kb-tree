@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Agent 互操作协议",
+  "volatility": "high",
+  "verify": "协议规范、SDK 与互操作测试记录"
+}

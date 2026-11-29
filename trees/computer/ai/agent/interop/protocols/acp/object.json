@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Agent Client Protocol",
+  "volatility": "high",
+  "verify": "ACP 规范与编辑器实现"
+}

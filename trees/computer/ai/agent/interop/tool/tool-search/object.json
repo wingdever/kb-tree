@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "工具检索",
+  "volatility": "medium",
+  "verify": "工具注册表、检索日志与评测记录"
+}

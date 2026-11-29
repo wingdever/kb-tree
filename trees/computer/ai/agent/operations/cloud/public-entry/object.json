@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "云端 Agent 公网入口",
+  "volatility": "high",
+  "verify": "TLS 配置、备案信息与入口测试记录"
+}

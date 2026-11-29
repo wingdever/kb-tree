@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 可观测性",
+  "volatility": "medium",
+  "verify": "OpenTelemetry 文档、trace 与监控面板"
+}

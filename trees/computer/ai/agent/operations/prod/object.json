@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 生产上线",
+  "volatility": "high",
+  "verify": "发布流程、灰度记录与事故复盘"
+}

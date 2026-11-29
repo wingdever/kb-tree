@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 对外接口设计",
+  "volatility": "medium",
+  "verify": "API 规范、状态机定义与调用日志"
+}
