@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "软件开发方法论",
+  "volatility": "medium",
+  "verify": "方法论原著、团队实践与项目记录"
+}

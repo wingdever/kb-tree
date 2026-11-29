@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "容器化与部署",
+  "volatility": "high",
+  "verify": "OCI 规范、Kubernetes 文档与部署记录"
+}

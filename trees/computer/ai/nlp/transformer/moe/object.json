@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "混合专家",
+  "volatility": "medium",
+  "verify": "论文、开源实现与模型卡"
+}

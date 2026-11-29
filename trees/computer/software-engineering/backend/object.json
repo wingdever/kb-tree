@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "后端开发",
+  "volatility": "high",
+  "verify": "框架文档、服务配置与运行日志"
+}

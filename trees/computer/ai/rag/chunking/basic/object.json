@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "基础切块法",
+  "volatility": "medium",
+  "verify": "切块实现、检索实验与样本记录"
+}

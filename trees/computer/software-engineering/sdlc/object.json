@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "软件生命周期",
+  "volatility": "medium",
+  "verify": "项目流程、发布记录与需求文档"
+}

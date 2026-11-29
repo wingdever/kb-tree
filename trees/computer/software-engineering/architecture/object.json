@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "软件架构",
+  "volatility": "medium",
+  "verify": "架构模式文档、质量属性清单与演进记录"
+}

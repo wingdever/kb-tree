@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "软件质量",
+  "volatility": "medium",
+  "verify": "测试规范、缺陷记录与评审数据"
+}

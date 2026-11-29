@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "强化学习",
+  "volatility": "low",
+  "verify": "教材、论文与训练实验记录"
+}

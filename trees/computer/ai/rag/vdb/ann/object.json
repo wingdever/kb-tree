@@ -1,0 +1,8 @@
+{
+  "realm": "logical",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "向量索引算法",
+  "volatility": "medium",
+  "verify": "算法论文、实现库与基准测试"
+}
