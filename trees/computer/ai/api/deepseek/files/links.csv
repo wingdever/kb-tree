@@ -1,1 +1,3 @@
 term,target
+Chat Completions,trees/computer/ai/api/deepseek/chat-completions-ref
+解析,trees/computer/ai/rag/ingestion/parse
