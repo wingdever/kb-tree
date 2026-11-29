@@ -1,4 +1,4 @@
-{"q": "HTML 页面应该怎样抽取正文和字段？", "section": "HTML：先找正文，再抽字段"}
-{"q": "PDF 和 Office 文档应该怎样解析？", "section": "PDF 与 Office"}
-{"q": "解析结果至少应该包含哪些字段？", "section": "输出契约"}
-{"q": "内容解析最常见的失败有哪些？", "section": "常见失败"}
+{"q":"HTML 页面应该怎样抽取正文和字段？","section":"HTML：先找正文，再抽字段","aliases":["网页正文怎么提取","HTML 正文抽取和字段抽取怎么做"]}
+{"q":"PDF 和 Office 文档应该怎样解析？","section":"PDF 与 Office","aliases":["PDF 解析怎么做","Word 和 Excel 文档怎么解析"]}
+{"q":"解析结果至少应该包含哪些字段？","section":"输出契约"}
+{"q":"内容解析最常见的失败有哪些？","section":"常见失败"}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Linux",
+  "volatility": "medium",
+  "verify": "内核文档、发行版手册与系统调用手册"
+}

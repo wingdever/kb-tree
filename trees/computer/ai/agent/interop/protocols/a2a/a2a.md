@@ -25,6 +25,19 @@ MCP 纵向（Agent ↔ 工具/数据），A2A 横向（Agent ↔ Agent）：MCP 
 
 两者通常同场出现。采购 Agent 用 MCP 读自家库存库，再用 A2A 向供应商的销售 Agent 询价下单；供应商那一侧的 Agent 又用 MCP 查自己的仓库与定价系统。
 
+## 与 ACP 的边界
+
+ACP 与 A2A 常被混为一谈，因为都跟“Agent 通信”有关，但连接对象不同。ACP 是 Agent-Client：客户端持有会话 UI，Agent 通过 `session/prompt` 流式返回更新，人在客户端里审批、看 diff、切模型。A2A 是 Agent-Agent：调用方只拿任务与产物，不进入对方的会话，也不要求对方暴露内部工具与记忆。
+
+| 维度 | ACP | A2A |
+|---|---|---|
+| 连接对象 | Agent ↔ 客户端/编辑器 | Agent ↔ Agent |
+| 典型动词 | 建会话、发提示、收流、审批 | 发现能力、发任务、查状态、取产物 |
+| 状态归属 | 客户端持有会话 UI，Agent 持有执行 | 双方各自持有内部状态，通过 Task 同步 |
+| 适合 | 人机交互、IDE、远程面板 | 跨组织委派、多 Agent 流水线 |
+
+同一个 Agent 可以同时支持两者：对人用 ACP 暴露会话，对其他 Agent 用 A2A 暴露任务。不要把 ACP 的 `session/update` 当成 A2A 的任务状态，也不要用 A2A 的 Task 去驱动需要人审批的编辑器界面。
+
 ## 结构
 
 规范把协议拆成三层：**数据模型**（Task / Message / Part / Artifact 等字段定义，与传输无关）、**抽象操作**（SendMessage、GetTask、CancelTask 等能力）、**协议绑定**（把同一批操作映射到具体线格式）。换绑定不改语义，这是跨实现互通的前提。

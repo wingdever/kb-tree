@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "入侵检测信号",
+  "volatility": "medium",
+  "verify": "网络流量基线、认证日志与取证记录"
+}

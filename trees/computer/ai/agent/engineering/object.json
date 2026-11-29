@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 工程与验证",
+  "volatility": "medium",
+  "verify": "工程实践文档与评测记录"
+}

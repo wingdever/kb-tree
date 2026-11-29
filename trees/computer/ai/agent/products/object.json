@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Agent 产品形态",
+  "volatility": "medium",
+  "verify": "产品文档与市场资料"
+}

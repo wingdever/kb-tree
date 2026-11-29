@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "植入物判定",
+  "volatility": "medium",
+  "verify": "主机取证记录与安全厂商分析"
+}

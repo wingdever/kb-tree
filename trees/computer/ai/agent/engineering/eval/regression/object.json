@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "回归评估与门禁",
+  "volatility": "medium",
+  "verify": "评测记录与门禁配置"
+}

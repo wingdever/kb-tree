@@ -42,7 +42,7 @@ python3 tools/kb-index/query.py "Agent 是什么" --top 5 --json
 python3 tools/kb-index/evaluate.py --strict
 ```
 
-`eval.jsonl` 有 50 条查询：20 条实体名、15 条 how-to、10 条对比、5 条排障。每条包含：
+`eval.jsonl` 有 55 条查询：22 条实体名、16 条 how-to、11 条对比、6 条排障。每条包含：
 
 | 字段 | 含义 |
 |---|---|
@@ -54,7 +54,7 @@ python3 tools/kb-index/evaluate.py --strict
 | `acceptable_near` | 可接受的近邻节点；命中算部分命中 |
 | `must_cite` | 结果是否必须带来源链接；价格、额度、硬件、AIDC 等易变内容为 `true` |
 
-指标：`recall@5`、`MRR`、章节命中率、引用支撑率。当前 50 条基线：
+指标：`recall@5`、`MRR`、章节命中率、引用支撑率。当前 55 条基线：
 
 ```text
 recall@5: 1.0

@@ -13,9 +13,9 @@ class EvalSetTests(unittest.TestCase):
         self.items = [json.loads(line) for line in EVAL.read_text(encoding="utf-8").splitlines() if line.strip()]
 
     def test_size_and_distribution(self):
-        self.assertEqual(len(self.items), 50)
+        self.assertEqual(len(self.items), 55)
         self.assertEqual(Counter(x["type"] for x in self.items), {
-            "entity": 20, "how-to": 15, "compare": 10, "troubleshooting": 5,
+            "entity": 22, "how-to": 16, "compare": 11, "troubleshooting": 6,
         })
 
     def test_ids_and_queries_unique(self):

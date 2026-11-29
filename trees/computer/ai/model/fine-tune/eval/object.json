@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "微调评估",
+  "volatility": "medium",
+  "verify": "评测集、基准论文与训练记录"
+}

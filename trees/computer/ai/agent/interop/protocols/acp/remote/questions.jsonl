@@ -6,3 +6,4 @@
 {"q":"ACP 远程有哪些安全风险","section":"安全边界：桥比 Agent 更危险","aliases":["远程 ACP 怎么保证安全"]}
 {"q":"ACP 远程断线后任务会怎样","section":"常见失败模式","aliases":["ACP 断线重连会重复执行吗"]}
 {"q":"CodeBuddy 怎么从手机远程连","section":"一条可落地的链路","aliases":["手机用 CodeBuddy 的 ACP 怎么接"]}
+{"q":"手机怎么远程连接服务器上的 CodeBuddy？","section":"一条可落地的链路","aliases":["手机远程连服务器 CodeBuddy","手机端怎么用 CodeBuddy 的远程 ACP"]}

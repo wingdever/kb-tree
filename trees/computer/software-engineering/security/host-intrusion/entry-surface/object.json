@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "SSH 认证暴露面",
+  "volatility": "medium",
+  "verify": "SSH 配置与认证日志"
+}

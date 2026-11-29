@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "客户端接入与传输",
+  "volatility": "high",
+  "verify": "客户端实现文档与传输协议测试"
+}

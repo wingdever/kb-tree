@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Model Context Protocol",
+  "volatility": "high",
+  "verify": "MCP 规范、SDK 文档与连接器实现"
+}

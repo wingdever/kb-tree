@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Kafka 传输",
+  "volatility": "medium",
+  "verify": "Kafka 官方文档与集群配置"
+}

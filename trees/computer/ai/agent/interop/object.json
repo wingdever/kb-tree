@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Agent 互操作与接口",
+  "volatility": "high",
+  "verify": "协议规范与接口文档"
+}
