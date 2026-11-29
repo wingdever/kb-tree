@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "模型工程",
+  "volatility": "medium",
+  "verify": "学科综述、框架文档与训练记录"
+}

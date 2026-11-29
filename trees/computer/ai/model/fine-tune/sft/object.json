@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "SFT 监督微调",
+  "volatility": "medium",
+  "verify": "训练框架文档、论文与训练日志"
+}

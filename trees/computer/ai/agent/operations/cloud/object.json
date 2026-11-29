@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "云端 Agent 运行",
+  "volatility": "high",
+  "verify": "云平台文档、部署配置与运行日志"
+}

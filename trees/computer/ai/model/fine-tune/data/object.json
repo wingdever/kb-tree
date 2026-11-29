@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "微调数据",
+  "volatility": "medium",
+  "verify": "数据卡、授权记录与数据审计"
+}

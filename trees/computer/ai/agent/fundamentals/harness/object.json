@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Agent Harness",
+  "volatility": "medium",
+  "verify": "框架源码、官方文档与运行日志"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent",
+  "volatility": "medium",
+  "verify": "论文、框架文档与实现记录"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 岗位面试",
+  "volatility": "high",
+  "verify": "招聘流程、面试记录与岗位描述"
+}

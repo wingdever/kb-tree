@@ -25,6 +25,7 @@ def audit(repo: Path, review_path: Path) -> list[dict]:
         sections = ki.parse_sections(body)
         headings = [s["heading"] for s in sections]
         intro = body.split("## ", 1)[0].strip()
+        obj = ki.read_object(node_dir) or {}
         rows.append({
             "path": node_dir.relative_to(repo).as_posix(),
             "title": fields.get("名称") or fields.get("name") or node_dir.name,
@@ -33,6 +34,7 @@ def audit(repo: Path, review_path: Path) -> list[dict]:
             "intro_ok": len(intro) >= 20,
             "sources": bool(ki.extract_sources(body)),
             "review_section": "复查日期" in headings,
+            "object_ok": obj.get("volatility") in {"high", "medium", "low"} and bool(obj.get("verify")),
             "review_after": review.get(node_dir.relative_to(repo).as_posix()),
         })
     return rows
@@ -44,13 +46,14 @@ def main() -> int:
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     rows = audit(ROOT, ki.DEFAULT_REVIEW)
-    bad = [r for r in rows if not r["schema_ok"] or not r["intro_ok"] or not r["sources"]]
+    bad = [r for r in rows if not r["schema_ok"] or not r["intro_ok"] or not r["sources"] or not r["object_ok"]]
     summary = {
         "total": len(rows),
         "schema": sum(1 for r in rows if r["schema_ok"]),
         "intro": sum(1 for r in rows if r["intro_ok"]),
         "sources": sum(1 for r in rows if r["sources"]),
         "review_section": sum(1 for r in rows if r["review_section"]),
+        "object": sum(1 for r in rows if r["object_ok"]),
         "review_queue_dated": sum(1 for r in rows if r["review_after"]),
         "failures": len(bad),
     }
@@ -60,7 +63,7 @@ def main() -> int:
         for key, value in summary.items():
             print(f"{key}: {value}")
         for row in bad:
-            print(f"- {row['path']}: schema={row['schema_ok']} intro={row['intro_ok']} sources={row['sources']}")
+            print(f"- {row['path']}: schema={row['schema_ok']} intro={row['intro_ok']} sources={row['sources']} object={row['object_ok']}")
     if args.strict and bad:
         return 1
     return 0

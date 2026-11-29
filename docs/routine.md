@@ -24,7 +24,7 @@ bash tools/routine/monthly.sh
 | 检索回归 | `python3 tools/kb-index/evaluate.py --strict` | recall/章节/引用任一不达标 |
 | 处理节点 | 5–10 个 | 修复、合并、补来源或补链接 |
 
-周检的硬门禁是 `check.sh`、`evaluate.py --strict`、`stage4_audit.py --strict`、`ref_check --strict`。健康度是信号，不是 KPI；strict 的 aliases/object 两项仍是历史欠账。
+周检的硬门禁是 `check.sh`、`evaluate.py --strict`、`stage4_audit.py --strict`、`ref_check --strict`。健康度是信号，不是 KPI；核心 aliases/object 本轮已补齐，strict 目前 PASS。
 
 ## 每月
 
@@ -54,12 +54,12 @@ bash tools/routine/monthly.sh
 
 ## 当前基线（2026-11-29）
 
-- 节点 568，links 边 595，alias 2,714。
-- 问题 2,586，带 aliases 946（36.6%）。
-- `object.json` 134/568（23.6%）。
-- 零入边 302，双向皆零 134。
+- 节点 568，links 边 600，alias 2,714。
+- 问题 2,586，带 aliases 991（38.3%）。
+- `object.json` 170/568（29.9%）。
+- 零入边 302，双向皆零 133。
 - 复查队列 50，逾期 0。
-- 核心 38：aliases 21.1%，object 39.5%，孤立 1。
+- 核心 36：aliases 75.0%，object 83.3%，孤立 0。
 - 50 条评测：recall@5 1.0，MRR 0.99，章节命中 1.0，引用支撑 1.0。
 
 ## 边界

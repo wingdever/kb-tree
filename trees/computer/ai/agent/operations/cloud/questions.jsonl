@@ -1,3 +1,3 @@
-{"q": "云端 Agent 和本地 Agent 有什么实质区别？", "section": "与本地 Agent 的四个实质差别"}
-{"q": "云端 Agent 有哪几种运行形态？", "section": "三种运行形态"}
+{"q": "云端 Agent 和本地 Agent 有什么实质区别？", "section": "与本地 Agent 的四个实质差别", "aliases": ["云端 Agent 与本地部署的区别", "云电脑 Agent 和本地 Agent 差在哪"]}
+{"q": "云端 Agent 有哪几种运行形态？", "section": "三种运行形态", "aliases": ["云端 Agent 有哪些部署形态", "常驻云 Agent 的运行方式"]}
 {"q": "为什么说连接不等于会话？", "section": "关键判断：连接不等于会话"}

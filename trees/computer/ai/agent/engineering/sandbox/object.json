@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "执行沙箱",
+  "volatility": "high",
+  "verify": "隔离方案文档、沙箱配置与逃逸测试记录"
+}

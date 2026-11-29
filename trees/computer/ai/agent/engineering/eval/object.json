@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 评估与测试",
+  "volatility": "medium",
+  "verify": "评测框架文档、基准论文与评测记录"
+}

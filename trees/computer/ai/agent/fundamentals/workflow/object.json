@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "AI 工作流",
+  "volatility": "medium",
+  "verify": "工作流引擎文档与运行轨迹"
+}

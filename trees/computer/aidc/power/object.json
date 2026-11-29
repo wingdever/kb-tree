@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "AIDC 供电与配电",
+  "volatility": "high",
+  "verify": "电气规范、厂商白皮书与设施记录"
+}

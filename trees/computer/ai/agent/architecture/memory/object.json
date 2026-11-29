@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 记忆",
+  "volatility": "medium",
+  "verify": "框架文档、论文与记忆评测记录"
+}

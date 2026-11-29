@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "AIDC 制冷与液冷",
+  "volatility": "high",
+  "verify": "厂商白皮书、设施规范与现场记录"
+}

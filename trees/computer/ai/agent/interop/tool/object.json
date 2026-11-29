@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Agent 工具设计",
+  "volatility": "medium",
+  "verify": "工具协议、schema 文档与调用日志"
+}
