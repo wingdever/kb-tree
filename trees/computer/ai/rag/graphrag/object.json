@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "GraphRAG 与结构化检索",
+  "volatility": "medium",
+  "verify": "GraphRAG 论文与 Microsoft GraphRAG 文档"
+}
