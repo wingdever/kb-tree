@@ -1,0 +1,9 @@
+{"q":"AGENTS.md 是什么？","section":"它是什么","role":"primary","aliases":["AGENTS.md 是做什么的","AGENTS.md 是什么文件"]}
+{"q":"AGENTS.md 和 README 有什么区别？","section":"与相邻文件的边界","role":"primary","aliases":["AGENTS.md 为什么不直接写进 README"]}
+{"q":"monorepo 里 AGENTS.md 怎么放？","section":"文件怎么放","role":"primary","aliases":["多个子项目怎么配置 AGENTS.md","AGENTS.md 的优先级怎么算"]}
+{"q":"AGENTS.md 怎么写才好？","section":"写作原则","role":"primary","aliases":["写好 AGENTS.md 的原则"]}
+{"q":"AGENTS.md 应该包含哪些内容？","section":"推荐结构","role":"primary","aliases":["AGENTS.md 的标准结构"]}
+{"q":"AGENTS.md 能替代测试和权限控制吗？","section":"它不能做什么","role":"primary","aliases":["AGENTS.md 有什么局限","AGENTS.md 能强制 Agent 遵守吗"]}
+{"q":"AGENTS.md 和 SKILL.md 有什么区别？","section":"与相邻文件的边界","role":"primary","aliases":["AGENTS.md 和技能文件怎么分工"]}
+{"q":"AGENTS.md 有哪些模板？","section":"模板","role":"primary","aliases":["AGENTS.md 模板示例"]}
+{"q":"AGENTS.md 常见怎么写错？","section":"常见失败","role":"primary","aliases":["AGENTS.md 的常见误区"]}

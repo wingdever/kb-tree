@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "AGENTS.md",
+  "volatility": "medium",
+  "verify": "AGENTS.md 官方站与主流编码 Agent 文档"
+}
