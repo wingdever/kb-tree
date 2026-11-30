@@ -13,11 +13,11 @@ python3 tools/kb-index/verify.py
 
 | 文件 | 内容 |
 |---|---|
-| `index/nodes.jsonl` | 一行一个节点，含路径、标题、aliases、章节、问题、链接、来源、object 坐标、复查日期 |
+| `index/nodes.jsonl` | 一行一个节点，含路径、标题、aliases、章节（带源文件行号）、问题、链接、来源、object 坐标、复查日期、清单分组 |
 | `index/fts.sqlite` | SQLite FTS5（trigram）索引，字段权重为标题/问题 > aliases/章节 > 正文 |
-| `index/graph.json` | 由 `links.csv` 生成的出边/入边图，供 1 跳扩展 |
+| `index/graph.json` | 由 `links.csv` 生成的出边/入边图；边带 `status` 与 `cross_tree`，缺失目标/自指进 `unresolved_edges` |
 | `index/aliases.json` | 标题、问题 aliases、`object.json` 的 canonical、手工 `aliases.csv` 合并结果 |
-| `index/manifest.json` | 源文件哈希、节点数、边数、生成时间 |
+| `index/manifest.json` | 源文件哈希、节点数、边数、生成时间、`build_info`（git HEAD、扫描文件数、schema 版本） |
 
 `verify.py` 用源文件哈希判断索引是否过期；修改任一节点的 md、`questions.jsonl`、`links.csv`、`object.json`、`.list.csv`，或改动复查队列/手工 alias 后，都必须重建。
 

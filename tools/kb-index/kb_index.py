@@ -15,6 +15,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import subprocess
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
@@ -63,10 +64,10 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
     return fields, body
 
 
-def parse_sections(body: str) -> list[dict]:
+def parse_sections(body: str, start_line: int = 1) -> list[dict]:
     sections: list[dict] = []
     current = None
-    for line in body.splitlines():
+    for idx, line in enumerate(body.splitlines(), start=start_line):
         match = re.match(r"^(##|###)\s+(.+?)\s*$", line)
         if match:
             if current:
@@ -75,6 +76,7 @@ def parse_sections(body: str) -> list[dict]:
             current = {
                 "level": 2 if match.group(1) == "##" else 3,
                 "heading": match.group(2).strip(),
+                "line": idx,
                 "_lines": [],
             }
             continue
@@ -84,6 +86,14 @@ def parse_sections(body: str) -> list[dict]:
         current["text"] = "\n".join(current.pop("_lines")).strip()
         sections.append(current)
     return sections
+
+
+def body_start_line(text: str, body: str) -> int:
+    """Return the 1-based source line where the stripped body starts."""
+    if not body:
+        return 1
+    pos = text.find(body)
+    return text[:pos].count("\n") + 1 if pos >= 0 else 1
 
 
 def extract_sources(body: str) -> list[str]:
@@ -149,6 +159,24 @@ def read_object(node_dir: Path) -> dict | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return None
+
+
+def read_lists(node_dir: Path) -> list[dict]:
+    """Return list.csv metadata with its groups, without copying rows into the index."""
+    result = []
+    for path in sorted(node_dir.glob("*.list.csv")):
+        rows = []
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+        except (csv.Error, OSError):
+            rows = []
+        result.append({
+            "path": path.name,
+            "rows": len(rows),
+            "groups": sorted({(row.get("group") or "").strip() for row in rows if row.get("group")}),
+        })
+    return result
 
 
 def read_review_queue(path: Path) -> dict[str, str]:
@@ -218,7 +246,8 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
             questions = read_questions(node_dir)
             links = read_links(node_dir)
             obj = read_object(node_dir)
-            sections = parse_sections(body)
+            lists = read_lists(node_dir)
+            sections = parse_sections(body, start_line=body_start_line(text, body))
             sources = extract_sources(body)
             path = node_dir.relative_to(repo).as_posix()
             title = fields.get("名称") or fields.get("name") or node_dir.name
@@ -243,7 +272,7 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
                 "sections": sections,
                 "links": links,
                 "sources": sources,
-                "lists": [p.relative_to(repo).as_posix() for p in sorted(node_dir.glob("*.list.csv"))],
+                "lists": lists,
                 "object": obj,
                 "volatility": volatility,
                 "review_after": review.get(path),
@@ -276,21 +305,37 @@ def build_graph(nodes: list[dict]) -> dict:
     out = {n["path"]: set() for n in nodes}
     inc = {n["path"]: set() for n in nodes}
     edges = []
+    unresolved = []
     for node in nodes:
         for link in node["links"]:
             target = link["target"]
-            if target not in known or target == node["path"]:
+            base = {"source": node["path"], "term": link["term"], "target": target}
+            if target == node["path"]:
+                unresolved.append({**base, "status": "self"})
+                continue
+            if target not in known:
+                unresolved.append({**base, "status": "missing"})
                 continue
             out[node["path"]].add(target)
             inc[target].add(node["path"])
-            edges.append({"source": node["path"], "term": link["term"], "target": target})
+            edges.append({
+                **base,
+                "status": "resolved",
+                "cross_tree": _tree_of(node["path"]) != _tree_of(target),
+            })
     return {
         "nodes": {
             path: {"out": sorted(out[path]), "in": sorted(inc[path])}
             for path in sorted(known)
         },
         "edges": edges,
+        "unresolved_edges": unresolved,
     }
+
+
+def _tree_of(path: str) -> str:
+    parts = path.split("/")
+    return "/".join(parts[:2]) if len(parts) >= 2 else ""
 
 
 def build_aliases(nodes: list[dict], manual: list[tuple[str, str]]) -> dict[str, list[str]]:
@@ -303,6 +348,16 @@ def build_aliases(nodes: list[dict], manual: list[tuple[str, str]]) -> dict[str,
         if target in known:
             aliases[norm(term)].add(target)
     return {k: sorted(v) for k, v in sorted(aliases.items()) if k}
+
+
+def git_head(repo: Path) -> str:
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
 
 
 def build_index(
@@ -366,12 +421,20 @@ def build_index(
         db.close()
 
     manifest = {
+        "schema_version": 2,
         "generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
         "source_hash": digest,
         "node_count": len(nodes),
         "trees": list(tree_roots),
         "edges": len(graph["edges"]),
+        "unresolved_edges": len(graph["unresolved_edges"]),
         "aliases": len(aliases),
+        "build_info": {
+            "built_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
+            "git_head": git_head(repo),
+            "files_scanned": len(nodes),
+            "schema_version": 2,
+        },
     }
     (index_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

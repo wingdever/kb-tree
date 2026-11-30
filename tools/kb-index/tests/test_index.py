@@ -54,6 +54,17 @@ class IndexTests(unittest.TestCase):
             )
             self.assertEqual(manifest["node_count"], 3)
             self.assertEqual(manifest["edges"], 1)
+            self.assertEqual(manifest["schema_version"], 2)
+            self.assertEqual(manifest["build_info"]["files_scanned"], 3)
+            graph = json.loads((index / "graph.json").read_text(encoding="utf-8"))
+            self.assertEqual(graph["edges"][0]["status"], "resolved")
+            self.assertFalse(graph["edges"][0]["cross_tree"])
+            nodes = {
+                json.loads(line)["path"]: json.loads(line)
+                for line in (index / "nodes.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
+            self.assertEqual(nodes["trees/demo/agent"]["sections"][0]["line"], 10)
             result = ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")
             self.assertTrue(result["ok"])
             found = ki.search_index("Agent 是什么？", top=5, index_dir=index, expand=True)
