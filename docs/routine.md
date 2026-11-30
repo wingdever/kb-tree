@@ -13,6 +13,15 @@ bash tools/routine/monthly.sh
 - `monthly.sh`：先跑周检，再生成重复/近重复、链接图和健康度报告到 `reports/monthly-YYYY-MM.md`。
 - `reports/` 已加入 `.gitignore`：报告可从工具重建，不把生成物入库。
 
+## 读接口
+
+```bash
+python3 tools/kb-mcp/server.py          # 只读 MCP，stdio
+python3 tools/kb-web/server.py --open   # 本地只读 Web
+```
+
+两者都读 `index/`，不写源文件。改完节点后先重建索引；`stats` 会报告索引是否过期。MCP 的 `search_nodes`、`get_node`、`get_links`、`get_backlinks`、`list_questions` 与 Web 的 `/api/*` 共用同一套索引口径。
+
 ## 每周
 
 | 动作 | 命令/口径 | 失败条件 |
@@ -54,8 +63,8 @@ bash tools/routine/monthly.sh
 
 ## 当前基线（2026-11-30）
 
-- 节点 581，links 边 859；索引 alias 3,090。
-- 问题 2,686，带 aliases 1,108（41.3%）。
+- 节点 581，links 边 859；索引 alias 3,093。
+- 问题 2,687，带 aliases 1,109（41.3%）。
 - `object.json` 260/581（44.8%）。
 - 零入边 262，双向皆零 16。
 - 复查队列 50，逾期 0。

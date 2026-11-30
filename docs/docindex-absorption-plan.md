@@ -6,9 +6,20 @@ docindex 不替换 `tools/kb-index`，只吸收它成熟的外围能力：**MCP 
 
 直接替换会丢掉 kb-tree 最重要的结构信息。用 docindex 对当前 kb-tree 做一次临时索引，结果是：622 个 `.md`、17 条链接、27 篇缺 front matter、4 个模板违规；搜索本身可用，但链接数只有 17，因为 docindex 只读正文里的 Markdown 链接，不读 `links.csv`。kb-tree 当前有 859 条 links 边，直接换过去等于把图结构丢掉。
 
+## 落地状态
+
+| 阶段 | 状态 | 提交 |
+|---|---|---|
+| P2 索引细节 | 已完成 | `ebafef2` |
+| P0 只读 MCP | 已完成 | `0a0956c` |
+| P1 只读 Web | 已完成 | `c7b557f` |
+| P3 运维教训 | 已完成 | `docs/indexing-lessons.md` |
+
+P0 验收查询“简历怎么写”已命中 `trees/career/resume#内容写法`；P1 的孤儿数、断链数与图数据一致；P2 的 55 条检索评测保持 recall@5 1.0。
+
 ## 许可证边界
 
-docindex 是 GPL-3.0，kb-tree 是 MIT。**不直接把 docindex 代码复制进 kb-tree**，否则会把 MIT 项目拖进 GPL 兼容问题。优先做独立实现；确需复用，只能作为独立 GPL 组件放在 `vendor/` 下并保留许可证与来源，不并入主代码。
+作者已确认 docindex 与 kb-tree 都是自有项目，许可证差异不作为吸收约束。实现仍按能力独立落地，保留来源记录，避免把两个项目的目录约定混在一起。
 
 ## 吸收优先级
 
