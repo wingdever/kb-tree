@@ -6,7 +6,7 @@
 
 - `trees/<树名>/` — 一棵知识树，树内只放知识文档，不放规则文档；每棵树自足，互不依赖。
 - `skills/` — 可直接加载的 agent 技能，属工具目录。
-- `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛、`tools/generate-raw/` 的公开 raw 重建），连同使用说明一起纳入版本管理；凭证放仓库外。
+- `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛、`tools/generate-raw/` 的公开 raw 重建、`tools/kb-index/` 的检索索引、`tools/kb-mcp/` 的只读 MCP、`tools/kb-web/` 的本地只读 Web），连同使用说明一起纳入版本管理；凭证放仓库外。
 - `docs/` — 规划与治理文档，不承载知识节点，不适用四字段 front matter。
 
 ## Raw 生成层

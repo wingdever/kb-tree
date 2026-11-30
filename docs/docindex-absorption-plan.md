@@ -13,7 +13,7 @@ docindex 不替换 `tools/kb-index`，只吸收它成熟的外围能力：**MCP 
 | P2 索引细节 | 已完成 | `ebafef2` |
 | P0 只读 MCP | 已完成 | `0a0956c` |
 | P1 只读 Web | 已完成 | `c7b557f` |
-| P3 运维教训 | 已完成 | `docs/indexing-lessons.md` |
+| P3 运维教训 | 已完成 | `463d008` |
 
 P0 验收查询“简历怎么写”已命中 `trees/career/resume#内容写法`；P1 的孤儿数、断链数与图数据一致；P2 的 55 条检索评测保持 recall@5 1.0。
 
