@@ -146,6 +146,12 @@ def stats() -> dict:
     }
 
 
+def list_nodes() -> dict:
+    nodes = load_nodes()
+    items = [{"path": path, "title": node.get("title", ""), "tree": node.get("tree", "")} for path, node in sorted(nodes.items())]
+    return {"count": len(items), "items": items}
+
+
 def orphans() -> dict:
     nodes = load_nodes()
     graph = load_graph()
@@ -215,6 +221,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(search((query.get("q") or [""])[0], int((query.get("limit") or ["20"])[0])))
             elif path == "/api/node":
                 self._json(node_detail((query.get("path") or [""])[0]))
+            elif path == "/api/list":
+                self._json(list_nodes())
             elif path == "/api/orphans":
                 self._json(orphans())
             elif path == "/api/broken":

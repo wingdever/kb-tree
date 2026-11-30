@@ -82,7 +82,8 @@ function mdToHtml(md) {
     if (h) {
       flushPara(); flushList();
       const level = h[1].length;
-      out.push(`<h${level}>${inline(h[2])}</h${level}>`);
+      const slug = h[2].replace(/[^\w\u4e00-\u9fff-]+/g, "-").replace(/^-+|-+$/g, "");
+      out.push(`<h${level} id="${escapeHtml(slug)}">${inline(h[2])}</h${level}>`);
       continue;
     }
     if (/^>\s?/.test(line)) {
@@ -128,6 +129,7 @@ function setView(view) {
     b.classList.toggle("active", b.dataset.view === view);
   });
   if (view === "tree") renderTree();
+  if (view === "list") renderList();
   if (view === "orphans") renderOrphans();
   if (view === "broken") renderBroken();
 }
@@ -178,6 +180,21 @@ function bindSideLinks() {
       openNode(a.dataset.path);
     });
   });
+}
+
+async function renderList() {
+  const data = await api("/api/list");
+  const side = $("side");
+  side.innerHTML = `<div class="side-item">${data.count} 个节点</div>`;
+  for (const item of data.items) {
+    const a = document.createElement("a");
+    a.className = "side-item node";
+    a.href = `#${encodeURIComponent(item.path)}`;
+    a.dataset.path = item.path;
+    a.textContent = item.title || item.path;
+    side.append(a);
+  }
+  bindSideLinks();
 }
 
 async function renderOrphans() {

@@ -56,6 +56,7 @@ class WebServerTests(unittest.TestCase):
 
     def test_api_functions(self):
         self.assertEqual(web.stats()["nodes"], 3)
+        self.assertEqual(web.list_nodes()["count"], 3)
         tree = web.build_tree(web.load_nodes())
         self.assertEqual(tree["name"], "trees")
         self.assertEqual(tree["children"][0]["name"], "demo")
@@ -78,10 +79,14 @@ class WebServerTests(unittest.TestCase):
         thread.start()
         base = f"http://127.0.0.1:{httpd.server_address[1]}"
         try:
+            with urllib.request.urlopen(f"{base}/") as resp:
+                self.assertIn("kb-tree", resp.read().decode("utf-8"))
             with urllib.request.urlopen(f"{base}/api/stats") as resp:
                 self.assertEqual(json.loads(resp.read())["nodes"], 3)
             with urllib.request.urlopen(f"{base}/api/search?q=Agent%20%E6%98%AF%E4%BB%80%E4%B9%88") as resp:
                 self.assertEqual(json.loads(resp.read())["results"][0]["path"], "trees/demo/agent")
+            with urllib.request.urlopen(f"{base}/api/list") as resp:
+                self.assertEqual(json.loads(resp.read())["count"], 3)
             with urllib.request.urlopen(f"{base}/api/orphans") as resp:
                 self.assertEqual(json.loads(resp.read())["count"], 2)
         finally:
