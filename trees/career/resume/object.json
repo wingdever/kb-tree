@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "简历（resume / CV）",
+  "volatility": "medium",
+  "verify": "招聘平台与 ATS 供应商文档、项目官方仓库"
+}
