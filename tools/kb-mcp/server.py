@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Read-only MCP server for kb-tree.
+
+The server exposes the generated index over stdio. It never writes to the
+knowledge base; run tools/kb-index/build_index.py after changing sources.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kb-index"))
+import kb_index as ki  # noqa: E402
+
+SERVER_NAME = "kb-tree"
+SERVER_VERSION = "0.1.0"
+SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+DEFAULT_PROTOCOL = "2025-06-18"
+
+REPO = ki.REPO
+TREES = list(ki.DEFAULT_TREES)
+INDEX_DIR = ki.DEFAULT_INDEX
+REVIEW = ki.DEFAULT_REVIEW
+ALIASES = ki.DEFAULT_ALIASES
+VERIFY_TTL = 10.0
+_status_cache: dict = {"at": 0.0, "data": None}
+
+
+def log(*args):
+    print(*args, file=sys.stderr, flush=True)
+
+
+def index_status(force: bool = False) -> dict:
+    now = time.time()
+    if not force and _status_cache["data"] is not None and now - _status_cache["at"] < VERIFY_TTL:
+        return _status_cache["data"]
+    try:
+        data = ki.verify_index(REPO, TREES, INDEX_DIR, REVIEW, ALIASES)
+    except Exception as exc:
+        data = {"ok": False, "errors": [f"索引校验失败: {exc}"], "node_count": 0}
+    _status_cache["at"] = now
+    _status_cache["data"] = data
+    return data
+
+
+def _load_nodes() -> dict[str, dict]:
+    return ki.load_nodes(INDEX_DIR)
+
+
+def _load_graph() -> dict:
+    return json.loads((INDEX_DIR / "graph.json").read_text(encoding="utf-8"))
+
+
+def normalize_path(raw: str, nodes: dict[str, dict] | None = None) -> str:
+    """Accept node dir, relative node dir, or a markdown path inside a node."""
+    text = str(raw or "").strip().replace("\\", "/").strip("/")
+    if not text:
+        raise ValueError("path 不能为空")
+    if text.endswith(".md"):
+        text = text.rsplit("/", 1)[0] if "/" in text else ""
+    nodes = nodes or _load_nodes()
+    for candidate in (text, f"trees/{text}"):
+        if candidate in nodes:
+            return candidate
+    raise ValueError(f"未知节点: {raw}")
+
+
+def search_nodes(args: dict) -> dict:
+    query = str(args.get("query", "")).strip()
+    if not query:
+        return {"query": "", "results": [], "index": index_status()}
+    top = max(1, min(int(args.get("top", 5)), 50))
+    expand = bool(args.get("expand", True))
+    results = ki.search_index(query, top=top, index_dir=INDEX_DIR, expand=expand)
+    return {"query": query, "results": results, "index": index_status()}
+
+
+def get_node(args: dict) -> dict:
+    nodes = _load_nodes()
+    path = normalize_path(args.get("path", ""), nodes)
+    node = nodes[path]
+    node_dir = REPO / path
+    md = ki.node_md(node_dir)
+    if md is None:
+        raise ValueError(f"节点缺少 md: {path}")
+    fields, body = ki.parse_front_matter(md.read_text(encoding="utf-8"))
+    max_chars = max(0, int(args.get("max_chars", 0)))
+    if max_chars:
+        body = body[:max_chars]
+    graph = _load_graph()
+    return {
+        "path": path,
+        "title": node.get("title", ""),
+        "title_en": node.get("title_en", ""),
+        "description": node.get("description", ""),
+        "description_zh": node.get("description_zh", ""),
+        "front_matter": fields,
+        "body": body,
+        "sections": node.get("sections", []),
+        "questions": node.get("questions", []),
+        "links": _links_for(path, graph),
+        "backlinks": _backlinks_for(path, graph),
+        "object": node.get("object"),
+        "lists": node.get("lists", []),
+        "sources": node.get("sources", []),
+        "review_after": node.get("review_after"),
+    }
+
+
+def _links_for(path: str, graph: dict) -> dict:
+    node = graph.get("nodes", {}).get(path, {"out": [], "in": []})
+    out = []
+    for edge in graph.get("edges", []):
+        if edge.get("source") == path and edge.get("target") in node.get("out", []):
+            out.append(edge)
+    unresolved = [e for e in graph.get("unresolved_edges", []) if e.get("source") == path]
+    return {"out": out, "unresolved": unresolved}
+
+
+def _backlinks_for(path: str, graph: dict) -> list[dict]:
+    node = graph.get("nodes", {}).get(path, {"out": [], "in": []})
+    result = []
+    for edge in graph.get("edges", []):
+        if edge.get("target") == path and edge.get("source") in node.get("in", []):
+            result.append(edge)
+    return result
+
+
+def get_links(args: dict) -> dict:
+    nodes = _load_nodes()
+    path = normalize_path(args.get("path", ""), nodes)
+    return {"path": path, **_links_for(path, _load_graph())}
+
+
+def get_backlinks(args: dict) -> dict:
+    nodes = _load_nodes()
+    path = normalize_path(args.get("path", ""), nodes)
+    return {"path": path, "backlinks": _backlinks_for(path, _load_graph())}
+
+
+def list_questions(args: dict) -> dict:
+    nodes = _load_nodes()
+    path_arg = str(args.get("path", "")).strip()
+    paths = [normalize_path(path_arg, nodes)] if path_arg else sorted(nodes)
+    limit = max(1, min(int(args.get("limit", 100)), 500))
+    items = []
+    total = 0
+    for path in paths:
+        for q in nodes[path].get("questions", []):
+            total += 1
+            if len(items) < limit:
+                items.append({"path": path, **q})
+    return {"total": total, "items": items}
+
+
+def stats(_: dict | None = None) -> dict:
+    nodes = _load_nodes()
+    graph = _load_graph()
+    manifest_path = INDEX_DIR / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    questions = sum(len(n.get("questions", [])) for n in nodes.values())
+    links = sum(len(n.get("links", [])) for n in nodes.values())
+    objects = sum(1 for n in nodes.values() if n.get("object"))
+    lists = sum(len(n.get("lists", [])) for n in nodes.values())
+    return {
+        "nodes": len(nodes),
+        "questions": questions,
+        "links": links,
+        "edges": len(graph.get("edges", [])),
+        "unresolved_edges": len(graph.get("unresolved_edges", [])),
+        "objects": objects,
+        "object_coverage": round(objects / len(nodes), 4) if nodes else 0.0,
+        "list_files": lists,
+        "manifest": manifest,
+        "index": index_status(),
+    }
+
+
+TOOLS = [
+    {
+        "name": "search_nodes",
+        "description": "按自然语言问题检索 kb-tree 节点，返回节点路径、标题、命中章节、来源与索引状态。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "自然语言问题或关键词"},
+                "top": {"type": "integer", "description": "返回条数，默认 5，最大 50"},
+                "expand": {"type": "boolean", "description": "是否做 links.csv 1 跳图扩展，默认 true"},
+            },
+            "required": ["query"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_node",
+        "description": "读取一个节点的 front matter、正文、章节、问题、出链/反链、object 与清单元数据。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "节点目录或节点 md 路径，如 trees/career/resume"},
+                "max_chars": {"type": "integer", "description": "正文截断字符数，0=全文，默认 0"},
+            },
+            "required": ["path"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_links",
+        "description": "列出一个节点的出链与未解析链接（缺失目标或自指）。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"path": {"type": "string"}},
+            "required": ["path"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_backlinks",
+        "description": "列出引用某个节点的反链。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"path": {"type": "string"}},
+            "required": ["path"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_questions",
+        "description": "列出问题夹具；可指定节点，也可列全库。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "可选，节点目录"},
+                "limit": {"type": "integer", "description": "返回条数，默认 100，最大 500"},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "stats",
+        "description": "知识库统计：节点、问题、links、图边、object 覆盖率、清单文件与索引新鲜度。",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "verify_index",
+        "description": "检查索引是否与源文件一致；不一致时返回缺失节点或过期原因。",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+]
+
+RESOURCES = [
+    {"uri": "kb://stats", "name": "知识库统计", "mimeType": "application/json"},
+    {"uri": "kb://manifest", "name": "索引构建信息", "mimeType": "application/json"},
+]
+
+
+def call_tool(name: str, args: dict) -> dict:
+    if name == "search_nodes":
+        return search_nodes(args)
+    if name == "get_node":
+        return get_node(args)
+    if name == "get_links":
+        return get_links(args)
+    if name == "get_backlinks":
+        return get_backlinks(args)
+    if name == "list_questions":
+        return list_questions(args)
+    if name == "stats":
+        return stats(args)
+    if name == "verify_index":
+        return index_status(force=True)
+    raise ValueError(f"未知工具: {name}")
+
+
+def read_resource(uri: str) -> dict:
+    if uri == "kb://stats":
+        return stats({})
+    if uri == "kb://manifest":
+        path = INDEX_DIR / "manifest.json"
+        if not path.exists():
+            raise ValueError("manifest.json 不存在，请先运行 build_index.py")
+        return json.loads(path.read_text(encoding="utf-8"))
+    raise ValueError(f"未知资源: {uri}")
+
+
+def send(msg: dict):
+    sys.stdout.write(json.dumps(msg, ensure_ascii=False) + "\n")
+    sys.stdout.flush()
+
+
+def reply(rid, result):
+    send({"jsonrpc": "2.0", "id": rid, "result": result})
+
+
+def error(rid, code, message):
+    send({"jsonrpc": "2.0", "id": rid, "error": {"code": code, "message": message}})
+
+
+def handle(msg: dict):
+    method = msg.get("method")
+    rid = msg.get("id")
+    params = msg.get("params") or {}
+
+    if method == "initialize":
+        want = params.get("protocolVersion", DEFAULT_PROTOCOL)
+        ver = want if want in SUPPORTED_PROTOCOLS else DEFAULT_PROTOCOL
+        reply(rid, {
+            "protocolVersion": ver,
+            "capabilities": {
+                "tools": {"listChanged": False},
+                "resources": {"subscribe": False, "listChanged": False},
+            },
+            "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
+        })
+        return
+    if method in ("notifications/initialized", "notifications/cancelled"):
+        return
+    if method == "ping":
+        reply(rid, {})
+        return
+    if method == "tools/list":
+        reply(rid, {"tools": TOOLS})
+        return
+    if method == "tools/call":
+        try:
+            data = call_tool(params.get("name"), params.get("arguments") or {})
+            reply(rid, {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}], "isError": False})
+        except Exception as exc:
+            reply(rid, {"content": [{"type": "text", "text": f"错误: {exc}"}], "isError": True})
+        return
+    if method == "resources/list":
+        reply(rid, {"resources": RESOURCES})
+        return
+    if method == "resources/read":
+        uri = params.get("uri")
+        try:
+            data = read_resource(uri)
+            reply(rid, {"contents": [{"uri": uri, "mimeType": "application/json",
+                                     "text": json.dumps(data, ensure_ascii=False, indent=2)}]})
+        except Exception as exc:
+            error(rid, -32602, str(exc))
+        return
+    if method == "prompts/list":
+        reply(rid, {"prompts": []})
+        return
+    if rid is not None:
+        error(rid, -32601, f"不支持的方法: {method}")
+
+
+def main():
+    status = index_status(force=True)
+    log(f"{SERVER_NAME} MCP 就绪，index={INDEX_DIR}，fresh={status.get('ok')}")
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        try:
+            handle(msg)
+        except Exception as exc:
+            if msg.get("id") is not None:
+                error(msg["id"], -32603, f"内部错误: {exc}")
+
+
+if __name__ == "__main__":
+    main()

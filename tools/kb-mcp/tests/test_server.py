@@ -1,0 +1,92 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/kb-index"))
+sys.path.insert(0, str(ROOT / "tools/kb-mcp"))
+import kb_index as ki  # noqa: E402
+import server as mcp  # noqa: E402
+
+
+def write_node(root: Path, rel: str, name: str, body: str, links: str = "", questions: str = ""):
+    d = root / rel
+    d.mkdir(parents=True)
+    (d / f"{d.name}.md").write_text(
+        f'---\ndescription: "d"\n描述: "d"\nname: "{name}"\n名称: "{name}"\n---\n\n{body}\n\n## 参考资料\n\n- https://example.com/{name.lower()}\n',
+        encoding="utf-8",
+    )
+    (d / "links.csv").write_text("term,target\n" + links, encoding="utf-8")
+    if questions:
+        (d / "questions.jsonl").write_text(questions, encoding="utf-8")
+
+
+class MCPServerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+        self.index = self.repo / "index"
+        write_node(
+            self.repo, "trees/demo/agent", "Agent",
+            "# Agent\n\n## 一句话定义\n\nAgent 是能观察、决策并行动的循环。\n\n## 最小循环\n\n观察、思考、行动。",
+            links="工具,trees/demo/agent/tool\n",
+            questions='{"q": "Agent 是什么？", "section": "一句话定义", "aliases": ["Agent 定义"]}\n',
+        )
+        write_node(self.repo, "trees/demo/agent/tool", "Tool", "# Tool\n\n## 用途\n\n工具让 Agent 操作外部世界。")
+        write_node(self.repo, "trees/demo/demo", "Demo", "# Demo\n\n## 范围\n\n演示树。")
+        ki.build_index(
+            repo=self.repo,
+            tree_roots=["trees/demo"],
+            index_dir=self.index,
+            review_path=self.repo / "review.json",
+            aliases_path=self.repo / "aliases.csv",
+        )
+        self.old = (mcp.REPO, mcp.TREES, mcp.INDEX_DIR, mcp.REVIEW, mcp.ALIASES, mcp._status_cache["data"])
+        mcp.REPO = self.repo
+        mcp.TREES = ["trees/demo"]
+        mcp.INDEX_DIR = self.index
+        mcp.REVIEW = self.repo / "review.json"
+        mcp.ALIASES = self.repo / "aliases.csv"
+        mcp._status_cache["data"] = None
+
+    def tearDown(self):
+        mcp.REPO, mcp.TREES, mcp.INDEX_DIR, mcp.REVIEW, mcp.ALIASES, mcp._status_cache["data"] = self.old
+        self.tmp.cleanup()
+
+    def test_search_get_and_graph(self):
+        result = mcp.search_nodes({"query": "Agent 是什么？", "top": 3})
+        self.assertEqual(result["results"][0]["path"], "trees/demo/agent")
+        self.assertEqual(result["results"][0]["matched_section"], "一句话定义")
+
+        node = mcp.get_node({"path": "trees/demo/agent/agent.md", "max_chars": 20})
+        self.assertEqual(node["path"], "trees/demo/agent")
+        self.assertEqual(len(node["body"]), 20)
+        self.assertEqual(node["sections"][0]["line"], 10)
+
+        links = mcp.get_links({"path": "trees/demo/agent"})
+        self.assertEqual(links["out"][0]["target"], "trees/demo/agent/tool")
+        backlinks = mcp.get_backlinks({"path": "trees/demo/agent/tool"})
+        self.assertEqual(backlinks["backlinks"][0]["source"], "trees/demo/agent")
+
+    def test_questions_stats_and_verify(self):
+        questions = mcp.list_questions({"path": "trees/demo/agent"})
+        self.assertEqual(questions["total"], 1)
+        self.assertEqual(questions["items"][0]["q"], "Agent 是什么？")
+
+        stats = mcp.stats({})
+        self.assertEqual(stats["nodes"], 3)
+        self.assertEqual(stats["questions"], 1)
+        self.assertEqual(stats["edges"], 1)
+        self.assertTrue(stats["index"]["ok"])
+
+        self.assertTrue(mcp.call_tool("verify_index", {})["ok"])
+        self.assertEqual(
+            [t["name"] for t in mcp.TOOLS],
+            ["search_nodes", "get_node", "get_links", "get_backlinks", "list_questions", "stats", "verify_index"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
