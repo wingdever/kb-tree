@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Read-only local Web UI for kb-tree.
+
+Run: python3 tools/kb-web/server.py --open
+The server binds 127.0.0.1 by default and never writes to the knowledge base.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import mimetypes
+import sys
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kb-index"))
+import kb_index as ki  # noqa: E402
+
+REPO = ki.REPO
+INDEX_DIR = ki.DEFAULT_INDEX
+STATIC_DIR = Path(__file__).resolve().parent / "web"
+
+
+def load_nodes() -> dict[str, dict]:
+    return ki.load_nodes(INDEX_DIR)
+
+
+def load_graph() -> dict:
+    return json.loads((INDEX_DIR / "graph.json").read_text(encoding="utf-8"))
+
+
+def normalize_path(raw: str, nodes: dict[str, dict] | None = None) -> str:
+    text = str(raw or "").strip().replace("\\", "/").strip("/")
+    if text.endswith(".md"):
+        text = text.rsplit("/", 1)[0] if "/" in text else ""
+    nodes = nodes or load_nodes()
+    for candidate in (text, f"trees/{text}"):
+        if candidate in nodes:
+            return candidate
+    raise ValueError(f"未知节点: {raw}")
+
+
+def snippet(node: dict, query: str, width: int = 160) -> str:
+    body = (node.get("body") or "").replace("\n", " ")
+    q = query.strip().lower()
+    pos = body.lower().find(q) if q else -1
+    if pos < 0:
+        return body[:width] + ("…" if len(body) > width else "")
+    start = max(0, pos - width // 3)
+    end = min(len(body), start + width)
+    return ("…" if start else "") + body[start:end] + ("…" if end < len(body) else "")
+
+
+def search(q: str, limit: int = 20) -> dict:
+    query = str(q or "").strip()
+    if not query:
+        return {"query": "", "results": []}
+    results = ki.search_index(query, top=max(1, min(limit, 50)), index_dir=INDEX_DIR, expand=True)
+    nodes = load_nodes()
+    for item in results:
+        item["snippet"] = snippet(nodes[item["path"]], query)
+    return {"query": query, "results": results}
+
+
+def build_tree(nodes: dict[str, dict]) -> dict:
+    root = {"name": "trees", "path": "trees", "children": {}, "node": None}
+    for path, node in nodes.items():
+        parts = path.split("/")
+        current = root
+        for i, part in enumerate(parts):
+            if i == 0:
+                continue
+            prefix = "/".join(parts[: i + 1])
+            current = current["children"].setdefault(
+                part, {"name": part, "path": prefix, "children": {}, "node": None}
+            )
+            if i == len(parts) - 1:
+                current["node"] = {"path": path, "title": node.get("title", ""), "tree": node.get("tree", "")}
+    return _tree_list(root)
+
+
+def _tree_list(node: dict) -> dict:
+    children = [_tree_list(child) for _, child in sorted(node["children"].items())]
+    return {
+        "name": node["name"],
+        "path": node["path"],
+        "node": node["node"],
+        "children": children,
+    }
+
+
+def node_detail(path: str) -> dict:
+    nodes = load_nodes()
+    path = normalize_path(path, nodes)
+    node = nodes[path]
+    md = ki.node_md(REPO / path)
+    if md is None:
+        raise ValueError(f"节点缺少 md: {path}")
+    fields, body = ki.parse_front_matter(md.read_text(encoding="utf-8"))
+    graph = load_graph()
+    return {
+        "path": path,
+        "title": node.get("title", ""),
+        "title_en": node.get("title_en", ""),
+        "description": node.get("description", ""),
+        "description_zh": node.get("description_zh", ""),
+        "front_matter": fields,
+        "body": body,
+        "sections": node.get("sections", []),
+        "questions": node.get("questions", []),
+        "links": _out_edges(path, graph),
+        "backlinks": _in_edges(path, graph),
+        "unresolved_links": [e for e in graph.get("unresolved_edges", []) if e.get("source") == path],
+        "object": node.get("object"),
+        "lists": node.get("lists", []),
+        "sources": node.get("sources", []),
+        "review_after": node.get("review_after"),
+    }
+
+
+def _out_edges(path: str, graph: dict) -> list[dict]:
+    out = graph.get("nodes", {}).get(path, {}).get("out", [])
+    return [e for e in graph.get("edges", []) if e.get("source") == path and e.get("target") in out]
+
+
+def _in_edges(path: str, graph: dict) -> list[dict]:
+    inc = graph.get("nodes", {}).get(path, {}).get("in", [])
+    return [e for e in graph.get("edges", []) if e.get("target") == path and e.get("source") in inc]
+
+
+def stats() -> dict:
+    nodes = load_nodes()
+    graph = load_graph()
+    manifest_path = INDEX_DIR / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    return {
+        "nodes": len(nodes),
+        "questions": sum(len(n.get("questions", [])) for n in nodes.values()),
+        "links": sum(len(n.get("links", [])) for n in nodes.values()),
+        "edges": len(graph.get("edges", [])),
+        "unresolved_edges": len(graph.get("unresolved_edges", [])),
+        "objects": sum(1 for n in nodes.values() if n.get("object")),
+        "manifest": manifest,
+    }
+
+
+def orphans() -> dict:
+    nodes = load_nodes()
+    graph = load_graph()
+    items = [
+        {"path": path, "title": node.get("title", "")}
+        for path, node in sorted(nodes.items())
+        if not graph.get("nodes", {}).get(path, {}).get("in")
+    ]
+    return {"count": len(items), "items": items}
+
+
+def broken() -> dict:
+    graph = load_graph()
+    items = graph.get("unresolved_edges", [])
+    return {"count": len(items), "items": items}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "kb-web/0.1"
+
+    def log_message(self, fmt, *args):
+        return
+
+    def _local_ok(self) -> bool:
+        host = (self.headers.get("Host") or "").split(":")[0].strip("[]")
+        return host in ("127.0.0.1", "localhost", "::1")
+
+    def _json(self, data, code=200):
+        body = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _file(self, rel: str):
+        path = (STATIC_DIR / rel).resolve()
+        if STATIC_DIR not in path.parents and path != STATIC_DIR:
+            self.send_error(403)
+            return
+        if not path.is_file():
+            self.send_error(404)
+            return
+        body = path.read_bytes()
+        ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        if path.suffix in (".js", ".css"):
+            ctype += "; charset=utf-8"
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if not self._local_ok():
+            self.send_error(403)
+            return
+        parsed = urlparse(self.path)
+        path = parsed.path
+        query = parse_qs(parsed.query)
+        try:
+            if path == "/api/stats":
+                self._json(stats())
+            elif path == "/api/tree":
+                self._json(build_tree(load_nodes()))
+            elif path == "/api/search":
+                self._json(search((query.get("q") or [""])[0], int((query.get("limit") or ["20"])[0])))
+            elif path == "/api/node":
+                self._json(node_detail((query.get("path") or [""])[0]))
+            elif path == "/api/orphans":
+                self._json(orphans())
+            elif path == "/api/broken":
+                self._json(broken())
+            elif path in ("/", "/index.html"):
+                self._file("index.html")
+            elif path == "/app.js":
+                self._file("app.js")
+            elif path == "/style.css":
+                self._file("style.css")
+            else:
+                self.send_error(404)
+        except ValueError as exc:
+            self._json({"error": str(exc)}, 400)
+        except Exception as exc:
+            self._json({"error": f"内部错误: {exc}"}, 500)
+
+    def do_POST(self):
+        self.send_error(405)
+
+
+def serve(host: str = "127.0.0.1", port: int = 8766, open_browser: bool = False):
+    httpd = ThreadingHTTPServer((host, port), Handler)
+    if open_browser:
+        webbrowser.open(f"http://{host}:{port}/")
+    print(f"kb-web: http://{host}:{port}/", flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Read-only Web UI for kb-tree")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--open", action="store_true")
+    args = parser.parse_args()
+    serve(args.host, args.port, args.open)
+
+
+if __name__ == "__main__":
+    main()

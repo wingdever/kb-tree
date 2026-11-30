@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kb-tree · 知识库</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">kb-tree</div>
+    <input id="search" type="search" placeholder="搜索节点、问题或正文…" autocomplete="off">
+    <div id="stats" class="stats"></div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="tabs">
+      <button data-view="tree" class="active">目录树</button>
+      <button data-view="orphans">孤儿节点</button>
+      <button data-view="broken">失效链接</button>
+    </div>
+    <div id="side" class="side-list"></div>
+  </aside>
+
+  <main class="main">
+    <div id="crumb" class="crumb">选择一个节点</div>
+    <article id="content" class="content">
+      <p class="empty">从左侧目录树或搜索框开始。</p>
+    </article>
+  </main>
+
+  <aside id="meta" class="meta"></aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>
