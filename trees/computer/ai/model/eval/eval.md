@@ -89,9 +89,35 @@ MMMU / MMMU-Pro（大学学科 MCQ）、MathVista、ChartQA、DocVQA、VideoMME�
 
 公开基准用于筛掉不靠谱候选；真正决定发布的是在你自己的流量、你自己的 rubric 上的评测。生产 RAG 的最低可行评测四层：检索指标 + 生成质量 + 失败模式目录 + 生产样本回流。
 
+## 行业场景评测集
+
+> 判断：能力维度决定“考什么能力”，行业场景决定“用什么语料、术语体系和业务规则来考”；两者是交叉关系，不是替代关系。同一道抽取、推理或生成题，换一个行业，正确答案与评分标准都会变。
+
+大模型评测任务集除了按能力维度切，还要按行业场景切。一则 2026-12 的大模型评测岗位说明列出 16 个可选领域：
+
+- 金融
+- 医疗生命科学
+- 电商零售
+- 制造工业
+- 科技基建
+- 专业咨询
+- 教育科研
+- 文娱
+- 农业食品
+- 公共服务
+- 法律
+- 能源环保
+- 物流出行
+- 建筑地产
+- 增长投研
+- 供应链采购
+
+这 16 项是招聘方的业务覆盖口径，不是官方行业分类；边界互有重叠，实际建集时还要按客户、数据源与任务类型再细分。领域名只说明“出题选哪个行业”，不说明该行业需要哪些模型能力；能力维度仍按本页前面的矩阵切。
+
 ## 参考资料
 
 - MMLU: Measuring Massive Multitask Language Understanding：https://arxiv.org/abs/2009.03300
 - HELM: Holistic Evaluation of Language Models：https://arxiv.org/abs/2211.09110
 - GPQA: A Graduate-Level Google-Proof Q&A Benchmark：https://arxiv.org/abs/2311.12022
 - HumanEval: Evaluating Large Language Models Trained on Code：https://arxiv.org/abs/2107.03374
+- 大模型评测岗位招聘说明（2026-12，招聘方未署名）：无公开链接
