@@ -1,0 +1,4 @@
+term,target
+分页,trees/computer/ai/rag/ingestion/crawler/discovery
+去重,trees/computer/ai/rag/ingestion/dedupe
+限速,trees/computer/ai/rag/ingestion/crawler/politeness

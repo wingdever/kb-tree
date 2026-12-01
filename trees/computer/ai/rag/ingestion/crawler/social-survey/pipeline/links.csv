@@ -1,0 +1,5 @@
+term,target
+转录,trees/computer/ai/rag/ingestion/crawler/social-survey/pipeline/transcription
+入库,trees/computer/ai/rag/ingestion/crawler/social-survey/pipeline/ragflow
+解析,trees/computer/ai/rag/ingestion/parse
+去重,trees/computer/ai/rag/ingestion/dedupe

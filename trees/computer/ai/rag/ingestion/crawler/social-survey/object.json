@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "社会调查数据采集",
+  "volatility": "medium",
+  "verify": "平台条款、接口文档与抽样复核"
+}

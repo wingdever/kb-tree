@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "CNKI 论文采集",
+  "volatility": "high",
+  "verify": "授权入口与 PDF 抽检"
+}

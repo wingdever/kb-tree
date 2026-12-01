@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "抖音视频采集",
+  "volatility": "high",
+  "verify": "页面实测与文件校验"
+}

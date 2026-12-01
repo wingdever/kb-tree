@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "CDP 受控浏览器会话",
+  "volatility": "high",
+  "verify": "Chrome DevTools Protocol 文档与页面实测"
+}

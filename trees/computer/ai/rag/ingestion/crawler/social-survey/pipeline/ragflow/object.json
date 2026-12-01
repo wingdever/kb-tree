@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "RAGFlow 入库",
+  "volatility": "high",
+  "verify": "RAGFlow 文档与检索验收"
+}

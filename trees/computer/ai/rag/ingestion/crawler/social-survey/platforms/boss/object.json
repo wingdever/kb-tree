@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "BOSS 直聘岗位采集",
+  "volatility": "high",
+  "verify": "页面抽检与薪资字段复核"
+}

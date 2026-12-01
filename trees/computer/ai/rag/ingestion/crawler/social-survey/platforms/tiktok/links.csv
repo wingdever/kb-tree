@@ -1,0 +1,4 @@
+term,target
+代理,trees/computer/ai/rag/ingestion/crawler/social-survey/setup
+元数据,trees/computer/ai/rag/ingestion/crawler/social-survey/quality
+转录,trees/computer/ai/rag/ingestion/crawler/social-survey/pipeline/transcription

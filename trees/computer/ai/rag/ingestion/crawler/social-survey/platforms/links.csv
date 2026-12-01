@@ -1,0 +1,9 @@
+term,target
+B站,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/bilibili
+抖音,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/douyin
+TikTok,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/tiktok
+知乎,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/zhihu
+BOSS 直聘,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/boss
+裁判文书,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/judicial-docs
+CNKI,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/cnki
+公开 API,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms/labor-api

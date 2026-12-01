@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "视频事实核查",
+  "volatility": "medium",
+  "verify": "核查表与来源链接"
+}

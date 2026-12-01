@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "知乎长文采集",
+  "volatility": "high",
+  "verify": "页面结构与接口响应抽检"
+}

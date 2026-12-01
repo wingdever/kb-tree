@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "采集后处理管线",
+  "volatility": "medium",
+  "verify": "管线运行记录与检索验收"
+}

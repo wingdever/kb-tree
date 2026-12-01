@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "社会调查采集环境",
+  "volatility": "high",
+  "verify": "本机环境检查与依赖版本记录"
+}

@@ -1,0 +1,4 @@
+{"q": "为什么登录态平台要用真实浏览器会话？", "section": "适用边界"}
+{"q": "CDP 的 Target、Page 和 Runtime 分别负责什么？", "section": "CDP 对象模型"}
+{"q": "Runtime.evaluate 不能执行异步函数时怎么办？", "section": "异步与等待"}
+{"q": "浏览器会话常见的失效原因有哪些？", "section": "失败模式"}

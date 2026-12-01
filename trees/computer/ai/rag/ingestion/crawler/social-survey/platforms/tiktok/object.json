@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "TikTok 视频采集",
+  "volatility": "high",
+  "verify": "平台页面与下载文件校验"
+}

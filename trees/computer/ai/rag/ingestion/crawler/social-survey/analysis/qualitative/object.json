@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "内容定性分析",
+  "volatility": "medium",
+  "verify": "编码记录与样本复核"
+}

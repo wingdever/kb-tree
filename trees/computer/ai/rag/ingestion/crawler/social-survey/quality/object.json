@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "采集质量与元数据",
+  "volatility": "medium",
+  "verify": "逐文件审计与原文抽检"
+}

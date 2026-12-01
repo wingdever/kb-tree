@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "劳动议题公开检索 API",
+  "volatility": "high",
+  "verify": "OpenAPI 文档与抽样响应"
+}

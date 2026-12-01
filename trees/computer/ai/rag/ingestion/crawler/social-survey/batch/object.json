@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "大规模采集",
+  "volatility": "medium",
+  "verify": "任务状态文件与恢复演练"
+}

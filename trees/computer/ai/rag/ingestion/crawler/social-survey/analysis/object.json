@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "社调内容分析",
+  "volatility": "medium",
+  "verify": "编码记录与证据回链"
+}

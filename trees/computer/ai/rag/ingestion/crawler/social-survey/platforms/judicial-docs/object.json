@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "裁判文书采集",
+  "volatility": "high",
+  "verify": "站点页面与判决字段抽检"
+}

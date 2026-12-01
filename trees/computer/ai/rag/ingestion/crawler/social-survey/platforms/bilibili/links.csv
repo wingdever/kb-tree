@@ -1,0 +1,4 @@
+term,target
+转录,trees/computer/ai/rag/ingestion/crawler/social-survey/pipeline/transcription
+去重,trees/computer/ai/rag/ingestion/dedupe
+限速,trees/computer/ai/rag/ingestion/crawler/politeness

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "语音转录",
+  "volatility": "high",
+  "verify": "音频抽检与模型版本记录"
+}

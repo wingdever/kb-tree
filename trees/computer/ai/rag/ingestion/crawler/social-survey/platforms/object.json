@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "平台采集矩阵",
+  "volatility": "high",
+  "verify": "平台页面、接口文档与授权范围"
+}

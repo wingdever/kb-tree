@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "哔哩哔哩视频采集",
+  "volatility": "high",
+  "verify": "平台页面、接口响应与字幕抽检"
+}

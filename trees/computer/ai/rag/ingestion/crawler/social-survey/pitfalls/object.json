@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "采集失败模式",
+  "volatility": "medium",
+  "verify": "故障记录与复现样本"
+}
