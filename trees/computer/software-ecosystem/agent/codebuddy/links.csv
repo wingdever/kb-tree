@@ -1,8 +1,0 @@
-term,target
-API,trees/computer/ai/api
-HTTP,trees/computer/networking
-SSE,trees/computer/networking
-ACP,trees/computer/ai/agent/interop/protocols/acp
-A2A,trees/computer/ai/agent/interop/protocols/a2a
-无头,trees/computer/ai/agent/architecture/action-surface
-权限,trees/computer/ai/agent/engineering/safety

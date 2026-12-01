@@ -27,20 +27,20 @@
 
 | 指标 | 当前值 | 判断 |
 |---|---:|---|
-| 主树节点 | 492 | 规模已够，进入治理期 |
-| 全库节点 | 581 | 含 general / career / vendor 等树 |
-| `links.csv` 边 | 859 | 平均 1.48 条/节点 |
+| 主树节点 | 495 | 规模已够，进入治理期 |
+| 全库节点 | 584 | 含 general / career / vendor 等树 |
+| `links.csv` 边 | 873 | 平均 1.49 条/节点 |
 | 仅有表头的 `links.csv` | 139 | 节点自足允许，核心节点已无孤立 |
-| 零入边节点 | 262 | 发现路径不足 |
+| 零入边节点 | 263 | 发现路径不足 |
 | 双向皆零节点 | 16 | 优先治理核心节点 |
-| `questions.jsonl` 条目 | 2,688 | 平均 4.6 条/节点，覆盖良好 |
-| 带 aliases 的问题 | 1,109（41.3%） | 全库仍偏低；核心集合已达 100% |
-| `object.json` | 260/581（44.8%） | 核心 32/32；产品卡与核心节点已补 |
-| 正文 <2,000 字符 | 349/581 | 其中多数是 Tier C 产品卡片，不应统一灌水 |
+| `questions.jsonl` 条目 | 2,691 | 平均 4.6 条/节点，覆盖良好 |
+| 带 aliases 的问题 | 1,113（41.4%） | 全库仍偏低；核心集合已达 100% |
+| `object.json` | 260/584（44.5%） | 核心 32/32；产品卡与核心节点已补 |
+| 正文 <2,000 字符 | 349/584 | 其中多数是 Tier C 产品卡片，不应统一灌水 |
 | 叶子节点 | 460 | 其中 265 个 <2,000 字符 |
 | `.list.csv` | 6 个 / 244 条 | 清单型内容外置不足 |
 | 无 `## 参考资料` 节点 | 28 | 多为父节点，不是主要问题 |
-| 提到额度/价格/API 的节点 | 274 | 高波动面很大 |
+| 提到额度/价格/API 的节点 | 275 | 高波动面很大 |
 | `review-queue.json` 条目 | 50 | 已覆盖主要高波动节点 |
 | 重复标题 | 0 组 | Codex 重复已修 |
 
@@ -112,7 +112,7 @@
 
 ### 5.1 修重复 Codex
 
-- [x] 保留 `trees/computer/software-ecosystem/agent/codex` 为 canonical 全量节点。
+- [x] 保留 `trees/computer/software/software-ecosystem/agent/codex` 为 canonical 全量节点。
 - [x] 把 `trees/computer/ai/free-credit/coding-agents/codex` 的标题改为“Codex 免费额度”，正文只讲 Free/Go 额度、入口、限制与风险。
 - [x] 在该节点 `links.csv` 增加指向 canonical Codex 的链接；不要复制两份完整介绍。
 - [x] 跑 `bash tools/check.sh`，确认链接目标与标题不冲突。

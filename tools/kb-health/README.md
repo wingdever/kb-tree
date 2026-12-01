@@ -2,6 +2,18 @@
 
 统计 kb-tree 的健康度。它只读仓库，不修改知识节点。
 
+## 子节点扇出
+
+`child_fanout.py` 检查每个知识节点的直接子节点数量。默认阈值 12；超过阈值的节点应分组，或在 `skills/kb-tree/references/child-fanout-exceptions.json` 登记例外并写明理由。
+
+```bash
+python3 tools/kb-health/child_fanout.py              # 只报超限
+python3 tools/kb-health/child_fanout.py --all        # 按子节点数排序看全部
+python3 tools/kb-health/child_fanout.py --strict     # 超限或例外失效时返回非零
+```
+
+它只统计「目录 + 同名 md」的知识节点，普通文件夹不算子节点。`tools/check.sh` 已包含 `--strict` 检查。
+
 ## 用法
 
 ```bash

@@ -213,5 +213,6 @@ name: "English Full Name"
 - [ ] `questions.jsonl`（若有）每行可解析、字段齐全，`section` 与同级同名 md 的 H2/H3 标题逐字一致。
 - [ ] `object.json`（若有）三轴取值在枚举内，一个节点一个三元组，`canonical` 与 md 所述对象一致。
 - [ ] 每个节点都有 `links.csv`，表头为 `term,target`；单个词或词形组至少一个词形能在正文找到，目标节点存在且不是自己。
+- [ ] 每个节点的直接子节点不超过 12 个；超过时先分组，确有必要才在 `references/child-fanout-exceptions.json` 登记例外并写明理由（`python3 tools/kb-health/child_fanout.py --strict`）。
 - [ ] 清单型节点若有 `<节点名>.list.csv`，表头为 `name,group,source,url,note` 或 `name,group,source,url,note,size`，一行一个条目，`name` 不重复，`url` 为 http(s)，`size` 带计量对象且标明为估算。
 - [ ] 同一问题全树只有一个 `primary`，每条 `perspective` 都有 `owner` 且路径存在。

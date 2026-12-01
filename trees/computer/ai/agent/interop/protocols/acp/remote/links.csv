@@ -1,7 +1,7 @@
 term,target
 ACP,trees/computer/ai/agent/interop/protocols/acp
-CodeBuddy,trees/computer/software-ecosystem/agent/codebuddy
-SSE,trees/computer/networking
+CodeBuddy,trees/computer/software/software-ecosystem/agent/codebuddy
+SSE,trees/computer/systems/networking
 权限,trees/computer/ai/agent/engineering/safety
 沙箱,trees/computer/ai/agent/engineering/sandbox
 断线重连,trees/computer/ai/agent/architecture/durability

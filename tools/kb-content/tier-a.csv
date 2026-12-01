@@ -36,6 +36,6 @@ trees/computer/ai/model/fine-tune/data,model,微调数据
 trees/computer/ai/model/distill,model,蒸馏
 trees/computer/ai/model/inference,model,推理优化
 trees/computer/ai/hardware,hardware,可运行大模型的硬件
-trees/computer/aidc,aidc,AIDC 总览
-trees/computer/aidc/workload,aidc,训练与推理负载
-trees/computer/aidc/economics,aidc,AIDC 经济性
+trees/computer/systems/aidc,aidc,AIDC 总览
+trees/computer/systems/aidc/workload,aidc,训练与推理负载
+trees/computer/systems/aidc/economics,aidc,AIDC 经济性

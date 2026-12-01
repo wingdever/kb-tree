@@ -27,6 +27,7 @@ python3 tools/kb-web/server.py --open   # 本地只读 Web
 | 动作 | 命令/口径 | 失败条件 |
 |---|---|---|
 | 全库巡检 | `bash tools/check.sh` | 任一错误 |
+| 子节点扇出 | `python3 tools/kb-health/child_fanout.py --strict` | 超 12 个子节点或例外失效 |
 | 健康度 | `python3 tools/kb-health/kb_health.py` | 只记录，不单独阻断 |
 | 引用检查 | `python3 tools/ref-check/ref_check.py --strict --timeout 10 --retries 2` | 失效或到期 |
 | 复查队列 | `python3 tools/kb-content/stage4_audit.py --strict` | 逾期、缺截至日期、间隔错误 |
@@ -61,12 +62,12 @@ python3 tools/kb-web/server.py --open   # 本地只读 Web
 4. 近重复标题对，确认是否应合并或拆分。
 5. 无参考资料且内容有断言却无来源的节点。
 
-## 当前基线（2026-11-30）
+## 当前基线（2026-12-01）
 
-- 节点 581，links 边 859；索引 alias 3,095。
-- 问题 2,688，带 aliases 1,110（41.3%）。
-- `object.json` 260/581（44.8%）。
-- 零入边 262，双向皆零 16。
+- 节点 584，links 边 873；索引 alias 3,107。
+- 问题 2,691，带 aliases 1,113（41.4%）。
+- `object.json` 260/584（44.5%）。
+- 零入边 263，双向皆零 16。
 - 复查队列 50，逾期 0。
 - 核心 32：aliases 100.0%，object 100.0%，孤立 0。
 - 55 条评测：recall@5 1.0，MRR 0.99，章节命中 1.0，引用支撑 1.0。

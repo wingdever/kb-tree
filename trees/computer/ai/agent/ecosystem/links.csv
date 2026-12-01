@@ -2,7 +2,7 @@ term,target
 MCP,trees/computer/ai/agent/interop/mcp
 A2A,trees/computer/ai/agent/interop/protocols/a2a
 ACP,trees/computer/ai/agent/interop/protocols/acp
-CodeBuddy,trees/computer/software-ecosystem/agent/codebuddy
+CodeBuddy,trees/computer/software/software-ecosystem/agent/codebuddy
 模型,trees/computer/ai/model
 沙箱,trees/computer/ai/agent/engineering/sandbox
 权限,trees/computer/ai/agent/engineering/safety
