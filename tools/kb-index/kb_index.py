@@ -236,7 +236,7 @@ def read_scenario_configs(path: Path = DEFAULT_SCENARIOS) -> tuple[list[dict], l
         if not isinstance(data, dict):
             errors.append(f"{fp.name}: 顶层必须是对象")
             continue
-        unknown = sorted(set(data) - {"id", "name", "description", "include", "exclude", "version"})
+        unknown = sorted(set(data) - {"id", "name", "description", "include", "exclude", "parent", "inherit", "version"})
         if unknown:
             errors.append(f"{fp.name}: 未知字段 {', '.join(unknown)}")
         sid = str(data.get("id") or fp.stem).strip()
@@ -253,6 +253,21 @@ def read_scenario_configs(path: Path = DEFAULT_SCENARIOS) -> tuple[list[dict], l
             errors.append(f"{fp.name}: name 不能为空")
         if not description:
             errors.append(f"{fp.name}: description 不能为空")
+        parent = str(data.get("parent") or "").strip() or None
+        inherit = str(data.get("inherit") or "").strip().lower() or None
+        if parent is None:
+            if inherit is not None:
+                errors.append(f"{fp.name}: 顶层场景不能设置 inherit")
+            inherit = "none"
+        else:
+            if not SCENARIO_ID.match(parent):
+                errors.append(f"{fp.name}: parent 必须是 kebab-case: {parent!r}")
+            if parent == sid:
+                errors.append(f"{fp.name}: parent 不能指向自己")
+            if inherit is None:
+                inherit = "subset"
+            if inherit not in {"subset", "extend"}:
+                errors.append(f"{fp.name}: inherit 只能是 subset 或 extend")
         include = data.get("include")
         exclude = data.get("exclude", [])
         if not isinstance(include, list) or not include:
@@ -271,6 +286,8 @@ def read_scenario_configs(path: Path = DEFAULT_SCENARIOS) -> tuple[list[dict], l
             "id": sid,
             "name": name,
             "description": description,
+            "parent": parent,
+            "inherit": inherit,
             "include": [str(x).strip() for x in include],
             "exclude": [str(x).strip() for x in exclude],
         }
@@ -305,6 +322,20 @@ def validate_scenarios(
                 errors.append(f"{label}: include 与 exclude 相同: {item}")
         if not any(p in known for p in config["include"]):
             errors.append(f"{label}: include 没有任何有效节点")
+    node_sets, resolve_errors = scenario_node_sets(configs, known)
+    errors.extend(resolve_errors)
+    by_id = {config["id"]: config for config in configs}
+    for config in configs:
+        label = config["id"]
+        if not node_sets.get(label):
+            errors.append(f"{label}: 场景为空")
+        parent = config.get("parent")
+        if parent and config.get("inherit") == "subset" and parent in by_id:
+            own = set(scenario_closure(config, known))
+            parent_nodes = node_sets.get(parent, set())
+            outside = sorted(own - parent_nodes)
+            if outside:
+                errors.append(f"{label}: subset 子场景超出父场景: {outside[:3]}")
     return configs, errors
 
 
@@ -322,16 +353,65 @@ def scenario_closure(config: dict, node_paths: Iterable[str]) -> list[str]:
     return sorted(included - excluded)
 
 
+def scenario_node_sets(configs: list[dict], node_paths: Iterable[str]) -> tuple[dict[str, set[str]], list[str]]:
+    """Resolve parent/child scenario membership.
+
+    Top-level scenarios use their own include/exclude closure. A child with
+    `inherit=subset` is intersected with its parent closure; `inherit=extend`
+    is unioned. The parent chain is resolved recursively, with cycle detection.
+    """
+    paths = set(node_paths)
+    by_id = {config["id"]: config for config in configs}
+    memo: dict[str, set[str]] = {}
+    stack: set[str] = set()
+    errors: list[str] = []
+
+    def resolve(sid: str) -> set[str]:
+        if sid in memo:
+            return memo[sid]
+        if sid in stack:
+            errors.append(f"{sid}: 场景 parent 出现循环")
+            return set()
+        config = by_id[sid]
+        stack.add(sid)
+        own = set(scenario_closure(config, paths))
+        parent = config.get("parent")
+        if parent:
+            if parent not in by_id:
+                errors.append(f"{sid}: parent 不存在: {parent}")
+                parent_nodes = set()
+            else:
+                parent_nodes = resolve(parent)
+            if config.get("inherit") == "extend":
+                nodes = own | parent_nodes
+            else:
+                nodes = own & parent_nodes
+        else:
+            nodes = own
+        stack.remove(sid)
+        memo[sid] = nodes
+        return nodes
+
+    for config in configs:
+        resolve(config["id"])
+    return memo, errors
+
+
 def build_scenario_index(configs: list[dict], node_paths: Iterable[str]) -> tuple[dict, dict[str, list[str]]]:
     paths = set(node_paths)
+    node_sets, resolve_errors = scenario_node_sets(configs, paths)
+    if resolve_errors:
+        raise ValueError("场景继承校验失败: " + "；".join(resolve_errors))
     scenarios = []
     membership: dict[str, list[str]] = defaultdict(list)
     for config in configs:
-        nodes = scenario_closure(config, paths)
+        nodes = sorted(node_sets.get(config["id"], set()))
         scenarios.append({
             "id": config["id"],
             "name": config["name"],
             "description": config["description"],
+            "parent": config.get("parent"),
+            "inherit": config.get("inherit", "none"),
             "include": config["include"],
             "exclude": config["exclude"],
             "node_count": len(nodes),

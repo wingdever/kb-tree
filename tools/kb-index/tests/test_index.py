@@ -128,6 +128,71 @@ class IndexTests(unittest.TestCase):
             )
             self.assertTrue(result["ok"])
 
+    def test_scenario_parent_subset_and_extend(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            scenario_dir = repo / "scenarios"
+            scenario_dir.mkdir()
+            (scenario_dir / "base.json").write_text(json.dumps({
+                "version": 1, "id": "base", "name": "基础", "description": "父场景",
+                "include": ["trees/demo/agent"], "exclude": [],
+            }), encoding="utf-8")
+            (scenario_dir / "child.json").write_text(json.dumps({
+                "version": 1, "id": "child", "name": "子场景", "description": "子集",
+                "parent": "base", "inherit": "subset",
+                "include": ["trees/demo/agent/tool"], "exclude": [],
+            }), encoding="utf-8")
+            (scenario_dir / "ext.json").write_text(json.dumps({
+                "version": 1, "id": "ext", "name": "扩展", "description": "并集",
+                "parent": "base", "inherit": "extend",
+                "include": ["trees/demo/demo"], "exclude": [],
+            }), encoding="utf-8")
+            index = repo / "index"
+            ki.build_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv", scenario_dir)
+            scenario_doc = json.loads((index / "scenarios.json").read_text(encoding="utf-8"))
+            counts = {s["id"]: s["node_count"] for s in scenario_doc["scenarios"]}
+            self.assertEqual(counts, {"base": 2, "child": 1, "ext": 3})
+            nodes = ki.load_nodes(index)
+            self.assertEqual(nodes["trees/demo/agent/tool"]["scenarios"], ["base", "child", "ext"])
+            self.assertEqual(nodes["trees/demo/demo"]["scenarios"], ["ext"])
+            self.assertEqual(nodes["trees/demo/agent"]["scenarios"], ["base", "ext"])
+
+    def test_scenario_subset_rejects_node_outside_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            scenario_dir = repo / "scenarios"
+            scenario_dir.mkdir()
+            (scenario_dir / "base.json").write_text(json.dumps({
+                "version": 1, "id": "base", "name": "基础", "description": "父场景",
+                "include": ["trees/demo/agent"], "exclude": [],
+            }), encoding="utf-8")
+            (scenario_dir / "bad.json").write_text(json.dumps({
+                "version": 1, "id": "bad", "name": "坏子场景", "description": "越界",
+                "parent": "base", "include": ["trees/demo/demo"], "exclude": [],
+            }), encoding="utf-8")
+            configs, errors = ki.validate_scenarios(
+                repo, scenario_dir, {"trees/demo/agent", "trees/demo/agent/tool", "trees/demo/demo"}
+            )
+            self.assertTrue(any("subset 子场景超出父场景" in e for e in errors))
+
+    def test_scenario_parent_cycle_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            scenario_dir = repo / "scenarios"
+            scenario_dir.mkdir()
+            for sid, parent in (("a", "b"), ("b", "a")):
+                (scenario_dir / f"{sid}.json").write_text(json.dumps({
+                    "version": 1, "id": sid, "name": sid, "description": "循环测试",
+                    "parent": parent, "include": ["trees/demo/agent"], "exclude": [],
+                }), encoding="utf-8")
+            configs, errors = ki.validate_scenarios(
+                repo, scenario_dir, {"trees/demo/agent", "trees/demo/agent/tool", "trees/demo/demo"}
+            )
+            self.assertTrue(any("循环" in e for e in errors))
+
     def test_scenario_validation_rejects_bad_exclude(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

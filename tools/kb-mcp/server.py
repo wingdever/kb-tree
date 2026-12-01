@@ -196,7 +196,7 @@ def stats(_: dict | None = None) -> dict:
             "count": len(scenario_doc.get("scenarios", [])),
             "memberships": scenario_nodes,
             "items": [
-                {"id": s.get("id"), "name": s.get("name"), "node_count": s.get("node_count", 0)}
+                {"id": s.get("id"), "name": s.get("name"), "parent": s.get("parent"), "inherit": s.get("inherit"), "node_count": s.get("node_count", 0)}
                 for s in scenario_doc.get("scenarios", [])
             ],
         },

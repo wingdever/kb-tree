@@ -2,14 +2,18 @@
   "version": 1,
   "id": "agent-dev",
   "name": "Agent 开发",
-  "description": "设计、实现、评测与部署 Agent 的任务场景：Agent 循环与工具调用、RAG、模型接入与推理、后端服务与容器化交付。",
+  "description": "设计、实现、评测与部署 Agent 的任务场景：Agent 循环与工具调用、RAG、模型接入与推理、后端服务、编码构建与容器化交付。",
   "include": [
     "trees/computer/ai/agent",
     "trees/computer/ai/rag",
     "trees/computer/ai/api",
     "trees/computer/ai/model",
     "trees/computer/software/software-engineering/backend",
-    "trees/computer/software/software-engineering/containerization"
+    "trees/computer/software/software-engineering/containerization",
+    "trees/computer/software/software-engineering/vibe-coding",
+    "trees/computer/software/software-engineering/spec-driven",
+    "trees/computer/software/software-engineering/build",
+    "trees/computer/software/programming-languages"
   ],
   "exclude": [
     "trees/computer/ai/model/pretrain",

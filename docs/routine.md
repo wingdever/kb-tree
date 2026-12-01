@@ -31,14 +31,14 @@ python3 tools/kb-index/scenario.py show agent-dev
 python3 tools/kb-index/query.py "RAG 怎么做" --scenario agent-dev --strict
 ```
 
-MCP `search_nodes` 的 `scenario` 与 `strict` 参数同口径；`strict` 为 true 时只返回场景内节点。详见 `scenarios/README.md`。
+MCP `search_nodes` 的 `scenario` 与 `strict` 参数同口径；`strict` 为 true 时只返回场景内节点。场景可以用 `parent`/`inherit` 组成分类树，`subset` 子场景取交集，`extend` 子场景取并集。详见 `scenarios/README.md`。
 
 ## 每周
 
 | 动作 | 命令/口径 | 失败条件 |
 |---|---|---|
 | 全库巡检 | `bash tools/check.sh` | 任一错误 |
-| 场景校验 | `python3 tools/kb-index/scenario.py check` | 未知节点、排除失效或场景为空 |
+| 场景校验 | `python3 tools/kb-index/scenario.py check` | 未知节点、排除失效、父子循环、subset 越界或场景为空 |
 | 子节点扇出 | `python3 tools/kb-health/child_fanout.py --strict` | 超 12 个子节点或例外失效 |
 | 健康度 | `python3 tools/kb-health/kb_health.py` | 只记录，不单独阻断 |
 | 引用检查 | `python3 tools/ref-check/ref_check.py --strict --timeout 10 --retries 2` | 失效或到期 |

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "coding-agent",
+  "name": "编码 Agent",
+  "description": "用 Agent 写代码、改代码、跑构建与测试，并约束其编辑、执行与评测边界。",
+  "parent": "agent-dev",
+  "inherit": "subset",
+  "include": [
+    "trees/computer/ai/agent/advanced/coding",
+    "trees/computer/ai/agent/engineering/sandbox",
+    "trees/computer/ai/agent/engineering/eval",
+    "trees/computer/software/software-engineering/vibe-coding",
+    "trees/computer/software/software-engineering/spec-driven",
+    "trees/computer/software/software-engineering/build",
+    "trees/computer/software/programming-languages"
+  ],
+  "exclude": []
+}

@@ -191,7 +191,7 @@ name: "English Full Name"
 
 ## 场景关联
 
-场景是跨树的横向视图，不改变知识树层级，也不写节点 front matter。配置放 `scenarios/<id>.json`，用 `include` 圈子树、`exclude` 去子树；口径是 `include 闭包 - exclude 闭包`，exclude 优先。新增或调整场景后运行 `python3 tools/kb-index/scenario.py check`，再重建索引。场景首版只做布尔关联，不做权重。
+场景是跨树的横向视图，不改变知识树层级，也不写节点 front matter。配置放 `scenarios/<id>.json`，用 `include` 圈子树、`exclude` 去子树；口径是 `include 闭包 - exclude 闭包`，exclude 优先。场景本身可以有一棵分类树：子场景用 `parent` 指父场景，`inherit: subset` 取交集，`inherit: extend` 取并集；首版只允许单父、无环。新增或调整场景后运行 `python3 tools/kb-index/scenario.py check`，再重建索引。场景只做布尔关联，不做权重。
 
 ## 扩展一个已有知识点的标准动作
 

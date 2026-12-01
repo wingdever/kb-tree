@@ -23,9 +23,11 @@ def node_paths(repo: Path) -> set[str]:
 
 
 def print_scenarios(configs: list[dict], paths: set[str]) -> None:
+    node_sets, _ = ki.scenario_node_sets(configs, paths)
     for config in configs:
-        nodes = ki.scenario_closure(config, paths)
-        print(f"{config['id']}\t{config['name']}\t{len(nodes)} nodes")
+        nodes = node_sets.get(config["id"], set())
+        parent = f" parent={config['parent']}/{config['inherit']}" if config.get("parent") else ""
+        print(f"{config['id']}\t{config['name']}\t{len(nodes)} nodes{parent}")
         print(f"  include: {', '.join(config['include'])}")
         if config["exclude"]:
             print(f"  exclude: {', '.join(config['exclude'])}")
@@ -47,13 +49,16 @@ def main() -> int:
             print(f"ERROR {error}", file=sys.stderr)
         return 1
 
+    node_sets, _ = ki.scenario_node_sets(configs, paths)
     if args.action == "check":
         if args.json:
             print(json.dumps([
                 {
                     "id": c["id"],
                     "name": c["name"],
-                    "node_count": len(ki.scenario_closure(c, paths)),
+                    "parent": c.get("parent"),
+                    "inherit": c.get("inherit"),
+                    "node_count": len(node_sets.get(c["id"], set())),
                 }
                 for c in configs
             ], ensure_ascii=False, indent=2))
@@ -69,7 +74,9 @@ def main() -> int:
                     "id": c["id"],
                     "name": c["name"],
                     "description": c["description"],
-                    "node_count": len(ki.scenario_closure(c, paths)),
+                    "parent": c.get("parent"),
+                    "inherit": c.get("inherit"),
+                    "node_count": len(node_sets.get(c["id"], set())),
                 }
                 for c in configs
             ], ensure_ascii=False, indent=2))
@@ -84,7 +91,7 @@ def main() -> int:
     if match is None:
         print(f"未知场景: {args.scenario_id}", file=sys.stderr)
         return 2
-    nodes = ki.scenario_closure(match, paths)
+    nodes = sorted(node_sets.get(match["id"], set()))
     data = {**match, "node_count": len(nodes), "nodes": nodes}
     print(json.dumps(data, ensure_ascii=False, indent=2))
     return 0
