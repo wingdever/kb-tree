@@ -53,15 +53,22 @@ def snippet(node: dict, query: str, width: int = 160) -> str:
     return ("…" if start else "") + body[start:end] + ("…" if end < len(body) else "")
 
 
-def search(q: str, limit: int = 20) -> dict:
+def search(q: str, limit: int = 20, scenario: str | None = None, strict: bool = False) -> dict:
     query = str(q or "").strip()
     if not query:
-        return {"query": "", "results": []}
-    results = ki.search_index(query, top=max(1, min(limit, 50)), index_dir=INDEX_DIR, expand=True)
+        return {"query": "", "scenario": scenario, "strict": strict, "results": []}
+    results = ki.search_index(
+        query,
+        top=max(1, min(limit, 50)),
+        index_dir=INDEX_DIR,
+        expand=True,
+        scenario=scenario,
+        strict=strict,
+    )
     nodes = load_nodes()
     for item in results:
         item["snippet"] = snippet(nodes[item["path"]], query)
-    return {"query": query, "results": results}
+    return {"query": query, "scenario": scenario, "strict": strict, "results": results}
 
 
 def build_tree(nodes: dict[str, dict]) -> dict:
@@ -117,6 +124,7 @@ def node_detail(path: str) -> dict:
         "lists": node.get("lists", []),
         "sources": node.get("sources", []),
         "review_after": node.get("review_after"),
+        "scenarios": node.get("scenarios", []),
     }
 
 
@@ -135,6 +143,8 @@ def stats() -> dict:
     graph = load_graph()
     manifest_path = INDEX_DIR / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    scenario_path = INDEX_DIR / "scenarios.json"
+    scenario_doc = json.loads(scenario_path.read_text(encoding="utf-8")) if scenario_path.exists() else {"scenarios": []}
     return {
         "nodes": len(nodes),
         "questions": sum(len(n.get("questions", [])) for n in nodes.values()),
@@ -142,6 +152,13 @@ def stats() -> dict:
         "edges": len(graph.get("edges", [])),
         "unresolved_edges": len(graph.get("unresolved_edges", [])),
         "objects": sum(1 for n in nodes.values() if n.get("object")),
+        "scenarios": {
+            "count": len(scenario_doc.get("scenarios", [])),
+            "items": [
+                {"id": s.get("id"), "name": s.get("name"), "node_count": s.get("node_count", 0)}
+                for s in scenario_doc.get("scenarios", [])
+            ],
+        },
         "manifest": manifest,
     }
 
@@ -218,11 +235,18 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/api/tree":
                 self._json(build_tree(load_nodes()))
             elif path == "/api/search":
-                self._json(search((query.get("q") or [""])[0], int((query.get("limit") or ["20"])[0])))
+                scenario = (query.get("scenario") or [""])[0].strip() or None
+                strict = (query.get("strict") or ["false"])[0].lower() in ("1", "true", "yes")
+                self._json(search((query.get("q") or [""])[0], int((query.get("limit") or ["20"])[0]), scenario, strict))
             elif path == "/api/node":
                 self._json(node_detail((query.get("path") or [""])[0]))
             elif path == "/api/list":
                 self._json(list_nodes())
+            elif path == "/api/scenarios":
+                scenario_path = INDEX_DIR / "scenarios.json"
+                if not scenario_path.exists():
+                    raise ValueError("scenarios.json 不存在，请先运行 build_index.py")
+                self._json(json.loads(scenario_path.read_text(encoding="utf-8")))
             elif path == "/api/orphans":
                 self._json(orphans())
             elif path == "/api/broken":

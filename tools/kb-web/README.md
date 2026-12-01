@@ -17,17 +17,18 @@ python3 tools/kb-web/server.py --open
 - 目录树 / 列表：按节点目录或字母序列展示，点击打开节点。
 - 孤儿节点：零入边节点列表。
 - 失效链接：`links.csv` 中目标缺失或自指的边。
-- 节点页：正文、front matter、章节行号、问题夹具、出链/反链、object、清单分组与来源。
+- 节点页：正文、front matter、章节行号、问题夹具、出链/反链、object、清单分组、来源与场景归属。
 - 深链：`?q=简历`、`?view=orphans`、`#trees/career/resume`。
 
 ## API
 
 | 路径 | 内容 |
 |---|---|
-| `/api/stats` | 节点、问题、边、object 与 manifest |
+| `/api/stats` | 节点、问题、边、object、场景与 manifest |
 | `/api/tree` | 嵌套目录树 |
 | `/api/list` | 全部节点平铺列表 |
-| `/api/search?q=&limit=` | 检索结果与摘要 |
+| `/api/search?q=&limit=&scenario=&strict=` | 检索结果与摘要；`scenario` 可限定/加权，`strict=true` 只返回场景内节点 |
+| `/api/scenarios` | 场景配置与闭包 |
 | `/api/node?path=` | 单节点详情 |
 | `/api/orphans` | 零入边节点 |
 | `/api/broken` | 未解析 links |

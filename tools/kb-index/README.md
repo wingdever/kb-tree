@@ -13,19 +13,21 @@ python3 tools/kb-index/verify.py
 
 | 文件 | 内容 |
 |---|---|
-| `index/nodes.jsonl` | 一行一个节点，含路径、标题、aliases、章节（带源文件行号）、问题、链接、来源、object 坐标、复查日期、清单分组 |
+| `index/nodes.jsonl` | 一行一个节点，含路径、标题、aliases、章节（带源文件行号）、问题、链接、来源、object 坐标、复查日期、清单分组、场景归属 |
 | `index/fts.sqlite` | SQLite FTS5（trigram）索引，字段权重为标题/问题 > aliases/章节 > 正文 |
 | `index/graph.json` | 由 `links.csv` 生成的出边/入边图；边带 `status` 与 `cross_tree`，缺失目标/自指进 `unresolved_edges` |
 | `index/aliases.json` | 标题、问题 aliases、`object.json` 的 canonical、手工 `aliases.csv` 合并结果 |
-| `index/manifest.json` | 源文件哈希、节点数、边数、生成时间、`build_info`（git HEAD、扫描文件数、schema 版本） |
+| `index/scenarios.json` | 由 `scenarios/*.json` 计算出的 include/exclude 闭包；每个节点也写入 `scenarios` 字段 |
+| `index/manifest.json` | 源文件哈希、节点数、边数、场景数、生成时间、`build_info`（git HEAD、扫描文件数、schema 版本） |
 
-`verify.py` 用源文件哈希判断索引是否过期；修改任一节点的 md、`questions.jsonl`、`links.csv`、`object.json`、`.list.csv`，或改动复查队列/手工 alias 后，都必须重建。
+`verify.py` 用源文件哈希判断索引是否过期；修改任一节点的 md、`questions.jsonl`、`links.csv`、`object.json`、`.list.csv`，或改动复查队列/手工 alias、`scenarios/*.json` 后，都必须重建。
 
 ## 查询
 
 ```bash
 python3 tools/kb-index/query.py "Agent 是什么" --top 5
 python3 tools/kb-index/query.py "Agent 是什么" --top 5 --json
+python3 tools/kb-index/query.py "RAG 怎么做" --scenario agent-dev --strict
 ```
 
 查询流程：
@@ -34,7 +36,8 @@ python3 tools/kb-index/query.py "Agent 是什么" --top 5 --json
 2. FTS5 BM25 分别跑完整查询短语和拆分词项，RRF 合并。
 3. 命中 `questions.jsonl` 的原始问题或 alias 时给强加权。
 4. 取前 10 个节点做 `links.csv` 1 跳扩展，扩展项只补位，不压过直接命中。
-5. 返回 `节点路径#章节`、命中问题、来源、复查日期与 volatility。
+5. 可选按 `scenario` 软加权或 `strict` 硬过滤；场景闭包来自 `index/scenarios.json`。
+6. 返回 `节点路径#章节`、命中问题、来源、复查日期、volatility 与场景归属。
 
 ## 评测
 
@@ -69,7 +72,7 @@ citation support: 1.0
 python3 -m unittest discover -s tools/kb-index/tests -p 'test_*.py'
 ```
 
-覆盖：评测集结构与路径、索引构建、哈希过期检测、查询命中、图扩展、alias 合并。已接入 `tools/check.sh`。
+覆盖：评测集结构与路径、索引构建、哈希过期检测、查询命中、图扩展、alias 合并、场景闭包与 strict 检索。已接入 `tools/check.sh`。
 
 ## 边界
 
@@ -77,3 +80,4 @@ python3 -m unittest discover -s tools/kb-index/tests -p 'test_*.py'
 - 评测集用来比较检索方案，不把查询改写成节点标题。
 - `aliases.csv` 只收稳定同义词、英文名、缩写；不收错写变体。
 - `index/` 是生成物，不入库；换机器后先运行 `build_index.py`。
+- 场景配置在 `scenarios/`，不是节点 front matter；口径见 `scenarios/README.md`。

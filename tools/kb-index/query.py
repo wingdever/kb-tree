@@ -16,9 +16,18 @@ def main() -> int:
     parser.add_argument("--top", type=int, default=5)
     parser.add_argument("--json", action="store_true", help="print JSON")
     parser.add_argument("--no-expand", action="store_true", help="disable 1-hop graph expansion")
+    parser.add_argument("--scenario", help="限定或加权到场景 id，如 agent-dev")
+    parser.add_argument("--strict", action="store_true", help="只返回场景内节点")
     parser.add_argument("--index-dir", type=Path, default=ki.DEFAULT_INDEX)
     args = parser.parse_args()
-    results = ki.search_index(args.query, top=args.top, index_dir=args.index_dir, expand=not args.no_expand)
+    results = ki.search_index(
+        args.query,
+        top=args.top,
+        index_dir=args.index_dir,
+        expand=not args.no_expand,
+        scenario=args.scenario,
+        strict=args.strict,
+    )
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
         return 0

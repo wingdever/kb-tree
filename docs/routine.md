@@ -22,11 +22,23 @@ python3 tools/kb-web/server.py --open   # 本地只读 Web
 
 两者都读 `index/`，不写源文件。改完节点后先重建索引；`stats` 会报告索引是否过期。MCP 的 `search_nodes`、`get_node`、`get_links`、`get_backlinks`、`list_questions` 与 Web 的 `/api/*` 共用同一套索引口径。
 
+场景是跨树的横向视图，配置在 `scenarios/*.json`，构建时写入 `index/scenarios.json`：
+
+```bash
+python3 tools/kb-index/scenario.py check
+python3 tools/kb-index/scenario.py list
+python3 tools/kb-index/scenario.py show agent-dev
+python3 tools/kb-index/query.py "RAG 怎么做" --scenario agent-dev --strict
+```
+
+MCP `search_nodes` 的 `scenario` 与 `strict` 参数同口径；`strict` 为 true 时只返回场景内节点。详见 `scenarios/README.md`。
+
 ## 每周
 
 | 动作 | 命令/口径 | 失败条件 |
 |---|---|---|
 | 全库巡检 | `bash tools/check.sh` | 任一错误 |
+| 场景校验 | `python3 tools/kb-index/scenario.py check` | 未知节点、排除失效或场景为空 |
 | 子节点扇出 | `python3 tools/kb-health/child_fanout.py --strict` | 超 12 个子节点或例外失效 |
 | 健康度 | `python3 tools/kb-health/kb_health.py` | 只记录，不单独阻断 |
 | 引用检查 | `python3 tools/ref-check/ref_check.py --strict --timeout 10 --retries 2` | 失效或到期 |

@@ -26,6 +26,8 @@ DEFAULT_TREES = ("trees/computer", "trees/general", "trees/career", "trees/vendo
 DEFAULT_INDEX = REPO / "index"
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 DEFAULT_ALIASES = REPO / "tools/kb-index/aliases.csv"
+DEFAULT_SCENARIOS = REPO / "scenarios"
+SCENARIO_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VOLATILE_RE = re.compile(r"(免费额度|价格|定价|套餐|额度|限流|模型名|API|每月|每日|\$|人民币|元/月)", re.I)
 
 
@@ -209,6 +211,154 @@ def read_manual_aliases(path: Path) -> list[tuple[str, str]]:
     return rows
 
 
+def _same_or_child(path: str, root: str) -> bool:
+    return path == root or path.startswith(root.rstrip("/") + "/")
+
+
+def read_scenario_configs(path: Path = DEFAULT_SCENARIOS) -> tuple[list[dict], list[str]]:
+    """Read scenario JSON files and validate their shape.
+
+    Scenario files live outside the knowledge trees. They are a horizontal
+    view over nodes, not a second hierarchy, so no node front matter changes.
+    """
+    path = Path(path)
+    if not path.exists():
+        return [], []
+    configs = []
+    errors = []
+    seen = set()
+    for fp in sorted(path.glob("*.json")):
+        try:
+            data = json.loads(fp.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{fp.name}: 无法读取 JSON: {exc}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"{fp.name}: 顶层必须是对象")
+            continue
+        unknown = sorted(set(data) - {"id", "name", "description", "include", "exclude", "version"})
+        if unknown:
+            errors.append(f"{fp.name}: 未知字段 {', '.join(unknown)}")
+        sid = str(data.get("id") or fp.stem).strip()
+        if not SCENARIO_ID.match(sid):
+            errors.append(f"{fp.name}: id 必须是 kebab-case: {sid!r}")
+        if sid != fp.stem:
+            errors.append(f"{fp.name}: id {sid!r} 必须与文件名一致")
+        if sid in seen:
+            errors.append(f"{fp.name}: 场景 id 重复: {sid}")
+        seen.add(sid)
+        name = str(data.get("name") or "").strip()
+        description = str(data.get("description") or "").strip()
+        if not name:
+            errors.append(f"{fp.name}: name 不能为空")
+        if not description:
+            errors.append(f"{fp.name}: description 不能为空")
+        include = data.get("include")
+        exclude = data.get("exclude", [])
+        if not isinstance(include, list) or not include:
+            errors.append(f"{fp.name}: include 必须是非空数组")
+            include = []
+        if not isinstance(exclude, list):
+            errors.append(f"{fp.name}: exclude 必须是数组")
+            exclude = []
+        for label, values in (("include", include), ("exclude", exclude)):
+            if not all(isinstance(x, str) for x in values):
+                errors.append(f"{fp.name}: {label} 的每一项必须是节点路径字符串")
+                continue
+            if len(values) != len(set(values)):
+                errors.append(f"{fp.name}: {label} 有重复路径")
+        config = {
+            "id": sid,
+            "name": name,
+            "description": description,
+            "include": [str(x).strip() for x in include],
+            "exclude": [str(x).strip() for x in exclude],
+        }
+        for item in config["include"] + config["exclude"]:
+            if not item or item.startswith("/") or ".." in item.split("/"):
+                errors.append(f"{fp.name}: 非法节点路径: {item!r}")
+        configs.append(config)
+    return configs, errors
+
+
+def validate_scenarios(
+    repo: Path,
+    scenarios_path: Path | None = None,
+    node_paths: Iterable[str] | None = None,
+) -> tuple[list[dict], list[str]]:
+    """Validate scenario files against the actual node set."""
+    scenarios_path = Path(scenarios_path) if scenarios_path is not None else repo / "scenarios"
+    configs, errors = read_scenario_configs(scenarios_path)
+    if node_paths is None:
+        node_paths = {n["path"] for n in iter_nodes(repo, DEFAULT_TREES, DEFAULT_REVIEW)}
+    known = set(node_paths)
+    for config in configs:
+        label = config["id"]
+        for item in config["include"] + config["exclude"]:
+            if item not in known:
+                errors.append(f"{label}: 未知节点: {item}")
+        for item in config["exclude"]:
+            if not any(_same_or_child(item, root) for root in config["include"]):
+                errors.append(f"{label}: exclude 不在任何 include 子树内: {item}")
+        for item in config["include"]:
+            if item in config["exclude"]:
+                errors.append(f"{label}: include 与 exclude 相同: {item}")
+        if not any(p in known for p in config["include"]):
+            errors.append(f"{label}: include 没有任何有效节点")
+    return configs, errors
+
+
+def scenario_closure(config: dict, node_paths: Iterable[str]) -> list[str]:
+    """Return include subtrees minus exclude subtrees, as node paths."""
+    known = set(node_paths)
+    included = {
+        path for path in known
+        if any(_same_or_child(path, root) for root in config["include"])
+    }
+    excluded = {
+        path for path in known
+        if any(_same_or_child(path, root) for root in config["exclude"])
+    }
+    return sorted(included - excluded)
+
+
+def build_scenario_index(configs: list[dict], node_paths: Iterable[str]) -> tuple[dict, dict[str, list[str]]]:
+    paths = set(node_paths)
+    scenarios = []
+    membership: dict[str, list[str]] = defaultdict(list)
+    for config in configs:
+        nodes = scenario_closure(config, paths)
+        scenarios.append({
+            "id": config["id"],
+            "name": config["name"],
+            "description": config["description"],
+            "include": config["include"],
+            "exclude": config["exclude"],
+            "node_count": len(nodes),
+            "nodes": nodes,
+        })
+        for path in nodes:
+            membership[path].append(config["id"])
+    return {
+        "schema_version": 1,
+        "scenarios": scenarios,
+    }, {k: sorted(v) for k, v in sorted(membership.items())}
+
+
+def scenario_source_hash(path: Path = DEFAULT_SCENARIOS) -> str:
+    path = Path(path)
+    h = hashlib.sha256()
+    if not path.exists():
+        return h.hexdigest()
+    for fp in sorted(path.glob("*.json")):
+        h.update(fp.name.encode("utf-8"))
+        h.update(b"\0")
+        h.update(fp.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+
 def node_md(node_dir: Path) -> Path | None:
     named = node_dir / f"{node_dir.name}.md"
     if named.exists():
@@ -281,7 +431,13 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
     return sorted(nodes, key=lambda n: n["path"])
 
 
-def source_hash(repo: Path, tree_roots: Iterable[str], review_path: Path, aliases_path: Path) -> str:
+def source_hash(
+    repo: Path,
+    tree_roots: Iterable[str],
+    review_path: Path,
+    aliases_path: Path,
+    scenarios_path: Path = DEFAULT_SCENARIOS,
+) -> str:
     h = hashlib.sha256()
     files = []
     for tree in tree_roots:
@@ -290,7 +446,8 @@ def source_hash(repo: Path, tree_roots: Iterable[str], review_path: Path, aliase
             continue
         for node_dir in sorted(p for p in root.rglob("*") if p.is_dir()):
             files.extend(node_files(node_dir))
-    extras = [review_path, aliases_path]
+    scenario_files = sorted(Path(scenarios_path).glob("*.json")) if Path(scenarios_path).exists() else []
+    extras = [review_path, aliases_path, *scenario_files]
     for path in files + [p for p in extras if p.exists()]:
         rel = path.relative_to(repo).as_posix() if path.is_relative_to(repo) else path.as_posix()
         h.update(rel.encode("utf-8"))
@@ -366,12 +523,23 @@ def build_index(
     index_dir: Path = DEFAULT_INDEX,
     review_path: Path = DEFAULT_REVIEW,
     aliases_path: Path = DEFAULT_ALIASES,
+    scenarios_path: Path | None = None,
 ) -> dict:
+    if scenarios_path is None:
+        scenarios_path = repo / "scenarios"
     nodes = iter_nodes(repo, tree_roots, review_path)
+    node_paths = {n["path"] for n in nodes}
+    configs, scenario_errors = validate_scenarios(repo, scenarios_path, node_paths)
+    if scenario_errors:
+        raise ValueError("场景配置校验失败: " + "；".join(scenario_errors))
+    scenario_doc, membership = build_scenario_index(configs, node_paths)
+    scenario_doc["source_hash"] = scenario_source_hash(scenarios_path)
+    for node in nodes:
+        node["scenarios"] = membership.get(node["path"], [])
     index_dir.mkdir(parents=True, exist_ok=True)
     graph = build_graph(nodes)
     aliases = build_aliases(nodes, read_manual_aliases(aliases_path))
-    digest = source_hash(repo, tree_roots, review_path, aliases_path)
+    digest = source_hash(repo, tree_roots, review_path, aliases_path, scenarios_path)
 
     (index_dir / "nodes.jsonl").write_text(
         "".join(json.dumps(n, ensure_ascii=False, sort_keys=True) + "\n" for n in nodes),
@@ -382,6 +550,9 @@ def build_index(
     )
     (index_dir / "aliases.json").write_text(
         json.dumps(aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (index_dir / "scenarios.json").write_text(
+        json.dumps(scenario_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     db_path = index_dir / "fts.sqlite"
@@ -429,6 +600,7 @@ def build_index(
         "edges": len(graph["edges"]),
         "unresolved_edges": len(graph["unresolved_edges"]),
         "aliases": len(aliases),
+        "scenario_count": len(scenario_doc["scenarios"]),
         "build_info": {
             "built_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
             "git_head": git_head(repo),
@@ -448,19 +620,26 @@ def verify_index(
     index_dir: Path = DEFAULT_INDEX,
     review_path: Path = DEFAULT_REVIEW,
     aliases_path: Path = DEFAULT_ALIASES,
+    scenarios_path: Path | None = None,
 ) -> dict:
+    if scenarios_path is None:
+        scenarios_path = repo / "scenarios"
     errors = []
     manifest_path = index_dir / "manifest.json"
-    required = [manifest_path, index_dir / "nodes.jsonl", index_dir / "graph.json", index_dir / "aliases.json", index_dir / "fts.sqlite"]
+    required = [manifest_path, index_dir / "nodes.jsonl", index_dir / "graph.json", index_dir / "aliases.json", index_dir / "scenarios.json", index_dir / "fts.sqlite"]
     for path in required:
         if not path.exists():
             errors.append(f"缺少 {path}")
     if errors:
         return {"ok": False, "errors": errors}
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    expected = source_hash(repo, tree_roots, review_path, aliases_path)
+    expected = source_hash(repo, tree_roots, review_path, aliases_path, scenarios_path)
     if manifest.get("source_hash") != expected:
         errors.append("索引已过期：源文件哈希不一致")
+    scenario_expected = scenario_source_hash(scenarios_path)
+    scenario_doc = json.loads((index_dir / "scenarios.json").read_text(encoding="utf-8"))
+    if scenario_doc.get("source_hash") != scenario_expected:
+        errors.append("场景索引已过期：场景配置哈希不一致")
     nodes = [json.loads(line) for line in (index_dir / "nodes.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     indexed = {n["path"] for n in nodes}
     actual_nodes = {n["path"] for n in iter_nodes(repo, tree_roots, review_path)}
@@ -569,9 +748,19 @@ def search_index(
     top: int = 5,
     index_dir: Path = DEFAULT_INDEX,
     expand: bool = True,
+    scenario: str | None = None,
+    strict: bool = False,
 ) -> list[dict]:
     nodes = load_nodes(index_dir)
     graph = json.loads((index_dir / "graph.json").read_text(encoding="utf-8"))
+    scenario_doc = json.loads((index_dir / "scenarios.json").read_text(encoding="utf-8")) if (index_dir / "scenarios.json").exists() else {"scenarios": []}
+    scenario_nodes = None
+    if scenario:
+        match = next((s for s in scenario_doc.get("scenarios", []) if s.get("id") == scenario), None)
+        if match is None:
+            raise ValueError(f"未知场景: {scenario}")
+        scenario_nodes = set(match.get("nodes", []))
+    candidate_limit = max(top * 20, 100) if scenario and strict else max(top * 6, 30)
     db = sqlite3.connect(index_dir / "fts.sqlite")
     try:
         phrase = fts_quote(norm(query))
@@ -579,10 +768,10 @@ def search_index(
         term_query = " OR ".join(fts_quote(t) for t in terms) if terms else phrase
         merged: dict[str, float] = defaultdict(float)
         for match, weight in ((phrase, 3.0), (term_query, 1.0)):
-            for rank, (path, _) in enumerate(_fts_search(db, match, max(top * 6, 30))):
+            for rank, (path, _) in enumerate(_fts_search(db, match, candidate_limit)):
                 merged[path] += weight / (60 + rank + 1)
         if not merged:
-            for rank, (path, _) in enumerate(_fallback(nodes, query, max(top * 6, 30))):
+            for rank, (path, _) in enumerate(_fallback(nodes, query, candidate_limit)):
                 merged[path] += 1.0 / (60 + rank + 1)
     finally:
         db.close()
@@ -600,12 +789,26 @@ def search_index(
     ordered = sorted(merged.items(), key=lambda x: (-x[1], x[0]))
     via = {path: "fts" for path, _ in ordered}
     if expand:
-        for path, score in ordered[:10]:
+        seeds = ordered
+        if strict and scenario_nodes is not None:
+            seeds = [(path, score) for path, score in ordered if path in scenario_nodes]
+        for path, score in seeds[:10]:
             for neighbor in graph.get("nodes", {}).get(path, {}).get("out", []) + graph.get("nodes", {}).get(path, {}).get("in", []):
+                if strict and scenario_nodes is not None and neighbor not in scenario_nodes:
+                    continue
                 if neighbor not in merged and neighbor in nodes:
                     merged[neighbor] = max(merged[neighbor], score * 0.35)
                     via[neighbor] = "graph"
-    ordered = sorted(merged.items(), key=lambda x: (-x[1], x[0]))[:top]
+    ordered = sorted(merged.items(), key=lambda x: (-x[1], x[0]))
+    if scenario_nodes is not None:
+        if strict:
+            ordered = [(path, score) for path, score in ordered if path in scenario_nodes]
+        else:
+            ordered = sorted(
+                ordered,
+                key=lambda x: (-(x[1] * (1.5 if x[0] in scenario_nodes else 1.0)), x[0]),
+            )
+    ordered = ordered[:top]
     results = []
     for path, score in ordered:
         node = nodes[path]
@@ -617,6 +820,7 @@ def search_index(
             "sources": node.get("sources", []),
             "review_after": node.get("review_after"),
             "volatility": node.get("volatility"),
+            "scenarios": node.get("scenarios", []),
             "via": via.get(path, "fts"),
         })
     return results

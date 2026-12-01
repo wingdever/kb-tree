@@ -87,6 +87,34 @@ class MCPServerTests(unittest.TestCase):
             ["search_nodes", "get_node", "get_links", "get_backlinks", "list_questions", "stats", "verify_index"],
         )
 
+    def test_scenario_search_and_stats(self):
+        scenario_dir = self.repo / "scenarios"
+        scenario_dir.mkdir()
+        (scenario_dir / "demo.json").write_text(json.dumps({
+            "version": 1,
+            "id": "demo",
+            "name": "演示场景",
+            "description": "只用于测试",
+            "include": ["trees/demo/agent"],
+            "exclude": ["trees/demo/agent/tool"],
+        }), encoding="utf-8")
+        ki.build_index(
+            repo=self.repo,
+            tree_roots=["trees/demo"],
+            index_dir=self.index,
+            review_path=self.repo / "review.json",
+            aliases_path=self.repo / "aliases.csv",
+            scenarios_path=scenario_dir,
+        )
+        mcp._status_cache["data"] = None
+        result = mcp.search_nodes({"query": "工具", "scenario": "demo", "strict": True})
+        self.assertEqual(result["results"], [])
+        node = mcp.get_node({"path": "trees/demo/agent"})
+        self.assertEqual(node["scenarios"], ["demo"])
+        stats = mcp.stats({})
+        self.assertEqual(stats["scenarios"]["count"], 1)
+        self.assertEqual(stats["scenarios"]["items"][0]["node_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

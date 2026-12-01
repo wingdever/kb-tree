@@ -189,6 +189,10 @@ name: "English Full Name"
 5. **加 front matter**：按四字段规范，给全部文件写中英文描述与全称。
 6. **不维护跨节点引用**：每份文档自足；不写 `> 相关：…` 行、不写指向其他节点的路径或文字点名，也不做断链校验。
 
+## 场景关联
+
+场景是跨树的横向视图，不改变知识树层级，也不写节点 front matter。配置放 `scenarios/<id>.json`，用 `include` 圈子树、`exclude` 去子树；口径是 `include 闭包 - exclude 闭包`，exclude 优先。新增或调整场景后运行 `python3 tools/kb-index/scenario.py check`，再重建索引。场景首版只做布尔关联，不做权重。
+
 ## 扩展一个已有知识点的标准动作
 
 1. 读原文件，识别可独立的子知识（小节、并列概念）。

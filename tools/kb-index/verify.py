@@ -17,9 +17,10 @@ def main() -> int:
     parser.add_argument("--index-dir", type=Path, default=ki.DEFAULT_INDEX)
     parser.add_argument("--review", type=Path, default=ki.DEFAULT_REVIEW)
     parser.add_argument("--aliases", type=Path, default=ki.DEFAULT_ALIASES)
+    parser.add_argument("--scenarios", type=Path, default=ki.DEFAULT_SCENARIOS)
     args = parser.parse_args()
     trees = args.trees or list(ki.DEFAULT_TREES)
-    result = ki.verify_index(args.repo, trees, args.index_dir, args.review, args.aliases)
+    result = ki.verify_index(args.repo, trees, args.index_dir, args.review, args.aliases, args.scenarios)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["ok"] else 1
 

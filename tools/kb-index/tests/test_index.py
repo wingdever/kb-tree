@@ -90,6 +90,64 @@ class IndexTests(unittest.TestCase):
             self.assertFalse(result["ok"])
             self.assertTrue(any("过期" in e for e in result["errors"]))
 
+    def test_scenario_closure_and_strict_search(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            scenario_dir = repo / "scenarios"
+            scenario_dir.mkdir()
+            (scenario_dir / "demo.json").write_text(json.dumps({
+                "version": 1,
+                "id": "demo",
+                "name": "演示场景",
+                "description": "只用于测试",
+                "include": ["trees/demo/agent"],
+                "exclude": ["trees/demo/agent/tool"],
+            }), encoding="utf-8")
+            index = repo / "index"
+            manifest = ki.build_index(
+                repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv", scenario_dir
+            )
+            self.assertEqual(manifest["scenario_count"], 1)
+            scenario = json.loads((index / "scenarios.json").read_text(encoding="utf-8"))["scenarios"][0]
+            self.assertEqual(scenario["node_count"], 1)
+            self.assertEqual(scenario["nodes"], ["trees/demo/agent"])
+            nodes = {
+                json.loads(line)["path"]: json.loads(line)
+                for line in (index / "nodes.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
+            self.assertEqual(nodes["trees/demo/agent"]["scenarios"], ["demo"])
+            self.assertEqual(nodes["trees/demo/agent/tool"]["scenarios"], [])
+            strict = ki.search_index("外部世界", top=5, index_dir=index, scenario="demo", strict=True)
+            self.assertEqual(strict, [])
+            soft = ki.search_index("外部世界", top=5, index_dir=index, scenario="demo", strict=False)
+            self.assertTrue(any(x["path"] == "trees/demo/agent/tool" for x in soft))
+            result = ki.verify_index(
+                repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv", scenario_dir
+            )
+            self.assertTrue(result["ok"])
+
+    def test_scenario_validation_rejects_bad_exclude(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            scenario_dir = repo / "scenarios"
+            scenario_dir.mkdir()
+            (scenario_dir / "bad.json").write_text(json.dumps({
+                "version": 1,
+                "id": "bad",
+                "name": "坏场景",
+                "description": "测试校验",
+                "include": ["trees/demo/agent"],
+                "exclude": ["trees/demo/demo"],
+            }), encoding="utf-8")
+            configs, errors = ki.validate_scenarios(
+                repo, scenario_dir, {"trees/demo/agent", "trees/demo/agent/tool", "trees/demo/demo"}
+            )
+            self.assertEqual(len(configs), 1)
+            self.assertTrue(any("不在任何 include 子树内" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

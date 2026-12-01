@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kb-index"))
 import kb_index as ki  # noqa: E402
 
 SERVER_NAME = "kb-tree"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
 SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 DEFAULT_PROTOCOL = "2025-06-18"
 
@@ -73,8 +73,23 @@ def search_nodes(args: dict) -> dict:
         return {"query": "", "results": [], "index": index_status()}
     top = max(1, min(int(args.get("top", 5)), 50))
     expand = bool(args.get("expand", True))
-    results = ki.search_index(query, top=top, index_dir=INDEX_DIR, expand=expand)
-    return {"query": query, "results": results, "index": index_status()}
+    scenario = str(args.get("scenario") or "").strip() or None
+    strict = bool(args.get("strict", False))
+    results = ki.search_index(
+        query,
+        top=top,
+        index_dir=INDEX_DIR,
+        expand=expand,
+        scenario=scenario,
+        strict=strict,
+    )
+    return {
+        "query": query,
+        "scenario": scenario,
+        "strict": strict,
+        "results": results,
+        "index": index_status(),
+    }
 
 
 def get_node(args: dict) -> dict:
@@ -106,6 +121,7 @@ def get_node(args: dict) -> dict:
         "lists": node.get("lists", []),
         "sources": node.get("sources", []),
         "review_after": node.get("review_after"),
+        "scenarios": node.get("scenarios", []),
     }
 
 
@@ -160,10 +176,13 @@ def stats(_: dict | None = None) -> dict:
     graph = _load_graph()
     manifest_path = INDEX_DIR / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    scenario_path = INDEX_DIR / "scenarios.json"
+    scenario_doc = json.loads(scenario_path.read_text(encoding="utf-8")) if scenario_path.exists() else {"scenarios": []}
     questions = sum(len(n.get("questions", [])) for n in nodes.values())
     links = sum(len(n.get("links", [])) for n in nodes.values())
     objects = sum(1 for n in nodes.values() if n.get("object"))
     lists = sum(len(n.get("lists", [])) for n in nodes.values())
+    scenario_nodes = sum(s.get("node_count", 0) for s in scenario_doc.get("scenarios", []))
     return {
         "nodes": len(nodes),
         "questions": questions,
@@ -173,6 +192,14 @@ def stats(_: dict | None = None) -> dict:
         "objects": objects,
         "object_coverage": round(objects / len(nodes), 4) if nodes else 0.0,
         "list_files": lists,
+        "scenarios": {
+            "count": len(scenario_doc.get("scenarios", [])),
+            "memberships": scenario_nodes,
+            "items": [
+                {"id": s.get("id"), "name": s.get("name"), "node_count": s.get("node_count", 0)}
+                for s in scenario_doc.get("scenarios", [])
+            ],
+        },
         "manifest": manifest,
         "index": index_status(),
     }
@@ -181,13 +208,15 @@ def stats(_: dict | None = None) -> dict:
 TOOLS = [
     {
         "name": "search_nodes",
-        "description": "按自然语言问题检索 kb-tree 节点，返回节点路径、标题、命中章节、来源与索引状态。",
+        "description": "按自然语言问题检索 kb-tree 节点，返回节点路径、标题、命中章节、来源、场景归属与索引状态；可限定或加权到某个场景。",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "自然语言问题或关键词"},
                 "top": {"type": "integer", "description": "返回条数，默认 5，最大 50"},
                 "expand": {"type": "boolean", "description": "是否做 links.csv 1 跳图扩展，默认 true"},
+                "scenario": {"type": "string", "description": "可选场景 id，如 agent-dev；默认全库"},
+                "strict": {"type": "boolean", "description": "true=只返回场景内节点；false=场景内加权，默认 false"},
             },
             "required": ["query"],
             "additionalProperties": False,
@@ -253,6 +282,7 @@ TOOLS = [
 RESOURCES = [
     {"uri": "kb://stats", "name": "知识库统计", "mimeType": "application/json"},
     {"uri": "kb://manifest", "name": "索引构建信息", "mimeType": "application/json"},
+    {"uri": "kb://scenarios", "name": "场景闭包", "mimeType": "application/json"},
 ]
 
 
@@ -281,6 +311,11 @@ def read_resource(uri: str) -> dict:
         path = INDEX_DIR / "manifest.json"
         if not path.exists():
             raise ValueError("manifest.json 不存在，请先运行 build_index.py")
+        return json.loads(path.read_text(encoding="utf-8"))
+    if uri == "kb://scenarios":
+        path = INDEX_DIR / "scenarios.json"
+        if not path.exists():
+            raise ValueError("scenarios.json 不存在，请先运行 build_index.py")
         return json.loads(path.read_text(encoding="utf-8"))
     raise ValueError(f"未知资源: {uri}")
 

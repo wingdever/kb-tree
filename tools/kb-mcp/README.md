@@ -28,22 +28,25 @@ stdio 传输。MCP 客户端配置示例：
 
 | 工具 | 作用 |
 |---|---|
-| `search_nodes` | 自然语言检索；返回路径、标题、命中章节、来源、索引状态 |
-| `get_node` | 读取 front matter、正文、章节（带行号）、问题、出链/反链、object 与清单 |
+| `search_nodes` | 自然语言检索；返回路径、标题、命中章节、来源、场景归属、索引状态；可传 `scenario` 与 `strict` |
+| `get_node` | 读取 front matter、正文、章节（带行号）、问题、出链/反链、object、清单与场景归属 |
 | `get_links` | 出链与未解析链接（缺失目标/自指） |
 | `get_backlinks` | 反链 |
 | `list_questions` | 按节点或全库列问题夹具 |
-| `stats` | 节点、问题、links、图边、object 覆盖率、清单文件、索引新鲜度 |
-| `verify_index` | 强制校验索引是否与源文件一致 |
+| `stats` | 节点、问题、links、图边、object 覆盖率、清单文件、场景、索引新鲜度 |
+| `verify_index` | 强制校验索引是否与源文件、场景配置一致 |
 
 ## 资源
 
 - `kb://stats`
 - `kb://manifest`
+- `kb://scenarios`
 
 ## 路径约定
 
 节点路径用目录，如 `trees/career/resume`；也接受节点 md 路径，服务会自动归一到目录。
+
+`search_nodes` 的场景参数：`{"query":"RAG 怎么做","scenario":"agent-dev","strict":false}`。`strict=false` 是场景内加权、场景外仍可召回；`strict=true` 只返回场景内节点。场景口径见 `scenarios/README.md`。
 
 ## 手工调试
 
