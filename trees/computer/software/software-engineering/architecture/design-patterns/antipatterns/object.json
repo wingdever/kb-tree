@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Anti-patterns",
+  "volatility": "medium",
+  "verify": "代码评审与重构记录"
+}

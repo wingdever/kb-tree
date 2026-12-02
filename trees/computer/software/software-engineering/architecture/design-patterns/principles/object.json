@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Design Principles",
+  "volatility": "low",
+  "verify": "设计原则原书与工程评审"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Structural Patterns",
+  "volatility": "medium",
+  "verify": "GoF 原书与模式文档"
+}
