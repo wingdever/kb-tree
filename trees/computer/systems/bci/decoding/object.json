@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Neural Decoding",
+  "volatility": "high",
+  "verify": "离线/在线评测记录"
+}

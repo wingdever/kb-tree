@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Neural Signal Acquisition",
+  "volatility": "high",
+  "verify": "生理信号教材与设备文档"
+}

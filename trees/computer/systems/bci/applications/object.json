@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "BCI Applications",
+  "volatility": "medium",
+  "verify": "临床研究与监管批准"
+}
