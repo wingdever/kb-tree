@@ -20,3 +20,6 @@ index/
 
 # 例行报告：每次运行生成，内容可从工具重建，不入库
 reports/
+
+reference/
+references/
