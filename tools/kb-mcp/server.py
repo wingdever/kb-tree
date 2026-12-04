@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Read-only MCP server for kb-tree.
+"""MCP server for kb-tree: index reads plus atomic node writes.
 
-The server exposes the generated index over stdio. It never writes to the
-knowledge base; run tools/kb-index/build_index.py after changing sources.
+Reads go through the generated index. Write tools do atomic file replacement
+only; they do not enforce knowledge conventions (four-field front matter,
+naming, lint). The agent constructs content per skills/kb-tree and lints after.
+Source changes make the index stale until tools/kb-index/build_index.py runs.
 """
 from __future__ import annotations
 
 import json
+import os
+import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -171,6 +176,89 @@ def list_questions(args: dict) -> dict:
     return {"total": total, "items": items}
 
 
+# ---------------------------------------------------------------------------
+# Write tools — atomic replacement, path safety only.
+# Knowledge conventions are the agent's job (skills/kb-tree + lint afterwards).
+# ---------------------------------------------------------------------------
+
+_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+
+
+def _resolve_write_path(raw: str) -> Path:
+    """Resolve a node directory under trees/; reject traversal and escapes."""
+    trees_root = (REPO / "trees").resolve()
+    text = str(raw or "").strip().replace("\\", "/").strip("/")
+    if not text:
+        raise ValueError("path 不能为空")
+    if text.startswith("trees/"):
+        text = text[len("trees/"):]
+    parts = [p for p in text.split("/")]
+    if any(p in ("", ".", "..") for p in parts):
+        raise ValueError("节点路径不能含空段、. 或 ..")
+    if not all(_NAME_RE.match(p) for p in parts):
+        raise ValueError("节点路径只能用小写英文短名、数字、连字符（kebab-case）")
+    target = (trees_root / Path(*parts)).resolve()
+    if target != trees_root and trees_root not in target.parents:
+        raise ValueError("节点路径必须在 trees/ 之下")
+    return target
+
+
+def _atomic_write(path: Path, content: str) -> dict:
+    """Write via temp file + os.replace in the same directory (atomic rename)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".kb-mcp-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        # mkstemp creates 600; keep the original mode on replace, else use 644.
+        os.chmod(tmp, path.stat().st_mode & 0o777 if path.exists() else 0o644)
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return {
+        "path": str(path.relative_to(REPO)),
+        "bytes": len(content.encode("utf-8")),
+    }
+
+
+def _write_result(label: str, written: dict) -> dict:
+    _status_cache["at"] = 0.0  # force fresh status on next read
+    return {
+        "written": written,
+        "index": index_status(force=True),
+        "note": f"{label} 已落盘；源文件变更后索引过期，按 skills/kb-tree 跑 lint 并运行 "
+                f"tools/kb-index/build_index.py 重建索引。",
+    }
+
+
+def write_node(args: dict) -> dict:
+    """Create or replace a node's markdown file (directory + same-name md)."""
+    node_dir = _resolve_write_path(args.get("path"))
+    content = args.get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("content 必须是非空字符串")
+    md = node_dir / (node_dir.name + ".md")
+    return _write_result("节点 md", _atomic_write(md, content))
+
+
+def write_node_file(args: dict) -> dict:
+    """Create or replace a helper file inside a node (object.json, links.csv, *.list.csv)."""
+    node_dir = _resolve_write_path(args.get("path"))
+    name = str(args.get("filename") or "").strip()
+    if not _NAME_RE.match(name):
+        raise ValueError("filename 只能用小写英文短名：object.json / links.csv / <node>.list.csv")
+    content = args.get("content")
+    if not isinstance(content, str):
+        raise ValueError("content 必须是字符串")
+    return _write_result("节点辅助文件", _atomic_write(node_dir / name, content))
+
+
 def stats(_: dict | None = None) -> dict:
     nodes = _load_nodes()
     graph = _load_graph()
@@ -277,6 +365,33 @@ TOOLS = [
         "description": "检查索引是否与源文件一致；不一致时返回缺失节点或过期原因。",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "write_node",
+        "description": "创建或替换一个节点的 md（目录 + 同名 md）。只做原子写，不校验 front matter；按 skills/kb-tree 构造内容并在写后跑 lint。写后索引过期，需重建。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "节点目录，如 trees/computer/ai/agent（可省略 trees/ 前缀）"},
+                "content": {"type": "string", "description": "完整 md 文本，含四字段 front matter 与正文"},
+            },
+            "required": ["path", "content"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "write_node_file",
+        "description": "创建或替换节点目录下的辅助文件：object.json、links.csv、<node>.list.csv。只做原子写；写后需重建索引。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "节点目录，如 trees/computer/ai/agent"},
+                "filename": {"type": "string", "description": "文件名，如 object.json、links.csv、agent.list.csv"},
+                "content": {"type": "string", "description": "文件文本内容"},
+            },
+            "required": ["path", "filename", "content"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 RESOURCES = [
@@ -301,6 +416,10 @@ def call_tool(name: str, args: dict) -> dict:
         return stats(args)
     if name == "verify_index":
         return index_status(force=True)
+    if name == "write_node":
+        return write_node(args)
+    if name == "write_node_file":
+        return write_node_file(args)
     raise ValueError(f"未知工具: {name}")
 
 

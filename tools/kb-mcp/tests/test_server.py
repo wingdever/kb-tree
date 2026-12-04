@@ -84,8 +84,34 @@ class MCPServerTests(unittest.TestCase):
         self.assertTrue(mcp.call_tool("verify_index", {})["ok"])
         self.assertEqual(
             [t["name"] for t in mcp.TOOLS],
-            ["search_nodes", "get_node", "get_links", "get_backlinks", "list_questions", "stats", "verify_index"],
+            ["search_nodes", "get_node", "get_links", "get_backlinks", "list_questions", "stats",
+             "verify_index", "write_node", "write_node_file"],
         )
+
+    def test_write_node_and_file(self):
+        content = (
+            '---\ndescription: "written"\n描述: "写入"\nname: "Written"\n名称: "写入节点"\n'
+            '---\n\n# Written\n\n## 用途\n\n测试写入。'
+        )
+        res = mcp.write_node({"path": "trees/demo/written", "content": content})
+        target = self.repo / "trees/demo/written/written.md"
+        self.assertTrue(target.exists())
+        self.assertEqual(target.read_text(encoding="utf-8"), content)
+        self.assertEqual(res["written"]["path"], "trees/demo/written/written.md")
+
+        res2 = mcp.write_node_file({
+            "path": "trees/demo/written", "filename": "object.json", "content": '{"id":"w"}',
+        })
+        self.assertTrue((self.repo / "trees/demo/written/object.json").exists())
+        self.assertFalse(res2["index"]["ok"])  # source changed, index is stale
+
+        for bad in ("../evil", "trees/../evil"):
+            with self.assertRaises(ValueError):
+                mcp.write_node({"path": bad, "content": content})
+        with self.assertRaises(ValueError):
+            mcp.write_node_file({
+                "path": "trees/demo/written", "filename": "../evil.md", "content": "x",
+            })
 
     def test_scenario_search_and_stats(self):
         scenario_dir = self.repo / "scenarios"
