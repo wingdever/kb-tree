@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Regenerative Software",
+  "volatility": "high",
+  "verify": "O'Reilly 书目与 The Phoenix Architecture 系列"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Durable Evaluations",
+  "volatility": "medium",
+  "verify": "Evaluations Are the Real Codebase"
+}

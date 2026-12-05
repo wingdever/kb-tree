@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Generative Provenance",
+  "volatility": "medium",
+  "verify": "Provenance Is the New Version Control"
+}
