@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kb-tree · 知识库</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">kb-tree</div>
+    <input id="search" type="search" placeholder="搜索节点、问题或正文…" autocomplete="off">
+    <div id="stats" class="stats"></div>
+  </header>
+
+  <div class="shell-main">
+    <nav class="activity-bar" aria-label="视图导航">
+      <div class="activity-group">
+        <button class="activity-btn active" data-view="graph" title="图谱" aria-label="图谱"><span class="nav-icon">◈</span><span class="nav-label">图谱</span></button>
+        <button class="activity-btn" data-view="tree" title="目录树" aria-label="目录树"><span class="nav-icon">☰</span><span class="nav-label">目录</span></button>
+        <button class="activity-btn" data-view="list" title="列表" aria-label="列表"><span class="nav-icon">☷</span><span class="nav-label">列表</span></button>
+        <button class="activity-btn" data-view="orphans" title="孤儿节点" aria-label="孤儿节点"><span class="nav-icon">◎</span><span class="nav-label">孤儿</span></button>
+        <button class="activity-btn" data-view="broken" title="失效链接" aria-label="失效链接"><span class="nav-icon">⚯</span><span class="nav-label">断链</span></button>
+      </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+      <div id="side" class="side-list"></div>
+    </aside>
+
+    <main class="main" id="viewport">
+      <div class="main-header">
+        <button class="collapse-btn" id="leftCollapse" title="折叠或展开左侧栏" aria-label="折叠或展开左侧栏" aria-expanded="true">«</button>
+        <div id="crumb" class="crumb">选择一个节点</div>
+        <div id="graph-head" class="graph-head" hidden>
+          <button id="graph-home" type="button" aria-label="回到人工智能入口">回到入口</button>
+          <span id="graph-title" class="graph-title"></span>
+        </div>
+        <button class="collapse-btn" id="rightCollapse" title="折叠或展开右侧栏" aria-label="折叠或展开右侧栏" aria-expanded="true">»</button>
+      </div>
+      <div id="reader" class="reader">
+        <div class="reader-bar">
+          <button id="md-toggle" class="reader-toggle" type="button" aria-pressed="false">查看原文</button>
+        </div>
+        <article id="content" class="content">
+          <p class="empty">从左侧目录树或搜索框开始。</p>
+        </article>
+      </div>
+      <section id="graph" class="graph" hidden>
+        <div class="graph-hint">滚轮缩放 · 拖拽平移 · 悬浮看摘要 · 单击换焦点 · 双击进正文</div>
+        <div id="graph-canvas" class="graph-canvas" role="tree" tabindex="0" aria-label="知识树图谱"></div>
+      </section>
+    </main>
+
+    <aside class="meta" id="meta"></aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -7,9 +7,9 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/kb-index"))
-sys.path.insert(0, str(ROOT / "tools/kb-web"))
+sys.path.insert(0, str(ROOT / "web"))
 import kb_index as ki  # noqa: E402
 import server as web  # noqa: E402
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only local Web UI for kb-tree.
 
-Run: python3 tools/kb-web/server.py --open
+Run: python3 web/server.py --open
 The server binds 127.0.0.1 by default and never writes to the knowledge base.
 """
 from __future__ import annotations
@@ -9,18 +9,60 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 import sys
+import threading
+import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kb-index"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "kb-index"))
 import kb_index as ki  # noqa: E402
 
 REPO = ki.REPO
 INDEX_DIR = ki.DEFAULT_INDEX
 STATIC_DIR = Path(__file__).resolve().parent / "web"
+SOURCE_FILE = Path(__file__).resolve()
+WATCHED_FILES = (
+    SOURCE_FILE,
+    STATIC_DIR / "index.html",
+    STATIC_DIR / "app.js",
+    STATIC_DIR / "style.css",
+)
+
+
+def code_version() -> int:
+    version = 0
+    for path in WATCHED_FILES:
+        try:
+            version = max(version, path.stat().st_mtime_ns)
+        except OSError:
+            pass
+    return version
+
+
+def watch_source() -> None:
+    last = SOURCE_FILE.stat().st_mtime_ns
+    while True:
+        time.sleep(0.8)
+        try:
+            current = SOURCE_FILE.stat().st_mtime_ns
+        except OSError:
+            continue
+        if current != last:
+            time.sleep(0.4)
+            try:
+                if SOURCE_FILE.stat().st_mtime_ns != current:
+                    last = SOURCE_FILE.stat().st_mtime_ns
+                    continue
+            except OSError:
+                continue
+            args = [a for a in sys.argv[1:] if a != "--open"]
+            print("kb-web: 检测到 server.py 变更，正在重启…", flush=True)
+            os.execv(sys.executable, [sys.executable, str(SOURCE_FILE)] + args)
+        last = current
 
 
 def load_nodes() -> dict[str, dict]:
@@ -186,6 +228,69 @@ def broken() -> dict:
     return {"count": len(items), "items": items}
 
 
+def _node_summary(nodes: dict[str, dict], path: str) -> dict:
+    node = nodes[path]
+    return {
+        "path": path,
+        "title": node.get("title", ""),
+        "description": node.get("description_zh") or node.get("description", ""),
+        "tree": node.get("tree", ""),
+        "scenarios": node.get("scenarios", []),
+    }
+
+
+def _child_map(nodes: dict[str, dict]) -> dict[str, list[str]]:
+    children: dict[str, list[str]] = {}
+    for path in nodes:
+        parent = "/".join(path.split("/")[:-1])
+        if parent in nodes:
+            children.setdefault(parent, []).append(path)
+    for items in children.values():
+        items.sort()
+    return children
+
+
+def hierarchy(path: str = "", expand: str = "") -> dict:
+    nodes = load_nodes()
+    children = _child_map(nodes)
+    manifest_path = INDEX_DIR / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    roots = [p for p in manifest.get("trees", []) if p in nodes]
+    if not path or path.strip() == "trees":
+        root_items = []
+        for tree_path in roots:
+            item = _node_summary(nodes, tree_path)
+            item["children"] = [_node_summary(nodes, p) for p in children.get(tree_path, [])]
+            root_items.append(item)
+        return {"mode": "roots", "roots": root_items}
+
+    focus = normalize_path(path, nodes)
+    parent = "/".join(focus.split("/")[:-1])
+    parent = parent if parent in nodes else None
+    siblings = [p for p in children.get(parent, []) if p != focus] if parent else [p for p in roots if p != focus]
+    uncles: list[str] = []
+    if parent:
+        grand = "/".join(parent.split("/")[:-1])
+        if grand in nodes:
+            uncles = [p for p in children[grand] if p != parent]
+        else:
+            uncles = [p for p in roots if p != parent]
+    child_paths = children.get(focus, [])
+    requested = str(expand or "").strip()
+    expand_candidates = child_paths if child_paths else [p for p in siblings if children.get(p)]
+    expanded = requested if requested in expand_candidates else (expand_candidates[0] if expand_candidates else None)
+    return {
+        "mode": "focus",
+        "focus": _node_summary(nodes, focus),
+        "parent": _node_summary(nodes, parent) if parent else None,
+        "siblings": [_node_summary(nodes, p) for p in siblings],
+        "uncles": [_node_summary(nodes, p) for p in uncles],
+        "children": [_node_summary(nodes, p) for p in child_paths],
+        "expanded": expanded,
+        "grandchildren": [_node_summary(nodes, p) for p in children.get(expanded, [])] if expanded else [],
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "kb-web/0.1"
 
@@ -200,6 +305,7 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -218,6 +324,7 @@ class Handler(BaseHTTPRequestHandler):
             ctype += "; charset=utf-8"
         self.send_response(200)
         self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -247,6 +354,13 @@ class Handler(BaseHTTPRequestHandler):
                 if not scenario_path.exists():
                     raise ValueError("scenarios.json 不存在，请先运行 build_index.py")
                 self._json(json.loads(scenario_path.read_text(encoding="utf-8")))
+            elif path == "/api/version":
+                self._json({"version": code_version()})
+            elif path == "/api/hierarchy":
+                self._json(hierarchy(
+                    (query.get("path") or [""])[0],
+                    (query.get("expand") or [""])[0],
+                ))
             elif path == "/api/orphans":
                 self._json(orphans())
             elif path == "/api/broken":
@@ -270,6 +384,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(host: str = "127.0.0.1", port: int = 8766, open_browser: bool = False):
     httpd = ThreadingHTTPServer((host, port), Handler)
+    threading.Thread(target=watch_source, daemon=True).start()
     if open_browser:
         webbrowser.open(f"http://{host}:{port}/")
     print(f"kb-web: http://{host}:{port}/", flush=True)

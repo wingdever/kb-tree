@@ -17,7 +17,7 @@ bash tools/routine/monthly.sh
 
 ```bash
 python3 tools/kb-mcp/server.py          # 只读 MCP，stdio
-python3 tools/kb-web/server.py --open   # 本地只读 Web
+python3 web/server.py --open              # 本地只读 Web
 ```
 
 两者都读 `index/`，不写源文件。改完节点后先重建索引；`stats` 会报告索引是否过期。MCP 的 `search_nodes`、`get_node`、`get_links`、`get_backlinks`、`list_questions` 与 Web 的 `/api/*` 共用同一套索引口径。

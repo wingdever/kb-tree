@@ -1,15 +1,19 @@
-# kb-web
+# kb-tree Web 前端
 
-kb-tree 的本地只读 Web 界面。它读取 `index/`，不修改任何 Markdown 文件。
+kb-tree 的本地只读网页前端，给人浏览与检索知识库。它读取 `index/`，不修改任何 Markdown 文件。
 
 ## 启动
 
 ```bash
-python3 tools/kb-web/server.py --open
+python3 web/server.py --open
 # http://127.0.0.1:8766/
 ```
 
 默认只绑定 `127.0.0.1`，不暴露到局域网。
+
+## 热更新
+
+改完源码保存即可，浏览器会自动刷新到最新版本；`server.py` 变更会触发服务进程自重启。设计与实现见 `docs/web-hot-reload.md`。
 
 ## 功能
 
@@ -17,7 +21,8 @@ python3 tools/kb-web/server.py --open
 - 目录树 / 列表：按节点目录或字母序列展示，点击打开节点。
 - 孤儿节点：零入边节点列表。
 - 失效链接：`links.csv` 中目标缺失或自指的边。
-- 节点页：正文、front matter、章节行号、问题夹具、出链/反链、object、清单分组、来源与场景归属。
+- 节点页：正文（Markdown 表格渲染与原文切换）、front matter、章节行号、问题夹具、出链/反链、object、清单分组、来源与场景归属。
+- 图谱：以人工智能为入口的三层目录层级图；悬浮看摘要、单击换焦点、双击进正文，支持方向键 / Backspace / Esc / Enter / Space 导航与 ARIA 播报。
 - 深链：`?q=简历`、`?view=orphans`、`#trees/career/resume`。
 
 ## API
@@ -29,6 +34,8 @@ python3 tools/kb-web/server.py --open
 | `/api/list` | 全部节点平铺列表 |
 | `/api/search?q=&limit=&scenario=&strict=` | 检索结果与摘要；`scenario` 可限定/加权，`strict=true` 只返回场景内节点 |
 | `/api/scenarios` | 场景配置与闭包 |
+| `/api/version` | 前端文件版本号，供页面检测热更新 |
+| `/api/hierarchy?path=&expand=` | 层级图谱：`path` 指定焦点，`expand` 指定第三层展开的子节点 |
 | `/api/node?path=` | 单节点详情 |
 | `/api/orphans` | 零入边节点 |
 | `/api/broken` | 未解析 links |

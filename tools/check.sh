@@ -6,7 +6,7 @@ python3 -m unittest discover -s tools/generate-raw/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/kb-health/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/kb-index/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/kb-mcp/tests -p 'test_*.py'
-python3 -m unittest discover -s tools/kb-web/tests -p 'test_*.py'
+python3 -m unittest discover -s web/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/kb-content/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/md2ebook -p 'test_*.py'
 python3 tools/kb-health/child_fanout.py --strict
