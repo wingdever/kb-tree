@@ -113,7 +113,7 @@
 ### 5.1 修重复 Codex
 
 - [x] 保留 `trees/computer/software/software-ecosystem/agent/codex` 为 canonical 全量节点。
-- [x] 把 `trees/computer/ai/free-credit/coding-agents/codex` 的标题改为“Codex 免费额度”，正文只讲 Free/Go 额度、入口、限制与风险。
+- [x] 把 `trees/platform-resources/free-credit/coding-agents/codex` 的标题改为“Codex 免费额度”，正文只讲 Free/Go 额度、入口、限制与风险。
 - [x] 在该节点 `links.csv` 增加指向 canonical Codex 的链接；不要复制两份完整介绍。
 - [x] 跑 `bash tools/check.sh`，确认链接目标与标题不冲突。
 

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/kb-index"))
 import kb_index as ki  # noqa: E402
 
-CARD_ROOT = ROOT / "trees/computer/ai/free-credit/coding-agents"
+CARD_ROOT = ROOT / "trees/platform-resources/free-credit/coding-agents"
 REQUIRED = ["免费额度", "接入方式", "限制与风险", "适合谁", "参考资料", "复查日期"]
 
 

@@ -8,12 +8,12 @@
     "trees/computer/ai/rag",
     "trees/computer/ai/api",
     "trees/computer/ai/model",
-    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/backend",
-    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/containerization",
-    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/architecture/regenerative-software",
-    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
-    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
-    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/build",
+    "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering/backend",
+    "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering/containerization",
+    "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering/architecture/regenerative-software",
+    "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
+    "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
+    "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering/build",
     "trees/computer/software/programming-languages"
   ],
   "exclude": [

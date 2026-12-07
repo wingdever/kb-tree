@@ -1,8 +1,0 @@
-term,target
-"经济制度","trees/general/economy/economic-institution"
-"商品市场","trees/general/economy/economic-institution/market/commodity-market"
-"就业市场","trees/general/economy/economic-institution/market/labor-market"
-"生产","trees/general/economy/economic-life/social-labor/production"
-"消费","trees/general/economy/economic-life/self-labor/consumption"
-"法权","trees/general/economy/economic-institution/legal-rights"
-"提取","trees/general/economy/economic-institution/extraction"

@@ -11,6 +11,6 @@ python3 -m unittest discover -s tools/kb-content/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/md2ebook -p 'test_*.py'
 python3 tools/kb-health/child_fanout.py --strict
 python3 tools/kb-index/scenario.py check
-for tree in trees/computer trees/vendor-entity trees/career trees/general; do
+for tree in trees/computer trees/vendor-entity trees/career trees/general trees/platform-resources; do
   python3 skills/kb-tree/scripts/lint.py "$tree"
 done

@@ -1,15 +1,17 @@
 ---
-description: "Publicly verifiable foundational concepts and common knowledge across domains."
-描述: "可公开核验、跨领域复用的基础概念与常识。"
-name: "General Knowledge"
-名称: "通用知识"
+description: "Cross-domain foundations plus domain overviews: economic system, science and society."
+描述: "跨领域基础与领域总览：经济系统、科学与社会。"
+name: "General and Domain Knowledge"
+名称: "通用与领域知识"
 ---
 
-# 通用知识
+# 通用与领域知识
 
 ## 定义
 
-通用知识是科学、社会、经济与产业中跨领域可复用的基础概念、机制与判断方法：生理、心理、物理、化学、地球、材料、能源、统计、经济（经济生活、经济制度、经济资料）、社会劳动、自我劳动、消费、生产、服务、产业、提取、法权与学术方法。它不替代专业训练，但能提供理解专业问题的公共坐标系。
+这棵树收纳跨领域基础与领域总览：科学、社会、经济与产业中可复用的概念、机制与判断方法，以及经济系统、科学、社会等领域的入口。具体工程方法留在对应活动树中，不在这里重复展开。
+
+原先的通用知识口径是：生理、心理、物理、化学、地球、材料、能源、统计、经济系统（经济生活、经济制度、经济资料）、社会劳动、自我劳动、消费、生产、服务、产业、提取、法权与学术方法。它不替代专业训练，但能提供理解专业问题的公共坐标系。
 
 ## 收录边界
 

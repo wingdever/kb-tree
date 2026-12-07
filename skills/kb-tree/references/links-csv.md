@@ -31,7 +31,7 @@
 term,target
 {RAG|检索增强生成|检索增强},trees/computer/ai/rag
 {向量库|向量数据库},trees/computer/ai/rag/vdb
-Seedance,trees/computer/ai/free-credit/gen-apis
+Seedance,trees/platform-resources/free-credit/gen-apis
 ```
 
 前三行表示：本页正文出现了 `RAG` 或它的中文等价词形、`向量库` 或 `向量数据库`，以及 `Seedance`，它们分别指向三个节点所描述的对象；不表示本页与这些节点存在上下位、因果或推荐关系。
