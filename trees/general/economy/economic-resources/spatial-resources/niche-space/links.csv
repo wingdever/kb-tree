@@ -1,10 +1,7 @@
 term,target
 空间资料,trees/general/economy/economic-resources/spatial-resources
 物理空间,trees/general/economy/economic-resources/spatial-resources/physical-space
-农业,trees/general/economy/economic-life/social-labor/production/material-production/agriculture
-牧业,trees/general/economy/economic-life/social-labor/production/material-production/livestock
+自然生态位,trees/general/economy/economic-resources/spatial-resources/niche-space/natural-niche
+制度生态位,trees/general/economy/economic-resources/spatial-resources/niche-space/institutional-niche
 经济制度,trees/general/economy/economic-institution
 法权,trees/general/economy/economic-institution/legal-rights
-货币资本,trees/general/economy/economic-resources/spatial-resources/niche-space/monetary-capital
-信息流通媒介,trees/general/economy/economic-resources/spatial-resources/niche-space/information-circulation-media
-支配权,trees/general/economy/economic-institution/legal-rights
