@@ -1,0 +1,6 @@
+term,target
+经济资料,trees/general/economy/economic-resources
+物质资料,trees/general/economy/economic-resources/material-resources
+空间资料,trees/general/economy/economic-resources/spatial-resources
+经济制度,trees/general/economy/economic-institution
+法权,trees/general/economy/economic-institution/legal-rights

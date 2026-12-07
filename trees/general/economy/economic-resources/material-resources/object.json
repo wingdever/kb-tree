@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Material Resources",
+  "volatility": "medium",
+  "verify": "World Bank、IEA、FAO 与 OECD 资源统计"
+}

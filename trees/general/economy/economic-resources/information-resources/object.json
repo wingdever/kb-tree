@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Information Resources",
+  "volatility": "high",
+  "verify": "OECD 数据治理、ISO/IEC 27001 与数据质量资料"
+}

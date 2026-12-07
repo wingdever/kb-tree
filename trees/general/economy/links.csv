@@ -11,3 +11,6 @@ term,target
 "提取","trees/general/economy/economic-institution/extraction"
 "法权","trees/general/economy/economic-institution/legal-rights"
 "产业分类","trees/general/economy/economic-institution/classification"
+"物质资料","trees/general/economy/economic-resources/material-resources"
+"信息资料","trees/general/economy/economic-resources/information-resources"
+"空间资料","trees/general/economy/economic-resources/spatial-resources"
