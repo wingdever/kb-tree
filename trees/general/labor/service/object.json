@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Service",
+  "volatility": "medium",
+  "verify": "WTO GATS 与 UN ISIC 服务分类"
+}

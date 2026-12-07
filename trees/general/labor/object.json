@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Labor",
+  "volatility": "medium",
+  "verify": "ILO 体面劳动框架与 ILOSTAT 劳动统计"
+}

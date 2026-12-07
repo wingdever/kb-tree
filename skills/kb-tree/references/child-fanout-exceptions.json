@@ -37,7 +37,7 @@
       "reason": "教程按章节平铺，章节顺序就是学习路径；再套一层目录会打断顺序。"
     },
     {
-      "path": "trees/general/production/information-production/software-engineering",
+      "path": "trees/general/labor/production/information-production/software-engineering",
       "max_children": 15,
       "reason": "软件工程是信息生产中的宽领域，需求、架构、测试、发布、安全等方向并列；15 个入口仍在可浏览范围内。"
     }

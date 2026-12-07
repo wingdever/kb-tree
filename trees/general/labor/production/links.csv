@@ -1,0 +1,11 @@
+term,target
+"劳动","trees/general/labor"
+"服务","trees/general/labor/service"
+"物质生产","trees/general/labor/production/material-production"
+"信息生产","trees/general/labor/production/information-production"
+"农业","trees/general/labor/production/material-production/agriculture"
+"牧业","trees/general/labor/production/material-production/livestock"
+"工业","trees/general/labor/production/material-production/manufacturing"
+"软件工程","trees/general/labor/production/information-production/software-engineering"
+"媒体创作","trees/general/labor/production/information-production/media-creation"
+"科研探索","trees/general/labor/production/information-production/research"

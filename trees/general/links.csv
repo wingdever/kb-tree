@@ -1,3 +1,6 @@
 term,target
 "科学","trees/general/science"
-"生产","trees/general/production"
+"劳动","trees/general/labor"
+"生产","trees/general/labor/production"
+"服务","trees/general/labor/service"
+"产业","trees/general/labor/classification"
