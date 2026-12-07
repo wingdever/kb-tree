@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Transportation",
+  "volatility": "medium",
+  "verify": "World Bank Transport、ITF 与 UNECE 运输统计"
+}

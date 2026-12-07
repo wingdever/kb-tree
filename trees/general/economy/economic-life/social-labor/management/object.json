@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Management",
+  "volatility": "medium",
+  "verify": "OpenStax Principles of Management、ISO 9001 与 OECD 公司治理资料"
+}
