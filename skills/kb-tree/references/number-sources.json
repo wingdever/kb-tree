@@ -69,6 +69,34 @@
       ],
       "source": "OpenStax, Introductory Statistics 2e, 8.1 Confidence Interval：95% 与 99% 是常用置信水平；置信水平提高，区间变宽",
       "verified": "2026-11-29"
+    },
+    {
+      "path": "industry/livestock/livestock.md",
+      "numbers": [
+        "14.5%",
+        "44%",
+        "29%",
+        "27%",
+        "45%",
+        "40%",
+        "10%"
+      ],
+      "source": "FAO《Tackling climate change through livestock》生命周期评估口径，经 Sustainable Livestock Guide 转述：畜牧供应链约占全球人为温室气体排放 14.5%；按 CO₂e 分项为甲烷 44%、氧化亚氮 29%、二氧化碳 27%；按来源为饲料 45%、肠道发酵 40%、粪污 10%、土地利用变化不足 10%",
+      "verified": "2026-12-07"
+    },
+    {
+      "path": "livestock/livestock.md",
+      "numbers": [
+        "14.5%",
+        "44%",
+        "29%",
+        "27%",
+        "45%",
+        "40%",
+        "10%"
+      ],
+      "source": "FAO《Tackling climate change through livestock》生命周期评估口径，经 Sustainable Livestock Guide 转述：畜牧供应链约占全球人为温室气体排放 14.5%；按 CO₂e 分项为甲烷 44%、氧化亚氮 29%、二氧化碳 27%；按来源为饲料 45%、肠道发酵 40%、粪污 10%、土地利用变化不足 10%",
+      "verified": "2026-12-07"
     }
   ]
 }

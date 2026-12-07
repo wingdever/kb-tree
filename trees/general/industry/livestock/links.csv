@@ -1,0 +1,5 @@
+term,target
+"农业","trees/general/industry/agriculture"
+"作物","trees/general/industry/agriculture/crop-production"
+"工业","trees/general/industry/manufacturing"
+"产业","trees/general/industry"

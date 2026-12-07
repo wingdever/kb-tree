@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Industry and Manufacturing",
+  "volatility": "medium",
+  "verify": "MIT 制造系统与工艺讲义、NIST 数字孪生资料、ISO 50001 与 OSHA 标准"
+}
