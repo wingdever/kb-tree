@@ -9,9 +9,9 @@
     "trees/computer/ai/agent/advanced/coding",
     "trees/computer/ai/agent/engineering/sandbox",
     "trees/computer/ai/agent/engineering/eval",
-    "trees/computer/software/software-engineering/vibe-coding",
-    "trees/computer/software/software-engineering/spec-driven",
-    "trees/computer/software/software-engineering/build",
+    "trees/general/production/information-production/software-engineering/vibe-coding",
+    "trees/general/production/information-production/software-engineering/spec-driven",
+    "trees/general/production/information-production/software-engineering/build",
     "trees/computer/software/programming-languages"
   ],
   "exclude": []

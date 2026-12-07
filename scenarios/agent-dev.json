@@ -8,12 +8,12 @@
     "trees/computer/ai/rag",
     "trees/computer/ai/api",
     "trees/computer/ai/model",
-    "trees/computer/software/software-engineering/backend",
-    "trees/computer/software/software-engineering/containerization",
-    "trees/computer/software/software-engineering/architecture/regenerative-software",
-    "trees/computer/software/software-engineering/vibe-coding",
-    "trees/computer/software/software-engineering/spec-driven",
-    "trees/computer/software/software-engineering/build",
+    "trees/general/production/information-production/software-engineering/backend",
+    "trees/general/production/information-production/software-engineering/containerization",
+    "trees/general/production/information-production/software-engineering/architecture/regenerative-software",
+    "trees/general/production/information-production/software-engineering/vibe-coding",
+    "trees/general/production/information-production/software-engineering/spec-driven",
+    "trees/general/production/information-production/software-engineering/build",
     "trees/computer/software/programming-languages"
   ],
   "exclude": [

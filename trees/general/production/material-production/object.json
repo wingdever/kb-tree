@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Material Production",
+  "volatility": "medium",
+  "verify": "UN ISIC、FAO 与 UNIDO 资料"
+}

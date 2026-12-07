@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Media Creation",
+  "volatility": "high",
+  "verify": "UNESCO 媒体素养、WIPO 版权与平台公开规则"
+}

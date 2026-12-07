@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Information Production",
+  "volatility": "medium",
+  "verify": "SWEBOK、UNESCO 与 ICMJE 资料"
+}

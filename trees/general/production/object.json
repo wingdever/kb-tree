@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Production",
+  "volatility": "low",
+  "verify": "UN ISIC 分类与 OECD 生产率资料"
+}

@@ -1,0 +1,9 @@
+term,target
+"物质生产","trees/general/production/material-production"
+"信息生产","trees/general/production/information-production"
+"农业","trees/general/production/material-production/agriculture"
+"牧业","trees/general/production/material-production/livestock"
+"工业","trees/general/production/material-production/manufacturing"
+"软件工程","trees/general/production/information-production/software-engineering"
+"媒体创作","trees/general/production/information-production/media-creation"
+"科研探索","trees/general/production/information-production/research"

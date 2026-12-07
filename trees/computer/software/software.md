@@ -1,19 +1,21 @@
 ---
-description: "Software construction and ecosystems: engineering methods, programming languages, platforms and RPA"
-描述: "软件构建与生态：工程方法、编程语言、平台生态与 RPA"
-name: "Software Engineering and Ecosystems"
-名称: "软件工程与软件生态"
+description: "Software and ecosystems: engineering overview, programming languages, platforms and RPA"
+描述: "软件与软件生态：软件工程概览、编程语言、平台生态与 RPA"
+name: "Software and Software Ecosystems"
+名称: "软件与软件生态"
 ---
 
-# 软件工程与软件生态（Software Engineering and Ecosystems）
+# 软件与软件生态（Software and Software Ecosystems）
 
 软件工程研究如何把需求变成可验证、可维护、可交付的软件；软件生态研究软件平台如何承载协作、扩展与自动化；编程语言决定程序员用什么符号系统表达计算；RPA 在不改造存量系统的前提下，用界面操作把跨系统流程串起来。
 
-## 四个方向
+软件工程在这里只作概念性概述，详细内容归入“通用知识 → 生产 → 信息生产 → 软件工程”专题，因为它首先是一种信息生产活动，而不是计算机硬件的附属分支。
+
+## 方向与归属
 
 | 方向 | 回答的问题 | 关键边界 |
 |---|---|---|
-| 软件工程 | 如何用系统化方法构建、测试、部署与维护软件 | 降低风险，不消除需求与依赖的不确定性 |
+| 软件工程 | 如何用系统化方法构建、测试、部署与维护软件 | 此处只作概览，详细内容归入信息生产专题；降低风险，不消除需求与依赖的不确定性 |
 | 编程语言 | 程序如何被表示、语义如何定义、实现如何落地 | 语言标准不保证运行性能，也不保证业务正确 |
 | 软件生态 | 平台如何提供身份、接口、扩展机制与治理 | 平台开放程度与治理责任必须一起看 |
 | 机器人流程自动化 | 如何用软件机器人按规则模拟界面操作、跨系统搬运数据 | 界面层自动化脆弱，接口可用时应优先走 API |
