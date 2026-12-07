@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Grain Crops",
+  "volatility": "medium",
+  "verify": "IRRI、University of Minnesota Extension、Iowa State Extension 与 FAO"
+}

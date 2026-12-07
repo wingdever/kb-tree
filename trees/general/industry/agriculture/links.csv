@@ -1,2 +1,6 @@
 term,target
-"产业","trees/general/industry"
+产业,trees/general/industry
+作物生产,trees/general/industry/agriculture/crop-production
+谷物,trees/general/industry/agriculture/crop-production/grains
+蔬菜,trees/general/industry/agriculture/crop-production/vegetables
+水果,trees/general/industry/agriculture/crop-production/fruits

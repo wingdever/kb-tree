@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Fruit Crops",
+  "volatility": "medium",
+  "verify": "UC IPM、Oklahoma State Extension、Penn State Extension 与 Mississippi State Extension"
+}

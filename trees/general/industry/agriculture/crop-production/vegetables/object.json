@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Vegetable Crops",
+  "volatility": "medium",
+  "verify": "NC State Extension、UGA Extension、Oregon State Extension 与 UConn IPM"
+}
