@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Monetary Capital",
+  "volatility": "high",
+  "verify": "BIS、IMF 与 World Bank 货币金融统计"
+}
