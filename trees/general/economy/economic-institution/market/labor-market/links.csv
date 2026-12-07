@@ -1,0 +1,5 @@
+term,target
+"市场","trees/general/economy/economic-institution/market"
+"商品市场","trees/general/economy/economic-institution/market/commodity-market"
+"社会劳动","trees/general/economy/economic-life/social-labor"
+"经济制度","trees/general/economy/economic-institution"

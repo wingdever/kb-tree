@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Labor Market",
+  "volatility": "medium",
+  "verify": "ILO 就业政策资料、ILOSTAT 与 OECD 就业统计"
+}

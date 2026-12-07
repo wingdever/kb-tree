@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Market",
+  "volatility": "medium",
+  "verify": "OECD 竞争政策资料、World Bank 市场与竞争资料"
+}

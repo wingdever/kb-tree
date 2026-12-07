@@ -1,0 +1,5 @@
+term,target
+"市场","trees/general/economy/economic-institution/market"
+"就业市场","trees/general/economy/economic-institution/market/labor-market"
+"生产","trees/general/economy/economic-life/social-labor/production"
+"消费","trees/general/economy/economic-life/self-labor/consumption"
