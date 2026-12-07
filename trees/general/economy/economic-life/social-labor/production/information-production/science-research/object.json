@@ -2,7 +2,7 @@
   "realm": "symbolic",
   "kind": "event",
   "generality": "type",
-  "canonical": "Research",
+  "canonical": "Scientific Research",
   "volatility": "low",
   "verify": "ICMJE、UNESCO 开放科学与 EQUATOR 报告规范"
 }

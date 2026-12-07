@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Technology Research and Development",
+  "volatility": "medium",
+  "verify": "OECD Frascati Manual、UNESCO UIS 与 NASA TRL"
+}

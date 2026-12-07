@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Engineering Design",
+  "volatility": "medium",
+  "verify": "NASA Systems Engineering Handbook、INCOSE 与 ISO 15288"
+}
