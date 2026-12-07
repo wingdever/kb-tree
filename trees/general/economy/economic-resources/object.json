@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Economic Resources",
+  "volatility": "medium",
+  "verify": "World Bank 资本与基础设施数据、OECD 生产率资料"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Economic Institution",
+  "volatility": "medium",
+  "verify": "World Bank 治理指标、FAO 权属指南与 UN ISIC"
+}

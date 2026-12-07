@@ -9,9 +9,9 @@
     "trees/computer/ai/agent/advanced/coding",
     "trees/computer/ai/agent/engineering/sandbox",
     "trees/computer/ai/agent/engineering/eval",
-    "trees/general/economy/extraction/labor/production/information-production/software-engineering/vibe-coding",
-    "trees/general/economy/extraction/labor/production/information-production/software-engineering/spec-driven",
-    "trees/general/economy/extraction/labor/production/information-production/software-engineering/build",
+    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
+    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
+    "trees/general/economy/economic-life/social-labor/production/information-production/software-engineering/build",
     "trees/computer/software/programming-languages"
   ],
   "exclude": []
