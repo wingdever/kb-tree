@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "Legal Rights",
+  "volatility": "medium",
+  "verify": "FAO 土地权属指南、WIPO 与联合国人权文书"
+}

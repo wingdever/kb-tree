@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Consumption",
+  "volatility": "medium",
+  "verify": "UN SDG 12 与 OECD 消费统计"
+}

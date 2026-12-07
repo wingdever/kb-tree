@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Extraction",
+  "volatility": "medium",
+  "verify": "FAO 土地权属指南与 ILO 劳动统计"
+}

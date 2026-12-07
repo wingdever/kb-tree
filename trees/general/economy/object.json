@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Economy",
+  "volatility": "medium",
+  "verify": "UN ISIC、World Bank 与 OECD 经济统计"
+}
