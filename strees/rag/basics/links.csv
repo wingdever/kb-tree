@@ -1,5 +1,0 @@
-term,target
-{检索增强生成|RAG},strees/rag
-切块策略,strees/rag/chunking
-嵌入模型,strees/rag/embedding
-摄取,strees/rag/ingestion

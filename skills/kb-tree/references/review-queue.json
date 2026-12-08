@@ -353,7 +353,7 @@
       "next_review": "2027-02-27"
     },
     {
-      "path": "strees/rag/embedding",
+      "path": "strees/rag/pipeline/embedding",
       "label": "MTEB 基准论文",
       "url": "https://arxiv.org/abs/2210.07316",
       "volatility": "low",

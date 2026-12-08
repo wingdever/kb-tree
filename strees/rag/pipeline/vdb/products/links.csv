@@ -1,0 +1,3 @@
+term,target
+向量数据库,strees/rag/pipeline/vdb
+嵌入模型,strees/rag/pipeline/embedding

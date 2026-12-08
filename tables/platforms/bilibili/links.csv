@@ -1,4 +1,4 @@
 term,target
 转录,strees/web-crawler/social-survey/pipeline/transcription
-去重,strees/rag/ingestion/dedupe
+去重,strees/rag/pipeline/ingestion/dedupe
 限速,strees/web-crawler/politeness

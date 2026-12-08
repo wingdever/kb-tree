@@ -21,14 +21,14 @@ strees/agent-dev/interop/protocols/a2a,agent,A2A
 strees/agent-dev/advanced/rl,agent,Agentic RL
 strees/agent-dev/advanced/product/vertical-agent,agent,垂直 Agent 三要素
 tables/zero-to-one,agent,从 0 到 1
-strees/rag,rag,RAG 总览
-strees/rag/baseline-pipeline,rag,四步基线
-strees/rag/chunking,rag,切块
-strees/rag/embedding,rag,向量化
-strees/rag/graphrag,rag,GraphRAG
-strees/rag/kb-forms,rag,知识库形态
-strees/rag/eval,rag,RAG 评估
-strees/rag/agentic-rag,rag,Agentic RAG
+strees/rag,rag,RAG 总览与四步基线
+strees/rag/pipeline/multimodal-rag,rag,多模态 RAG 路线与取舍
+strees/rag/pipeline/chunking,rag,切块
+strees/rag/pipeline/embedding,rag,向量化
+strees/rag/knowledge/graphrag,rag,GraphRAG
+strees/rag/knowledge/knowledge-base/kb-forms,rag,知识库形态
+strees/rag/pipeline/engineering/eval,rag,RAG 评估
+strees/rag/retrieval/agentic-rag,rag,Agentic RAG
 strees/model-engineering/fine-tune,model,微调总览
 strees/model-engineering/fine-tune/peft,model,PEFT/LoRA
 strees/model-engineering/fine-tune/sft,model,SFT

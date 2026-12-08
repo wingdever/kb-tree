@@ -1,3 +1,9 @@
 name,url,note
 "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks（Lewis et al., 2020）",https://arxiv.org/abs/2005.11401,
 Retrieval-Augmented Generation for Large Language Models: A Survey,https://arxiv.org/abs/2312.10997,
+Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks（arXiv:2005.11401）,https://arxiv.org/abs/2005.11401,
+Anthropic: Introducing Contextual Retrieval,https://www.anthropic.com/news/contextual-retrieval,
+Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf,
+LlamaIndex Node Parser Modules,https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/modules/,
+Qdrant Hybrid Queries,https://qdrant.tech/documentation/concepts/hybrid-queries/,
+Cohere Rerank 文档,https://docs.cohere.com/docs/rerank,

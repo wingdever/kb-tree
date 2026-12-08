@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "RAG 数据管线",
+  "volatility": "medium",
+  "verify": "管线接口、索引记录与项目验收"
+}

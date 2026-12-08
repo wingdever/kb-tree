@@ -1,0 +1,5 @@
+term,target
+知识库,strees/rag/knowledge/knowledge-base
+知识图谱,strees/rag/knowledge/graphrag
+语义层,strees/rag/knowledge/graphrag/semantic-layer
+记忆,strees/rag/knowledge/memory

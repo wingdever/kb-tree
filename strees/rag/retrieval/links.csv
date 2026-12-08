@@ -1,1 +1,7 @@
 term,target
+查询变换,strees/rag/retrieval/query
+召回,strees/rag/retrieval/recall
+融合,strees/rag/retrieval/fusion
+重排,strees/rag/retrieval/rerank
+Agentic 检索,strees/rag/retrieval/agentic-rag
+BM25,strees/rag/retrieval/recall

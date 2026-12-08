@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "RAG 工程与运营",
+  "volatility": "medium",
+  "verify": "评估记录、上线清单与运维日志"
+}

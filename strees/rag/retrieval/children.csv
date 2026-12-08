@@ -1,0 +1,6 @@
+name,order
+query,10
+recall,20
+fusion,30
+rerank,40
+agentic-rag,50

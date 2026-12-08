@@ -1,0 +1,6 @@
+term,target
+知识库,strees/rag/knowledge/knowledge-base
+生命周期,strees/rag/knowledge/knowledge-base/lifecycle
+语义检索,strees/rag/knowledge/knowledge-base/semantic-search
+治理,strees/rag/knowledge/knowledge-base/governance
+RAG,strees/rag

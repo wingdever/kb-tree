@@ -1,0 +1,5 @@
+term,target
+评估,strees/rag/pipeline/engineering/eval
+生产,strees/rag/pipeline/engineering/prod
+框架,strees/rag/pipeline/engineering/frameworks
+学习资源,strees/rag/pipeline/engineering/learning

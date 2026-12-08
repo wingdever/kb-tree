@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "知识与记忆",
+  "volatility": "medium",
+  "verify": "知识库治理记录、编译产物与记忆审计"
+}

@@ -1,0 +1,10 @@
+term,target
+RAG,strees/rag
+知识库形态,strees/rag/knowledge/knowledge-base/kb-forms
+知识图谱,strees/rag/knowledge/graphrag
+向量数据库,strees/rag/pipeline/vdb
+生命周期,strees/rag/knowledge/knowledge-base/lifecycle
+知识建模,strees/rag/knowledge/knowledge-base/modeling
+语义检索,strees/rag/knowledge/knowledge-base/semantic-search
+治理,strees/rag/knowledge/knowledge-base/governance
+知识库产品,strees/rag/knowledge/knowledge-base/products

@@ -1,6 +1,6 @@
 term,target
 Agent,strees/agent-dev
-RAG,strees/rag/agentic-rag
+RAG,strees/rag/retrieval/agentic-rag
 MCP,strees/agent-dev/interop/mcp
 评估,strees/agent-dev/engineering/eval
 工具调用,strees/agent-dev/interop/tool

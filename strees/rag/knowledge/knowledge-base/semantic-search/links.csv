@@ -1,0 +1,6 @@
+term,target
+知识库,strees/rag/knowledge/knowledge-base
+向量数据库,strees/rag/pipeline/vdb
+BM25,strees/rag/retrieval/recall
+RRF,strees/rag/retrieval/fusion
+重排,strees/rag/retrieval/rerank

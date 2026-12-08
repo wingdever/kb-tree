@@ -1,0 +1,7 @@
+term,target
+摄取,strees/rag/pipeline/ingestion
+切块,strees/rag/pipeline/chunking
+嵌入,strees/rag/pipeline/embedding
+索引,strees/rag/pipeline/vdb
+多模态,strees/rag/pipeline/multimodal-rag
+工程,strees/rag/pipeline/engineering

@@ -1,6 +1,0 @@
-name,url,note
-Anthropic: Introducing Contextual Retrieval,https://www.anthropic.com/news/contextual-retrieval,
-Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf,
-LlamaIndex Node Parser Modules,https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/modules/,
-Qdrant Hybrid Queries,https://qdrant.tech/documentation/concepts/hybrid-queries/,
-Cohere Rerank 文档,https://docs.cohere.com/docs/rerank,

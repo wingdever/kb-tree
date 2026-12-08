@@ -1,0 +1,3 @@
+term,target
+切块策略,strees/rag/pipeline/chunking
+嵌入模型,strees/rag/pipeline/embedding

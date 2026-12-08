@@ -30,7 +30,7 @@
 ```csv
 term,target
 {RAG|检索增强生成|检索增强},strees/rag
-{向量库|向量数据库},strees/rag/vdb
+{向量库|向量数据库},strees/rag/pipeline/vdb
 Seedance,tables/free-credit/gen-apis
 ```
 

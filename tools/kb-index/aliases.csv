@@ -7,4 +7,4 @@ A2A,strees/agent-dev/interop/protocols/a2a
 PEFT,strees/model-engineering/fine-tune/peft
 LoRA,strees/model-engineering/fine-tune/peft
 QLoRA,strees/model-engineering/fine-tune/peft
-GraphRAG,strees/rag/graphrag
+GraphRAG,strees/rag/knowledge/graphrag

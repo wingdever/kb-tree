@@ -2,9 +2,9 @@ term,target
 调度,strees/web-crawler/discovery
 抓取,strees/web-crawler/fetch
 渲染,strees/web-crawler/render
-解析,strees/rag/ingestion/parse
-去重,strees/rag/ingestion/dedupe
+解析,strees/rag/pipeline/ingestion/parse
+去重,strees/rag/pipeline/ingestion/dedupe
 限速,strees/web-crawler/politeness
-管道,strees/rag/ingestion/pipeline
+管道,strees/rag/pipeline/ingestion/pipeline
 Scrapy,tables/software-products/scrapy
 BeautifulSoup,tables/software-products/beautifulsoup

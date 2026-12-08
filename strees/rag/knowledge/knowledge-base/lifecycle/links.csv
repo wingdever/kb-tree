@@ -1,0 +1,4 @@
+term,target
+知识库,strees/rag/knowledge/knowledge-base
+摄取,strees/rag/pipeline/ingestion
+知识建模,strees/rag/knowledge/knowledge-base/modeling
