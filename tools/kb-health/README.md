@@ -21,7 +21,7 @@ python3 tools/kb-health/child_fanout.py --strict     # 超限或例外失效时�
 python3 tools/kb-health/kb_health.py
 
 # 只看主树 computer + general
-python3 tools/kb-health/kb_health.py --tree trees/computer --tree trees/general
+python3 tools/kb-health/kb_health.py --tree trees/computer --tree trees/society --tree trees/science
 
 # 机器可读
 python3 tools/kb-health/kb_health.py --json

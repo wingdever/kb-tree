@@ -15,9 +15,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_TREES = [
     "trees/computer",
-    "trees/general",
-    "trees/career",
-    "trees/vendor-entity",
+    "trees/society",
+    "trees/science",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [

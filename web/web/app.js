@@ -309,9 +309,8 @@ async function doSearch() {
 // ---- 图谱 ----
 const TREE_STYLE = {
   "trees/computer": { stroke: "#1f6feb", fills: ["#eaf2ff", "#dce9ff", "#f4f8ff"] },
-  "trees/general": { stroke: "#8b5cf6", fills: ["#f2edff", "#e9e0ff", "#f8f5ff"] },
-  "trees/career": { stroke: "#0f9d6e", fills: ["#e7f7f0", "#d8f1e6", "#f2fbf7"] },
-  "trees/vendor-entity": { stroke: "#d97706", fills: ["#fff4e3", "#ffecd0", "#fffaf0"] },
+  "trees/society": { stroke: "#8b5cf6", fills: ["#f2edff", "#e9e0ff", "#f8f5ff"] },
+  "trees/science": { stroke: "#0f9d6e", fills: ["#e7f7f0", "#d8f1e6", "#f2fbf7"] },
 };
 const ROW_H = 42, NODE_W = 220, NODE_H = 30, COL_GAP = 320;
 const DEFAULT_FOCUS = "trees/computer/ai";

@@ -316,7 +316,7 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "节点目录或节点 md 路径，如 trees/career/resume"},
+                "path": {"type": "string", "description": "节点目录或节点 md 路径，如 trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume"},
                 "max_chars": {"type": "integer", "description": "正文截断字符数，0=全文，默认 0"},
             },
             "required": ["path"],

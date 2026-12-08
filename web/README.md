@@ -23,7 +23,7 @@ python3 web/server.py --open
 - 失效链接：`links.csv` 中目标缺失或自指的边。
 - 节点页：正文（Markdown 表格渲染与原文切换）、front matter、章节行号、问题夹具、出链/反链、object、清单分组、来源与场景归属。
 - 图谱：以人工智能为入口的三层目录层级图；悬浮看摘要、单击换焦点、双击进正文，支持方向键 / Backspace / Esc / Enter / Space 导航与 ARIA 播报。
-- 深链：`?q=简历`、`?view=orphans`、`#trees/career/resume`。
+- 深链：`?q=简历`、`?view=orphans`、`#trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume`。
 
 ## API
 

@@ -15,7 +15,7 @@ docindex 不替换 `tools/kb-index`，只吸收它成熟的外围能力：**MCP 
 | P1 只读 Web | 已完成 | `c7b557f` |
 | P3 运维教训 | 已完成 | `463d008` |
 
-P0 验收查询“简历怎么写”已命中 `trees/career/resume#内容写法`；P1 的孤儿数、断链数与图数据一致；P2 的 55 条检索评测保持 recall@5 1.0。
+P0 验收查询“简历怎么写”已命中 `trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume#内容写法`；P1 的孤儿数、断链数与图数据一致；P2 的 55 条检索评测保持 recall@5 1.0。
 
 ## 许可证边界
 
@@ -37,7 +37,7 @@ docindex 的 `mcp_server.py` 提供了可直接被 agent 调用的知识库接�
 - `verify_index()`：返回 `verify.py` 的过期状态。
 - 资源：`kb://stats`、`kb://manifest`。
 
-验收：MCP 初始化、`tools/list`、`tools/call` 均可用；查询“简历怎么写”能返回 `trees/career/resume`；索引过期时 `stats` 明确提示重建，不静默读旧索引。
+验收：MCP 初始化、`tools/list`、`tools/call` 均可用；查询“简历怎么写”能返回 `trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume`；索引过期时 `stats` 明确提示重建，不静默读旧索引。
 
 ### P1：本地只读 Web 界面
 
@@ -46,7 +46,7 @@ docindex 的 Web 界面适合“浏览 + 检索 + 找孤儿/断链”，比 CLI 
 - 左侧：全文检索、按树/顶层目录筛选、四个视图：列表、目录树、孤儿节点、失效 links。
 - 中间：渲染节点正文，支持标题锚点、相对链接、图片。
 - 右侧：front matter、`object.json`、问题夹具、出链/反链、复查日期。
-- 深链：`?view=orphans`、`?q=简历`、`#trees/career/resume`。
+- 深链：`?view=orphans`、`?q=简历`、`#trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume`。
 
 写操作暂不做。若以后加，必须沿用 docindex 的安全约定：只改 front matter、正文逐字节不动、先出 diff 再落盘、Host/Origin 校验、自定义请求头。
 
@@ -95,6 +95,6 @@ docindex 的 Web 界面适合“浏览 + 检索 + 找孤儿/断链”，比 CLI 
 
 - `bash tools/check.sh` 0 错误 0 警告。
 - `python3 tools/kb-index/evaluate.py --strict`：55 条，recall@5 1.0、MRR 不低于 0.9909。
-- MCP 查询“简历怎么写”命中 `trees/career/resume#内容写法`。
+- MCP 查询“简历怎么写”命中 `trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume#内容写法`。
 - Web 孤儿视图与 `kb_health` 的零入边数一致。
 - 不复制 GPL 代码进 MIT 主代码；所有新增代码为独立实现。

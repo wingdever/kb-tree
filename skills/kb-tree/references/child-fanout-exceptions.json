@@ -2,17 +2,17 @@
   "max_children": 12,
   "entries": [
     {
-      "path": "trees/vendor-entity",
+      "path": "trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/monetary-capital/vendor-entity",
       "max_children": 26,
       "reason": "供应商与实体目录按实体平铺，不按学科分组；26 个直接子节点是清单型结构，不是主题失控。"
     },
     {
-      "path": "trees/platform-resources/free-credit",
+      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit",
       "max_children": 28,
       "reason": "免费额度与厂商目录按供应方平铺，新增厂商会持续增加子节点；分组会破坏按平台检索。"
     },
     {
-      "path": "trees/platform-resources/free-credit/coding-agents",
+      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents",
       "max_children": 20,
       "reason": "C 端 coding agent 产品目录，按产品平铺，适合作为可枚举清单。"
     },
@@ -37,7 +37,7 @@
       "reason": "教程按章节平铺，章节顺序就是学习路径；再套一层目录会打断顺序。"
     },
     {
-      "path": "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering",
+      "path": "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering",
       "max_children": 15,
       "reason": "软件工程是信息生产中的宽领域，需求、架构、测试、发布、安全等方向并列；15 个入口仍在可浏览范围内。"
     }

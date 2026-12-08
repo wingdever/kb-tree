@@ -64,8 +64,8 @@ TARGET_HINTS = (
     ("1.3-scholar/0.6-AI", "trees/computer/ai"),
     ("2.1-electron", "trees/computer"),
     ("3.4-hardware", "trees/computer"),
-    ("2.2-program", "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
-    ("2.3-algorithm", "trees/general/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
+    ("2.2-program", "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
+    ("2.3-algorithm", "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
     ("2.5-Network", "trees/computer"),
     ("3.5-website", "trees/computer"),
     ("3.9-OpenWRT", "trees/computer"),
@@ -73,11 +73,11 @@ TARGET_HINTS = (
     ("3.2-software", "trees/computer/software/software-ecosystem"),
     ("3.3-android", "trees/computer/software/software-ecosystem"),
     ("0.9-Reference", "trees/computer"),
-    ("1.2-industry", "trees/general"),
-    ("1.0-lifesystem", "trees/general"),
-    ("1.1-society", "trees/general"),
-    ("1.3-scholar", "trees/general"),
-    ("1.9-manifest", "trees/general"),
+    ("1.2-industry", "trees/society/economic-system"),
+    ("1.0-lifesystem", "trees/science"),
+    ("1.1-society", "trees/society"),
+    ("1.3-scholar", "trees/science"),
+    ("1.9-manifest", "trees/society"),
 )
 
 
@@ -121,7 +121,7 @@ def target_hint(rel: str) -> str:
     for prefix, target in TARGET_HINTS:
         if rel == prefix or rel.startswith(prefix + "/"):
             return target
-    return "trees/general"
+    return "trees/society"
 
 
 def quality_class(size: int, h2: int) -> str:
