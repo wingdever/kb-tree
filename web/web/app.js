@@ -313,13 +313,13 @@ async function doSearch() {
 
 // ---- 图谱 ----
 const TREE_STYLE = {
-  "trees/formal-structure": { stroke: "#d97706", fills: ["#fff7ed", "#ffedd5", "#fefaf5"] },
-  "trees/physical-world": { stroke: "#0284c7", fills: ["#eff8ff", "#dbeafe", "#f6fbff"] },
-  "trees/biological-world": { stroke: "#059669", fills: ["#ecfdf5", "#d1fae5", "#f4fdf8"] },
-  "trees/agentive-perceptual-systems": { stroke: "#7c3aed", fills: ["#f5f3ff", "#ede9fe", "#faf8ff"] },
-  "trees/human-society": { stroke: "#4f46e5", fills: ["#eef2ff", "#e0e7ff", "#f8faff"] },
-  "trees/engineered-artifacts": { stroke: "#1f6feb", fills: ["#eaf2ff", "#dce9ff", "#f4f8ff"] },
-  "trees/humanities-artifacts": { stroke: "#db2777", fills: ["#fdf2f8", "#fce7f3", "#fff7fb"] },
+  "gtrees/formal-structure": { stroke: "#d97706", fills: ["#fff7ed", "#ffedd5", "#fefaf5"] },
+  "gtrees/physical-world": { stroke: "#0284c7", fills: ["#eff8ff", "#dbeafe", "#f6fbff"] },
+  "gtrees/biological-world": { stroke: "#059669", fills: ["#ecfdf5", "#d1fae5", "#f4fdf8"] },
+  "gtrees/agentive-perceptual-systems": { stroke: "#7c3aed", fills: ["#f5f3ff", "#ede9fe", "#faf8ff"] },
+  "gtrees/human-society": { stroke: "#4f46e5", fills: ["#eef2ff", "#e0e7ff", "#f8faff"] },
+  "gtrees/engineered-artifacts": { stroke: "#1f6feb", fills: ["#eaf2ff", "#dce9ff", "#f4f8ff"] },
+  "gtrees/humanities-artifacts": { stroke: "#db2777", fills: ["#fdf2f8", "#fce7f3", "#fff7fb"] },
 };
 const ROW_H = 42, NODE_W = 220, NODE_H = 30, COL_GAP = 320;
 

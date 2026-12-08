@@ -17,10 +17,10 @@ python3 tools/kb-health/child_fanout.py --strict     # 超限或例外失效时�
 ## 用法
 
 ```bash
-# 人类可读摘要（默认统计七层）
+# 人类可读摘要（默认统计全部知识树）
 python3 tools/kb-health/kb_health.py
 
-# 只看指定层
+# 只看指定树
 python3 tools/kb-health/kb_health.py --tree gtrees/agentive-perceptual-systems --tree gtrees/human-society
 
 # 机器可读
@@ -32,7 +32,7 @@ python3 tools/kb-health/kb_health.py --strict
 
 ## 指标口径
 
-- **节点**：`trees/` 下每个同名 `.md` 文件算一个节点。
+- **节点**：每棵知识树根下每个同名 `.md` 文件算一个节点。
 - **正文长度**：整个 md 字符数（含 front matter），用于观察长短分布，不作为质量分。
 - **问题/别名**：`questions.jsonl` 条目总数；`aliases` 非空的条目算带别名。
 - **object 覆盖**：节点目录是否有 `object.json`。

@@ -20,6 +20,22 @@ DEFAULT_ROOTS = [
     "gtrees/human-society",
     "gtrees/engineered-artifacts",
     "gtrees/humanities-artifacts",
+    "tables/vendor-entity",
+    "tables/coding-agents",
+    "tables/learn-claude-code",
+    "tables/free-credit",
+    "tables/llm-hardware",
+    "tables/agent-jobs",
+    "tables/software-products",
+    "tables/platforms",
+    "tables/zero-to-one",
+    "strees/software-engineering",
+    "strees/agent-dev",
+    "strees/rag",
+    "strees/computer",
+    "strees/model-engineering",
+    "strees/web-crawler",
+    "specs/deepseek-api",
 ]
 EXCEPTIONS = REPO / "skills/kb-tree/references/child-fanout-exceptions.json"
 
@@ -141,7 +157,7 @@ def render(result: dict, all_items: list[dict], show_all: bool) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="检查知识节点的直接子节点数量")
-    ap.add_argument("--tree", action="append", help="只检查指定树，可重复；默认四棵树")
+    ap.add_argument("--tree", action="append", help="只检查指定树，可重复；默认全部知识树")
     ap.add_argument("--max-children", type=int, help="默认阈值，覆盖例外文件里的 max_children")
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--all", action="store_true", help="同时列出所有节点的子节点数")

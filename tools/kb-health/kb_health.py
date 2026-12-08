@@ -21,6 +21,22 @@ DEFAULT_TREES = [
     "gtrees/human-society",
     "gtrees/engineered-artifacts",
     "gtrees/humanities-artifacts",
+    "tables/vendor-entity",
+    "tables/coding-agents",
+    "tables/learn-claude-code",
+    "tables/free-credit",
+    "tables/llm-hardware",
+    "tables/agent-jobs",
+    "tables/software-products",
+    "tables/platforms",
+    "tables/zero-to-one",
+    "strees/software-engineering",
+    "strees/agent-dev",
+    "strees/rag",
+    "strees/computer",
+    "strees/model-engineering",
+    "strees/web-crawler",
+    "specs/deepseek-api",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [
@@ -379,7 +395,7 @@ def render(report: dict, top: int) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="统计 kb-tree 健康度")
-    ap.add_argument("--tree", action="append", help="只统计指定树，可重复；默认四棵树")
+    ap.add_argument("--tree", action="append", help="只统计指定树，可重复；默认全部知识树")
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--strict", action="store_true", help="按规划阈值返回非零")
     ap.add_argument("--top", type=int, default=10, help="问题清单最多显示条数")

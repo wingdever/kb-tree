@@ -11,6 +11,6 @@ python3 -m unittest discover -s tools/kb-content/tests -p 'test_*.py'
 python3 -m unittest discover -s tools/md2ebook -p 'test_*.py'
 python3 tools/kb-health/child_fanout.py --strict
 python3 tools/kb-index/scenario.py check
-for tree in gtrees/formal-structure gtrees/physical-world gtrees/biological-world gtrees/agentive-perceptual-systems gtrees/human-society gtrees/engineered-artifacts gtrees/humanities-artifacts tables/vendor-entity tables/coding-agents tables/learn-claude-code tables/free-credit strees/software-engineering strees/agent-dev strees/rag tables/llm-hardware tables/agent-jobs gtrees/engineered-artifacts/agricultural-engineering tables/software-products specs/deepseek-api strees/computer strees/model-engineering strees/web-crawler tables/zero-to-one; do
+for tree in gtrees/formal-structure gtrees/physical-world gtrees/biological-world gtrees/agentive-perceptual-systems gtrees/human-society gtrees/engineered-artifacts gtrees/humanities-artifacts tables/vendor-entity tables/coding-agents tables/learn-claude-code tables/free-credit tables/llm-hardware tables/agent-jobs tables/software-products tables/platforms tables/zero-to-one strees/software-engineering strees/agent-dev strees/rag strees/computer strees/model-engineering strees/web-crawler specs/deepseek-api; do
   python3 skills/kb-tree/scripts/lint.py "$tree"
 done

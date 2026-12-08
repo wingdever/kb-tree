@@ -1,12 +1,14 @@
 # kb-tree
 
-离线 Markdown 知识树仓库。仓库可容纳多棵树，通用树放在 `gtrees/<树名>/`，专用树放在 `strees/<树名>/`。本文件说明仓库结构与知识树的组织与维护规则；知识内容由各树内的文档承载。本项目是 agent 生态的知识库成员，通过 `tools/kb-mcp` 与 agent 对接，生态定位见 agent 仓库的 `docs/path/ecosystem.md`。
+离线 Markdown 知识树仓库。通用树放在 `gtrees/<树名>/`，专用树放在 `strees/<树名>/`，对象表放在 `tables/<表名>/`，规范文档放在 `specs/<文档名>/`。本文件说明仓库结构与知识树的组织与维护规则；知识内容由各树内的文档承载。本项目是 agent 生态的知识库成员，通过 `tools/kb-mcp` 与 agent 对接，生态定位见 agent 仓库的 `docs/path/ecosystem.md`。
 
 ## 结构
 
 - `gtrees/<树名>/` — 一棵通用知识树，根知识点是形式结构、物理世界、生物世界、能动与感知的系统、人类社会、工程制品、人文与符号这七层。
 - `strees/<树名>/` — 一棵专用知识树，承载跨领域的专门主题。
-- 两类树内都只放知识文档，不放规则文档；每棵树自足，互不依赖。
+- `tables/<表名>/` — 对象集合与清单型知识，与知识树并列。
+- `specs/<文档名>/` — API、协议、标准等规范文档，沿用节点结构。
+- 以上知识容器内都只放知识文档，不放规则文档；每个容器自足，互不依赖。
 - `scenarios/` — 跨树的横向场景配置；用 include/exclude 子树圈定节点，不属于知识树本身，不写节点 front matter。
 - `skills/` — 可直接加载的 agent 技能，属工具目录。
 - `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛、`tools/generate-raw/` 的公开 raw 重建、`tools/kb-index/` 的检索索引、`tools/kb-health/` 的健康度与子节点扇出、`tools/kb-mcp/` 的只读 MCP），连同使用说明一起纳入版本管理；凭证放仓库外。
@@ -34,7 +36,7 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 ## 组织规则
 
 - **每个节点 = 一个目录 + 目录内同名 md**。根节点也有同名 md。
-- **表 `tables/`**：与 `gtrees/`、`strees/` 并列的顶层容器，每个子目录是一种范式下的对象集合，沿用节点结构与四字段 front matter，并进入索引与网页。
+- **表 `tables/`**：与 `gtrees/`、`strees/`、`specs/` 并列的顶层容器，每个子目录是一种范式下的对象集合，沿用节点结构与四字段 front matter，并进入索引与网页。
 - **知识文档 vs 规则文档**：同名 md 讲知识点本身是什么；本文件只讲组织与维护规则。二者分工不同，不要混淆。
 - **命名**：所有目录与文件名一律小写英文短名 / kebab-case，中文全称放 front matter 的 `名称` 字段，不进路径。
 - **front matter**：每个 md 顶部四字段 `description` / `描述` / `name` / `名称`，值用双引号。
@@ -53,7 +55,7 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 
 - `skills/kb-tree/scripts/lint.py` 检查结构、front matter、跨节点引用、操作痕迹、可疑数字、跨页重复断言、`questions.jsonl` 字段、`links.csv` 词项链接与 `references.csv` 来源索引。
 - 用法：`python3 skills/kb-tree/scripts/lint.py strees/agent-dev`，`--strict` 时警告也判失败。
-- `tools/check.sh` 一次跑回归测试与七层巡检；`tools/ref-check/ref_check.py` 按 `skills/kb-tree/references/review-queue.json` 检查引用可达性与复查日期。
+- `tools/check.sh` 一次跑回归测试与全库巡检（gtrees、strees、tables、specs）；`tools/ref-check/ref_check.py` 按 `skills/kb-tree/references/review-queue.json` 检查引用可达性与复查日期。
 - 错误（E）必须修；警告（W）逐条判断——论文引用的数字可以保留，自己估的数要么标成判断、要么删掉。
 - 数字警告逐条判断后，把核对结论写进 `skills/kb-tree/references/number-sources.json`（路径 + 页面上的原始数字 + 核对来源），巡检即不再报该数字；没把握核实的不要登记，改写成定性表述。
 - 每个节点目录都放 `references.csv` 作为来源索引；纯归纳、纯经验或资源索引页确实没有外部来源时只写表头 `name,url,note`。
@@ -127,7 +129,7 @@ DeepSeek-V3 技术报告（arXiv:2412.19437）,https://arxiv.org/abs/2412.19437,
 
 ## 新增知识树
 
-在 `gtrees/` 或 `strees/` 下新建以树名命名的目录，按上述规则建立根节点同名 md、领域目录与知识点子树。
+在 `gtrees/` 或 `strees/` 下新建以树名命名的目录，按上述规则建立根节点同名 md、领域目录与知识点子树；对象集合放 `tables/`，规范文档放 `specs/`。
 
 ## License
 
