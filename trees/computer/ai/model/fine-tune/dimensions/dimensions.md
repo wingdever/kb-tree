@@ -51,9 +51,3 @@ name: "Fine-Tuning Dimensions"
 ## 一句话主线
 
 微调可以用八个正交刻度定位；轴用来描述形态，成本、可逆性与风险用来做决策，不要把派生指标伪装成轴。
-
-## 参考资料
-
-- LoRA: Low-Rank Adaptation of Large Language Models（arXiv:2106.09685）：https://arxiv.org/abs/2106.09685
-- Direct Preference Optimization（DPO，arXiv:2305.18290）：https://arxiv.org/abs/2305.18290
-- Model Cards for Model Reporting（arXiv:1810.03993）：https://arxiv.org/abs/1810.03993

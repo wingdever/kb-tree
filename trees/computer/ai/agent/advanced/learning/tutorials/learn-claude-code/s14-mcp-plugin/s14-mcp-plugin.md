@@ -32,8 +32,3 @@ MCP 把能力拆成 server 与 client：server 提供 `tools/list` 与 `tools/ca
 ## 一句话
 
 MCP 把外部能力变成可发现、可调用的工具池。
-
-## 参考资料
-
-- 课程 README（第 14 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s14_mcp_plugin/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s14_mcp_plugin/code.py

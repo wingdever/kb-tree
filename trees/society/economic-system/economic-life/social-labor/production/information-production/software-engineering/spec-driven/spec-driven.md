@@ -69,9 +69,3 @@ Birgitta Boeckeler 的三层框架帮助团队判断"需要多少流程"：
 - **规格变成 AI slop**：没人在关卡认真审查，规格本身就是含糊的生成物——人工审核才是安全保障，跳过它等于放弃 SDD 的全部价值。
 - **把工具当成纪律**：以为跑一遍命令就是 SDD，真正的价值在关卡与"变更先改规格"的纪律，而非命令本身。
 - **规格与代码双向各自演进**：人有时改规格、有时直接改代码，失去单一真相源。
-
-## 参考资料
-
-- GitHub Spec Kit 仓库：https://github.com/github/spec-kit
-- AWS Kiro 官方文档与博客：https://kiro.dev
-- Birgitta Boeckeler（Martin Fowler 网站）关于 spec-driven development 的三层框架：https://martinfowler.com

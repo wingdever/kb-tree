@@ -33,7 +33,16 @@ FOUNDATIONAL = [
 ]
 VOLATILE_RE = re.compile(r"免费额度|价格|定价|套餐|额度|限流|模型名|API", re.IGNORECASE)
 NAME_RE = re.compile(r'^名称:\s*"(.*?)"', re.MULTILINE)
-REF_RE = re.compile(r"^##\s+参考资料", re.MULTILINE)
+
+
+def has_references(node_dir: Path) -> bool:
+    path = node_dir / "references.csv"
+    if not path.exists():
+        return False
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.reader(f)
+        next(reader, None)
+        return any(any(cell.strip() for cell in row) for row in reader)
 
 
 def read_jsonl(path: Path):
@@ -130,7 +139,7 @@ def analyze_nodes(tree_roots: list[Path], today: dt.date | None = None, review_p
                 "links": links,
                 "link_count": len(links),
                 "has_object": (node_dir / "object.json").exists(),
-                "has_ref": bool(REF_RE.search(md.read_text(encoding="utf-8", errors="replace"))),
+                "has_ref": has_references(node_dir),
                 "volatile_like": bool(VOLATILE_RE.search(md.read_text(encoding="utf-8", errors="replace"))),
                 "list_files": lists,
                 "list_rows": sum(len(read_csv(p)) for p in lists),
@@ -309,7 +318,7 @@ def render(report: dict, top: int) -> str:
         f"- object.json：{t['objects']}/{t['nodes']}（{t['object_pct']}%）",
         f"- links 边：{t['links']}，仅表头 {t['empty_links']}，零入边 {t['zero_in']}，双向皆零 {t['isolated']}",
         f"- 重复标题：{t['duplicate_names']} 组",
-        f"- 无参考资料：{t['no_references']}",
+        f"- 无来源索引：{t['no_references']}",
         f"- 高波动候选：{t['volatile_like']}",
         f"- 清单：{t['list_files']} 个文件 / {t['list_rows']} 条",
         "",

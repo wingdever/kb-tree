@@ -38,7 +38,3 @@ DeepSeek API 兼容 OpenAI / Anthropic 形态，换 base_url 与少量扩展参�
 ## 一句话主线
 
 **三种对话端点共用一套工具语义，差异集中在扩展参数、strict 的 Beta 限制与思考模式的回传要求；FIM、独立工具与文件接口补齐能力面，缓存、限流与定价决定成本和稳定性下限。**
-
-## 参考资料
-
-- DeepSeek API 文档：https://api-docs.deepseek.com

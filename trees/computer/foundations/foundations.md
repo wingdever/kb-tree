@@ -30,9 +30,3 @@ name: "Computing Foundations"
 ## 一句话主线
 
 **算法给出求解步骤，数据结构给出承载这些步骤的内存形态，控制系统把计算结果变成能在扰动中稳定跟踪目标的动作；三者共同构成计算从“可解”走向“可用”的基础。**
-
-## 参考资料
-
-- Introduction to Algorithms（第 4 版，MIT Press）：https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-- NIST Dictionary of Algorithms and Data Structures：https://xlinux.nist.gov/dads/
-- MIT OCW, Feedback Systems：https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/

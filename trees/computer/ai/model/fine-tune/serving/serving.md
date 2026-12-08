@@ -40,10 +40,3 @@ name: "Fine-Tuning Serving"
 ## 一句话主线
 
 部署的目标不是“把模型跑起来”，而是“在延迟、成本与质量之间可监控、可灰度、可回滚”。
-
-## 参考资料
-
-- vLLM 文档（2026）：https://docs.vllm.ai/
-- Hugging Face PEFT 文档（2026）：https://huggingface.co/docs/peft
-- GPTQ（arXiv:2210.17323）：https://arxiv.org/abs/2210.17323
-- AWQ（arXiv:2306.00978）：https://arxiv.org/abs/2306.00978

@@ -1,0 +1,9 @@
+name,url,note
+七牛云免费额度（10GB 存储/月、10GB 回源、PUT 10 万、GET 100 万、图片处理 10TB/月）,https://developer.qiniu.com/af/12968/freequota,
+七牛云免费额度须知（各项额度与超额计费方式）,https://developer.qiniu.com/af/kb/1574/free-credit-information?category=kb,
+腾讯云 COS 免费额度（个人 50GB、企业 1TB、6 个月，仅标准存储）,https://cloud.tencent.com/document/product/436/6240,
+腾讯云 COS 计费 FAQ（免费包不抵流量与请求）,https://cloud.tencent.com/document/faq/436/30747,
+阿里云 OSS 新用户免费试用（20GB/3 个月、2GB 外网流量、20 万请求）,https://help.aliyun.com/zh/oss/free-quota-for-new-users,
+GitHub Free/Pro 的 LFS 额度与单文件上限（10 GiB 存储 + 10 GiB 带宽、单文件 2 GB）,https://techdows.com/download-git-lfs-for-pc-windows-11-10-mac.html,
+ImgBB 免费图床（32 MB/张，直链与 API 属 Pro 权益）,https://ibb.co,
+ImgBB API 文档（上传接口与 32 MB 限制）,https://www.api.imgbb.com/,

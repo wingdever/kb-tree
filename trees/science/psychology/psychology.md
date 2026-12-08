@@ -27,9 +27,3 @@ name: "Psychology"
 ## 应用判断
 
 心理干预与自助建议要看证据等级、适用人群与副作用；不要用“原生家庭”“性格测试”作万能解释。诊断由合格专业人员做，网络测试不能替代临床评估。
-
-## 参考资料
-
-- APA, 心理学资源：https://www.apa.org/
-- OpenStax, Psychology：https://openstax.org/details/books/psychology-2e
-- NIH, 心理健康：https://www.nimh.nih.gov/

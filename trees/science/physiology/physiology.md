@@ -22,9 +22,3 @@ name: "Physiology"
 ## 边界
 
 生理指标有个体差异、昼夜节律与测量条件；单一数值不能直接诊断。动物实验与体外实验不能无条件推到人体。生理学解释“正常功能”，疾病机制还要结合病理、免疫与遗传。
-
-## 参考资料
-
-- OpenStax, Anatomy and Physiology：https://openstax.org/details/books/anatomy-and-physiology
-- NIH, 生理与医学资料：https://www.nih.gov/
-- 《生理学》教材，人民卫生出版社

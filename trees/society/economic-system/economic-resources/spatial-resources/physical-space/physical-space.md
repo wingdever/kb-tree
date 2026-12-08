@@ -44,10 +44,3 @@ name: "Physical Space"
 常用指标包括面积、容积率、建筑密度、可达性、地租、房价、拥堵指数、泊位与吞吐能力。面积不能单独代表价值；位置、连接、容量与规则才是核心。
 
 物理空间不能替代其他资料与劳动。信息可以降低部分通勤与仓储需求，但不能消除居住、实验、生产与生态占用；把空间当成免费背景，会低估位置、容量与长期治理成本。
-
-## 参考资料
-
-- UN-Habitat, Urban Planning：https://unhabitat.org/topic/urban-planning
-- World Bank, Urban Development：https://www.worldbank.org/en/topic/urbandevelopment
-- OECD, Land Use：https://www.oecd.org/en/topics/land-use.html
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

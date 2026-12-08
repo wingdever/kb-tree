@@ -32,8 +32,3 @@ Hook 仍在同一进程内同步执行，异常、超时和顺序都会影响主
 ## 一句话
 
 扩展点挂在循环外，核心循环才保持稳定。
-
-## 参考资料
-
-- 课程 README（第 04 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s04_hooks/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s04_hooks/code.py

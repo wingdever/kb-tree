@@ -1,0 +1,4 @@
+name,url,note
+ESP-IDF 官方文档,https://docs.espressif.com/projects/esp-idf/en/latest/,
+ESP-IDF 构建系统,https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/build-system.html,
+ESP-IDF 分区表,https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/partition-tables.html,

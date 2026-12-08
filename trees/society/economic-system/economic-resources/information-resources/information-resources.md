@@ -53,10 +53,3 @@ name: "Information Resources"
 常用指标包括覆盖率、新鲜度、完整性、准确率、复用率、访问延迟、存储成本、许可范围与安全事件。资料条数或存储容量不能代表价值；可发现、可理解、可信任、可合法使用，才构成可用资料。
 
 信息资料不能替代物质资料、空间资料与劳动。它提高协调与决策能力，但不能凭空产生能源、设备、场地与技能。把信息当成唯一资源，会忽略支撑它的基础设施与治理。
-
-## 参考资料
-
-- OECD, Data Governance：https://www.oecd.org/en/topics/data-governance.html
-- World Bank, Open Data：https://data.worldbank.org/
-- ISO/IEC 27001 Information Security：https://www.iso.org/standard/27001
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

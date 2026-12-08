@@ -81,13 +81,3 @@ name: "Multi-Agent Framework Implementations"
 ## 一句话主线
 
 框架的价值在**状态、中断、可观测**这三件工程设施上，不在"能不能多智能体"；选型的判据是能否读懂它的循环，而不是功能表长度。
-
-## 参考资料
-
-- LangGraph 官方文档：https://docs.langchain.com/oss/python/langgraph/overview
-- LangGraph 持久化与检查点：https://docs.langchain.com/oss/python/langgraph/persistence
-- CrewAI 仓库：https://github.com/crewAIInc/crewAI
-- AutoGen 仓库与文档：https://github.com/microsoft/autogen
-- OpenAI Agents SDK 文档：https://openai.github.io/openai-agents-python/
-- Google ADK 文档：https://google.github.io/adk-docs/
-- Microsoft Agent Framework 文档：https://learn.microsoft.com/en-us/agent-framework/

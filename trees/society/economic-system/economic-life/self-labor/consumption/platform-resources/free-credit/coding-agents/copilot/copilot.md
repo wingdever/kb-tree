@@ -30,9 +30,3 @@ GitHub Copilot 的免费层是长期免费档，不是一次性试用；它把�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://github.com/features/copilot/plans
-- https://docs.github.com/en/copilot/about-github-copilot/subscription-plans-for-github-copilot
-- https://github.blog/changelog/2025-02-11-github-copilot-chat-and-github-copilot-extension-now-available-for-free-on-github-mobile-and-github-cli/

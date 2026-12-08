@@ -67,8 +67,3 @@ name: "Collection Quality"
 ## 一句话主线
 
 采集质量看“可引用性”：最小元数据齐全、正文/转录完整、原链接可回溯、重复已合并；A 级入库，B 级待补，C 级剔除，批量完成后抽检再下结论。
-
-## 参考资料
-
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html

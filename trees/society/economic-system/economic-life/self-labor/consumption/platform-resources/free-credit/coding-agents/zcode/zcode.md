@@ -30,8 +30,3 @@ ZCode 是智谱的 Agentic Coding 桌面端；免费部分是 5 天 Start Plan �
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://zcode.z.ai/en/docs/configuration
-- https://zcode.z.ai/en/docs/configuration?ref=rainvent.ai

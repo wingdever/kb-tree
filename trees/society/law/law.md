@@ -33,9 +33,3 @@ name: "Law"
 ## 一句话主线
 
 **法律问题先定主体、事实、管辖与救济，再谈条文；概念能帮你提问，不能替代专业意见。**
-
-## 参考资料
-
-- Cornell Law School, Legal Information Institute, Wex：https://www.law.cornell.edu/wex
-- WIPO, What is Intellectual Property?：https://www.wipo.int/about-ip/en/
-- European Commission, Data Protection：https://commission.europa.eu/law/law-topic/data-protection_en

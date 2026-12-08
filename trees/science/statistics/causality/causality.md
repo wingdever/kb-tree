@@ -39,9 +39,3 @@ name: "Causality"
 ## 一句话主线
 
 **因果不是“两个变量一起动”，而是“如果干预其中一个，另一个会不会变”。**
-
-## 参考资料
-
-- Judea Pearl, Causality: Models, Reasoning, and Inference：https://doi.org/10.1017/CBO9780511803161
-- Miguel Hernán & James Robins, Causal Inference: What If：https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/
-- Cochrane Handbook for Systematic Reviews of Interventions：https://training.cochrane.org/handbook/current

@@ -99,9 +99,3 @@ Agent 的危险能力和它的价值来自同一处：**它能替人做事**。�
 ## 一句话主线
 
 授权的关键不是"给 Agent 多少权限"，而是让每一次动作都能回答**谁在动、代表谁、碰什么**；三元组里任何一项含糊，越权和背锅就会同时发生。
-
-## 参考资料
-
-- OAuth 2.0 授权框架（RFC 6749）：https://www.rfc-editor.org/rfc/rfc6749
-- OAuth 2.0 令牌交换（RFC 8693）：https://www.rfc-editor.org/rfc/rfc8693
-- OWASP Authorization Cheat Sheet：https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

@@ -98,7 +98,20 @@ def body_start_line(text: str, body: str) -> int:
     return text[:pos].count("\n") + 1 if pos >= 0 else 1
 
 
-def extract_sources(body: str) -> list[str]:
+def extract_sources(body: str, node_dir: Path | None = None) -> list[str]:
+    """Read source URLs from references.csv, falling back to legacy markdown sections."""
+    if node_dir is not None:
+        ref_path = node_dir / "references.csv"
+        if ref_path.exists():
+            urls = []
+            with ref_path.open(encoding="utf-8", newline="") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    url = (row.get("url") or "").strip()
+                    if re.match(r"https?://", url) and url not in urls:
+                        urls.append(url)
+            return urls
+
     lines = body.splitlines()
     start = None
     for idx, line in enumerate(lines):
@@ -116,7 +129,6 @@ def extract_sources(body: str) -> list[str]:
             if url not in urls:
                 urls.append(url)
     return urls
-
 
 def read_questions(node_dir: Path) -> list[dict]:
     path = node_dir / "questions.jsonl"
@@ -478,7 +490,7 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
             obj = read_object(node_dir)
             lists = read_lists(node_dir)
             sections = parse_sections(body, start_line=body_start_line(text, body))
-            sources = extract_sources(body)
+            sources = extract_sources(body, node_dir)
             path = node_dir.relative_to(repo).as_posix()
             title = fields.get("名称") or fields.get("name") or node_dir.name
             title_en = fields.get("name") or title

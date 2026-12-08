@@ -71,9 +71,3 @@ Higher-res 方案：InternVL 用**动态分块（dynamic tiling）**——把图
 - 开源组件快速起步：**projector 式 VLM 是务实默认**，Qwen-VL、Llama 3.2-Vision 是强默认选择。
 - 服务：projector 式图片增加固定 ~300–1000 token，易与 vLLM 集成；早融合图片可能主导上下文，吞吐强依赖图片 batch 大小；交叉注意力式推理路径定制、运行时支持较薄。
 - 统一多模态是方向——2026 仍早期，研究侧四种架构都活。
-
-## 参考资料
-
-- CLIP: Learning Transferable Visual Models From Natural Language Supervision：https://arxiv.org/abs/2103.00020
-- Flamingo: a Visual Language Model for Few-Shot Learning：https://arxiv.org/abs/2204.14198
-- Visual Instruction Tuning（LLaVA）：https://arxiv.org/abs/2304.08485

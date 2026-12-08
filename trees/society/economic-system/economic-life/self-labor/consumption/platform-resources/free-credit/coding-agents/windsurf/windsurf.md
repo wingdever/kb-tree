@@ -30,8 +30,3 @@ Windsurf 的 Free 档是长期免费层，给少量 premium prompt credits；用
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://docs.windsurf.com/windsurf/accounts/usage
-- https://windsurf.com/pricing

@@ -58,9 +58,3 @@ name: "Phoenix Primitives"
 ## 一句话主线
 
 再生式系统由四个删不掉的东西定义：规格说明要什么，评估判定对不对，边界划出替换单位，来源记录解释为什么变成这样；粒度则是这四者共同允许安全删除的那一块。
-
-## 参考资料
-
-- Chad Fowler, The Phoenix Primitives（2026-04-13）：https://chadfowler.com/regenerative-software/3mjfruwwuck2d/
-- Chad Fowler, The Regenerative Grain（2026-02-19）：https://chadfowler.com/regenerative-software/3mfai4nqg6224/
-- Chad Fowler, When Does a Specification Become a Program?（2026-08-11）：https://chadfowler.com/regenerative-software/3msssevtkqc2c/

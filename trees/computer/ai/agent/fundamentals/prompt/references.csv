@@ -1,0 +1,8 @@
+name,url,note
+Prompt Engineering Guide,https://www.promptingguide.ai,
+Wei et al.《Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》（2022）,https://arxiv.org/abs/2201.11903,
+Wang et al.《Self-Consistency Improves Chain of Thought Reasoning in Language Models》（2022）,https://arxiv.org/abs/2203.11171,
+Liu et al.《Lost in the Middle: How Language Models Use Long Contexts》（2023）,https://arxiv.org/abs/2307.03172,
+Anthropic《Prompt Engineering Overview》,https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview,
+Anthropic《Prompt caching》,https://docs.claude.com/en/docs/build-with-claude/prompt-caching,
+OpenAI 文档《Structured outputs》,,

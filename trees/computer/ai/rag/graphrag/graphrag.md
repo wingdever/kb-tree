@@ -51,8 +51,3 @@ name: "GraphRAG and Structured Retrieval"
 - 图检索的索引成本是真实的，务必确认问题真的需要关系推理再上。
 - 多跳检索（agentic）与 GraphRAG 互补：前者靠 Agent 多次调用工具，后者靠图结构一次遍历。
 - 元数据/ACL 必须贯穿图与向量两侧。
-
-## 参考资料
-
-- From Local to Global: A Graph RAG Approach to Query-Focused Summarization：https://arxiv.org/abs/2404.16130
-- HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models：https://arxiv.org/abs/2405.14831

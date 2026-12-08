@@ -31,9 +31,3 @@ Bode 图把幅值和相位分别画在对数频率轴上。幅值用 dB：`20 lo
 ## 边界
 
 频率响应是线性时不变、稳态正弦下的结论；非线性、时变、大信号饱和不能用它直接判断。延迟 `e^{-sT}` 只改变相位、不改变幅值，低频看似稳定、高频相位裕度会被延迟吃掉。带宽高不等于抗噪好：带宽越宽，噪声与执行器动作越容易被放大。
-
-## 参考资料
-
-- MIT OCW, Frequency Response：https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/pages/lecture-notes/
-- Wikipedia, Bode plot：https://en.wikipedia.org/wiki/Bode_plot
-- Wikipedia, Nyquist stability criterion：https://en.wikipedia.org/wiki/Nyquist_stability_criterion

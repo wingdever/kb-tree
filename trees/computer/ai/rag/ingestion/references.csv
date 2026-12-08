@@ -1,0 +1,4 @@
+name,url,note
+Common Crawl 官方文档（开放网页语料与抓取范围说明）,https://commoncrawl.org/,
+Scrapy 官方文档（抓取、调度与去重组件）,https://docs.scrapy.org/,
+RFC 9309（Robots Exclusion Protocol，2022-09）,https://www.rfc-editor.org/rfc/rfc9309.html,

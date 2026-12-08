@@ -45,12 +45,12 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 
 ## 一致性巡检
 
-- `skills/kb-tree/scripts/lint.py` 检查结构、front matter、跨节点引用、操作痕迹、可疑数字、跨页重复断言、`questions.jsonl` 字段与 `links.csv` 词项链接。
+- `skills/kb-tree/scripts/lint.py` 检查结构、front matter、跨节点引用、操作痕迹、可疑数字、跨页重复断言、`questions.jsonl` 字段、`links.csv` 词项链接与 `references.csv` 来源索引。
 - 用法：`python3 skills/kb-tree/scripts/lint.py trees/computer/ai/agent`，`--strict` 时警告也判失败。
 - `tools/check.sh` 一次跑回归测试与三棵树巡检；`tools/ref-check/ref_check.py` 按 `skills/kb-tree/references/review-queue.json` 检查引用可达性与复查日期。
 - 错误（E）必须修；警告（W）逐条判断——论文引用的数字可以保留，自己估的数要么标成判断、要么删掉。
 - 数字警告逐条判断后，把核对结论写进 `skills/kb-tree/references/number-sources.json`（路径 + 页面上的原始数字 + 核对来源），巡检即不再报该数字；没把握核实的不要登记，改写成定性表述。
-- 纯归纳、纯经验或资源索引页确实没有外部来源时，把路径登记到 `skills/kb-tree/references/no-source-pages.json`，巡检不再要求该页写「参考资料」；一旦补了来源就把它移出清单。
+- 每个节点目录都放 `references.csv` 作为来源索引；纯归纳、纯经验或资源索引页确实没有外部来源时只写表头 `name,url,note`。
 
 ## 维护规则
 
@@ -66,7 +66,7 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 
 | 内容 | 交代方式 |
 |---|---|
-| 官方规范、API 文档、论文 | 文末「参考资料」给链接，并写清版本与年份（如「A2A 官方规范 v1.0 及 1.x，2026 年版」） |
+| 官方规范、API 文档、论文 | 在同目录 `references.csv` 里给链接，并写清版本与年份（如「A2A 官方规范 v1.0 及 1.x，2026 年版」） |
 | 他人观点、博客、教程、厂商公告 | 写清作者或机构 + 原链接；引用具体数字或结论时写明出处 |
 | 本库自己的归纳与工程判断 | 明确标出，不冒充他人结论 |
 
@@ -91,26 +91,26 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 
 **五、位置与格式**
 
-`## 参考资料` 放在正文最后一级，正文之后直达，每条一行：
+来源索引统一放在节点目录的 `references.csv`，正文不再写 `## 参考资料`。表头固定为 `name,url,note`，一行一条：
 
-```markdown
-## 参考资料
-
-- A2A 官方规范（v1.0 及 1.x）：https://a2a-protocol.org/latest/specification/
-- DeepSeek-V3 技术报告（arXiv:2412.19437）：https://arxiv.org/abs/2412.19437
+```csv
+name,url,note
+A2A 官方规范（v1.0 及 1.x）,https://a2a-protocol.org/latest/specification/,
+DeepSeek-V3 技术报告（arXiv:2412.19437）,https://arxiv.org/abs/2412.19437,
 ```
 
-- 每篇 1–5 条，只列真正支撑正文的来源，不做书单堆砌。
-- 条目按重要性排序，官方规范在前、社区资料在后。
+- `name` 写来源名称：官方资料带版本或日期，第三方资料带作者或机构。
+- `url` 必须是 `http(s)`；确实拿不到固定链接时留空，在 `note` 写「未附固定链接」，不凭空补 URL。
+- 每篇 1–5 条，只列真正支撑正文的来源，不做书单堆砌；按重要性排序，官方规范在前、社区资料在后。
 - 纯资源清单类页面（正文本身就是链接表）不重复列出，避免同一条地址出现两次。
-- 正文里已经嵌入的接口地址（如端点、SDK 调用）不必搬进「参考资料」。
+- 正文里已经嵌入的接口地址（如端点、SDK 调用）不必搬进来源表。
 
 **六、自检清单**
 
 新增或修改页面时对着过一遍：
 
-1. 文末有没有「参考资料」，或明确说明本页无外部来源？
-2. 每个具体数字，能不能在条目里找到出处？
+1. 同目录有没有 `references.csv`？没有外部来源时是否只写了表头？
+2. 每个具体数字，能不能在 `references.csv` 的条目里找到出处？
 3. 有没有把本库的判断写成官方结论？
 4. 有没有引用他人结构、措辞、图表而未署名？
 5. 链接是否指向稳定的官方地址，而不是搜索结果或短链？

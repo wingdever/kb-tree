@@ -177,11 +177,3 @@ name: "AI Workflows"
 ## 一句话主线
 
 工作流的价值不在"用了 LLM"，而在**把每一步的可预测性买回来**：路径、形状、成本、失败后的退路都在开发期定好，LLM 只在被划定的小格子里做它擅长的事。
-
-## 参考资料
-
-- Anthropic《Building Effective Agents》：https://www.anthropic.com/research/building-effective-agents
-- Temporal 文档《Workflows》：https://docs.temporal.io/workflows
-- Temporal 文档《Retry policies》：https://docs.temporal.io/encyclopedia/retry-policies
-- Apache Airflow 文档《Core Concepts》：https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html
-- Stripe 文档《Idempotent requests》：https://docs.stripe.com/api/idempotent_requests

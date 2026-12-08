@@ -83,10 +83,3 @@ name: "Blackboard Pattern"
 ## 一句话主线
 
 **黑板模式把协作问题从“我该发给谁”改成“谁在什么规则下写哪一格”：收益是发送方与接收方解耦、证据可以增量累积，代价是状态一致性、写入权限与终止条件必须由工程显式管住。**
-
-## 参考资料
-
-- Erman, L. D., Hayes-Roth, F., Lesser, V. R., Reddy, D. R. 《The Hearsay-II Speech-Understanding System: Integrating Knowledge to Resolve Uncertainty》（ACM Computing Surveys, 1980）：https://doi.org/10.1145/356810.356816
-- Nii, H. P. 《The Blackboard Model of Problem Solving and the Evolution of Blackboard Architectures》（AI Magazine, 1986）：https://doi.org/10.1609/aimag.v7i2.537
-- Salemi, A. 等《LLM-Based Multi-Agent Blackboard System for Information Discovery in Data Science》（arXiv:2510.01285，2026-01 修订）：https://arxiv.org/abs/2510.01285
-- Han, B., Zhang, S. 《Exploring Advanced LLM Multi-Agent Systems Based on Blackboard Architecture》（arXiv:2507.01701，2025-07）：https://arxiv.org/abs/2507.01701

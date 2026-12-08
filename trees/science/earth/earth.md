@@ -33,9 +33,3 @@ name: "Earth System"
 ## 一句话主线
 
 **地球是一个能量收支与物质循环耦合的系统；先问时间尺度，再问圈层之间怎么交换。**
-
-## 参考资料
-
-- NASA Earth Observatory, Earth's Energy Budget：https://earthobservatory.nasa.gov/features/EnergyBalance
-- USGS, The Water Cycle：https://www.usgs.gov/special-topics/water-science-school/science/water-cycle
-- IPCC AR6 Working Group I：https://www.ipcc.ch/report/ar6/wg1/

@@ -32,9 +32,3 @@ Vitis、Vitis AI、Quartus、OpenCL/HLS、PYNQ；需要手写 RTL/HLS 或使用�
 ## 适合谁
 
 适合确定性低延迟、功耗受限、批量固定的边缘推理；不适合通用大模型训练/服务。
-
-## 参考资料
-
-- https://www.amd.com/en/products/adaptive-socs-and-fpgas/versal.html
-- https://www.altera.com/products/fpga/agilex
-- https://www.xilinx.com/products/boards-and-kits/alveo.html

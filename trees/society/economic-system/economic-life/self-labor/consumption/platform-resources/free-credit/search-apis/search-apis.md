@@ -79,19 +79,3 @@ Orama 的核心库是 Apache-2.0，可嵌在浏览器、服务端或边缘函数
 ## 一句话主线
 
 免费搜索 API 的额度是**"请求数 × 记录数 × 更新次数"的三重约束**：自己建索引的长期免费档只有 Algolia 明确，Meilisearch 与 Typesense 的云版都是一次性试用；而"搜别人索引"的知乎、Brave、Tavily 反而都有按天或按月的免费额度，代价是结果不可控。数据量小时优先用数据库自带检索或自托管单二进制，把托管留给"真的要质量"的场景。
-
-## 参考资料
-
-- Algolia 定价（Free：每月 1 万请求、5 万记录、5,000 推荐、5,000 抓取）：https://www.algolia.com/pricing
-- Algolia 免费档条款（单条 10KB、单应用 1GB、单索引 1GB、1 个应用、30 天不活跃删数据）：https://www.algolia.com/policies/free-plan-details
-- Algolia Grow/免费层说明（Build 100 万条、Grow 10 万条的口径差异）：https://www.algolia.com/fr/pricing
-- Meilisearch 定价（Cloud $20 起、14 天试用、自托管 MIT 免费）：https://www.meilisearch.com/pricing
-- Typesense 免费额度（720 小时集群 + 10GB 带宽，约 30 天）：https://www.meilisearch.com/blog/typesense-pricing
-- Orama Cloud 免费额度（3 索引、每索引 10 万文档、每月 150 次更新，第三方整理）：https://www.exploreai.directory/open-source-alternatives/orama
-- Orama 开源库（Apache-2.0、可嵌浏览器/服务端/边缘）：https://www.fumadocs.dev/docs/headless/search/orama-cloud
-- 知乎开放平台额度（知乎搜索与全网搜索各 5,000 次/天，按日重置、分池）：https://developer.zhihu.com/docs/quota
-- Brave Search API 免费档（2,000 次/月、1 次/秒；另见每套餐每月 $5 抵用额口径）：https://brave.com/learn/index.xml
-- Brave 社区答复（$5/月免费抵用额需绑卡、可设用量上限）：https://community.brave.app/t/clarification-about-search-api-free-monthly-credits/656627
-- Tavily 免费额度与 credit 计费（1,000/月、Basic 1 credit、Extract 每 5 URL 1 credit）：https://docs.tavily.com/documentation/api-credits
-- Tavily 免密钥试用（keyless 限量、无需注册）：https://docs.tavily.com/documentation/keyless
-- Tavily API Credits 文档：https://docs.tavily.com/documentation/api-credits

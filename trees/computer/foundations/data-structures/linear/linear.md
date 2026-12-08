@@ -29,9 +29,3 @@ name: "Linear Data Structures"
 - 栈/队列只约束访问顺序，不保证线程安全；并发队列要额外同步。
 - 循环缓冲容量固定，写满后要么覆盖最旧数据，要么拒绝写入；策略要明确。
 - 不要把“线性表”当成“链表”的同义词；线性表是逻辑结构，数组和链表是两种实现。
-
-## 参考资料
-
-- NIST Dictionary, linked list：https://xlinux.nist.gov/dads/HTML/linkedList.html
-- NIST Dictionary, queue：https://xlinux.nist.gov/dads/HTML/queue.html
-- NIST Dictionary, stack：https://xlinux.nist.gov/dads/HTML/stack.html

@@ -1,0 +1,5 @@
+name,url,note
+microservices.io 模式目录,https://microservices.io/patterns/,
+Apache Dubbo 文档,https://dubbo.apache.org,
+Istio 文档,https://istio.io/latest/docs/,
+gRPC 文档,https://grpc.io/docs/,

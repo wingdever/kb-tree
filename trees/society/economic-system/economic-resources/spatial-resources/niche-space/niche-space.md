@@ -32,10 +32,3 @@ name: "Ecological Niche Space"
 生态位空间不是物理空间的别名，也不是“位置”的总称。它只处理那些能支持或限制活动持续的条件与关系；单纯的地块、楼层与道路容量归物理空间。
 
 把生态位当成纯自然条件，会漏掉注意力与支配权的筛选；把生态位当成纯制度建构，会漏掉水、土、气候与生态承载力。两类条件要同时看。
-
-## 参考资料
-
-- IPBES, Global Assessment：https://www.ipbes.net/global-assessment
-- BIS, Statistics：https://www.bis.org/statistics/
-- ITU, Statistics：https://www.itu.int/en/ITU-D/Statistics/
-- OECD, Land Use：https://www.oecd.org/en/topics/land-use.html

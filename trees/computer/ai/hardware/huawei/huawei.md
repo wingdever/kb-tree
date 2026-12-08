@@ -32,9 +32,3 @@ CANN、Ascend C、MindSpore、PyTorch/MindFormers 适配、vLLM-Ascend；算子�
 ## 适合谁
 
 适合中国区需要自主可控、超节点规模化训练的政企与智算中心。
-
-## 参考资料
-
-- https://www.hiascend.com/
-- https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech
-- https://www.huawei.com/en/news/2026/9/hc-agentic-thinkpro-pto-cann

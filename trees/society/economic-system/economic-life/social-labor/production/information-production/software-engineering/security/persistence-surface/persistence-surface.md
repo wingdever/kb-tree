@@ -45,9 +45,3 @@ systemd 本身不校验来源，它只负责读目录、按依赖拉起。任何
 - 巡检优先看增量：与基线比对新增项，比通读全部条目更有效。
 - 清理时按面逐项过，不要只删最显眼的那一个；残留的任意一处都会让清理失效。
 - 季度复核持久化清单本身，业务新增的机制（容器、编排、代理）常带来新的持久化面。
-
-## 参考资料
-
-- systemd 单元与搜索路径：https://www.freedesktop.org/software/systemd/man/systemd.unit.html
-- MITRE ATT&CK T1543.002（Systemd Service）：https://attack.mitre.org/techniques/T1543/002/
-- MITRE ATT&CK T1037（Boot or Logon Initialization Scripts）：https://attack.mitre.org/techniques/T1037/

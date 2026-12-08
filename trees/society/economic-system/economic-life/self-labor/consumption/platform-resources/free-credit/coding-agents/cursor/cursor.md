@@ -30,9 +30,3 @@ Cursor 在 2026 年 10 月并入 X Subscription 后，Free 仍是 $0 档，保�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://cursor.com/docs/models-and-pricing
-- https://cursor.com/pricing
-- https://cursor.com/help/account-and-billing/pricing

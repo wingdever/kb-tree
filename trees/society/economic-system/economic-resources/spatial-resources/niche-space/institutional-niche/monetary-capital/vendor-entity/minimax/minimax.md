@@ -50,9 +50,3 @@ MiniMax 是 2026 年这波 AI 上市潮里速度最快的一家：成立四年�
 ## 一句话主线
 
 MiniMax 是"港股 WVR 主体 + 上海运营公司 + 多模态产品"的组合：**资本看 00100，交付看境内公司，内容合规看标识义务**。
-
-## 参考资料
-
-- 港交所披露：MiniMax Group 证券变动月报表（代码 00100、不同投票权架构、A/B 类股份）：https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501847_c.pdf
-- 澎湃新闻：MiniMax 在港交所上市（2026 年 1 月 9 日、发行价与募资规模）：https://m.thepaper.cn/newsDetail_forward_32353255
-- 人民日报：中国大模型突围（MiniMax 启动 A 股辅导、拟登陆科创板）：http://paper.people.com.cn/zgjjzk/pc/content/202607/01/content_30170357.html

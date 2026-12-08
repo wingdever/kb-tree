@@ -48,11 +48,3 @@ name: "Material Production"
 ## 边界
 
 物质生产不等于“制造业”，也不等于“低端产业”。农业、采矿、能源和建筑都是物质生产，且资本与技术密集度差异很大。产出统计用总产值、增加值、实物量等不同指标，不能混用。环境外部性与长期维护成本不进入短期产量指标时，决策会系统性偏向短期。
-
-## 参考资料
-
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC
-- FAO, Livestock production systems：https://openknowledge.fao.org/server/api/core/bitstreams/403256db-65e3-4886-99fa-736f8f1702ff/content/x5303e04.htm
-- MIT, Introduction to Manufacturing Systems：http://web.mit.edu/2.810/www/files/lectures/lec11-intro-to-manf-systems-2016.pdf
-- UNIDO, Efficiency and circularity：https://decarbonization.unido.org/solutions/efficiency-and-circularity/
-- World Bank, 产业数据：https://databank.worldbank.org/

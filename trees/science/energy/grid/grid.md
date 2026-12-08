@@ -34,8 +34,3 @@ name: "Electric Power Grid"
 ## 一句话主线
 
 **电网的硬约束是实时功率平衡；发电、负荷、储能与网络容量必须一起规划。**
-
-## 参考资料
-
-- U.S. Department of Energy, Office of Electricity：https://www.energy.gov/oe/office-electricity
-- U.S. Department of Energy, Solar Energy Technologies Office：https://www.energy.gov/eere/solar

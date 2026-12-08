@@ -41,8 +41,3 @@ name: "Instruction Pipelining"
 - 只算理想加速比，忽略停顿与预测失败——真实程序受冒险显著拖累。
 - 误以为转发能解决所有数据冒险：load-use 仍需停顿。
 - 循环展开与访存模式不考虑分支预测器行为，导致可预测性下降。
-
-## 参考资料
-
-- Computer Organization and Design（Patterson & Hennessy）：https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6
-- Computer Systems: A Programmer's Perspective（Bryant & O'Hallaron）：https://csapp.cs.cmu.edu/

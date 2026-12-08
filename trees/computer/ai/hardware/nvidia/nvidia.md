@@ -32,9 +32,3 @@ CUDA、TensorRT-LLM、Triton、vLLM、SGLang、NIM、NCCL、Nsight。生态最�
 ## 适合谁
 
 适合从训练到推理的全栈需求，尤其是需要成熟软件、算子库和多卡互联的团队。
-
-## 参考资料
-
-- https://www.nvidia.com/en-us/data-center/dgx-b200/
-- https://www.nvidia.com/en-us/data-center/gb200-nvl72/
-- https://developer.nvidia.com/deep-learning-performance-training-inference

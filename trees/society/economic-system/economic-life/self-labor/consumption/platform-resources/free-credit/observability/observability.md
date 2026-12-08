@@ -54,11 +54,3 @@ Grafana Cloud 的 free 是"永远免费、不用绑卡"，各项上限分别是�
 ## 一句话主线
 
 免费可观测的正确用法是**"错误用托管、日志用托管、存活用自建"**：托管服务吃掉存储与查询的复杂度，自建只承担最轻的探测，既不超额也不失明。
-
-## 参考资料
-
-- Sentry 定价（Developer 免费档：1 用户、5k 错误、5GB 日志、50 回放、30 天）：https://sentry.io/pricing/?gad_source=1
-- Sentry 免费档实测说明（无 PAYG 预算、超量丢弃、无第三方集成、30 天回看）：https://maple.dev/ja/guides/sentry-pricing/
-- Grafana Cloud 定价（10k 活跃序列、50GB 日志、14 天保留、3 用户）：https://grafana.com/pricing/?pg=grafana-vs-arize
-- Grafana Cloud 免费档汇总（日志/追踪/剖析各 50GB、k6 500 VUh、前端 25 万会话）：https://grafana.com/get/?cta=downloads
-- Grafana 部署方式（自托管与 Cloud 的能力对照）：https://grafana.com/grafana/deployment-options/

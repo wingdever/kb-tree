@@ -37,8 +37,3 @@ name: "Hypothesis Testing"
 ## 一句话主线
 
 **先定假设与错误率，再看数据；显著只说明“不太像纯噪声”，不说明“值得做”。**
-
-## 参考资料
-
-- OpenStax, Introductory Statistics 2e：https://openstax.org/details/books/introductory-statistics-2e
-- NIST/SEMATECH, e-Handbook of Statistical Methods：https://www.itl.nist.gov/div898/handbook/

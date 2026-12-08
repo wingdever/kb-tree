@@ -26,9 +26,3 @@ GNOME 是一套基于 GTK 的桌面环境：GNOME Shell 提供活动视图、面
 ## 边界
 
 GNOME 不是“GTK 本身”：GTK 是工具包，GNOME 是桌面产品；KDE 用 Qt，不能把两者混为一谈。扩展能提升效率，也能拖慢 Shell、泄漏内存、破坏升级；装扩展要看维护状态与权限。Wayland 下屏幕共享、全局快捷键、远程桌面受 portal 限制，不是所有 X11 工具都能直接用。
-
-## 参考资料
-
-- GNOME 官方文档：https://docs.gnome.org/
-- GNOME Shell 扩展：https://gjs.guide/extensions/
-- freedesktop.org 应用规范：https://www.freedesktop.org/standards/

@@ -50,9 +50,3 @@ name: "Crawl Quality"
 ## 一句话主线
 
 用覆盖率、新鲜度、成功率、正文比例与重复率衡量抓取，再用黄金集、分层抽样与端到端检索评估校验；抓取质量的目标是“可检索的干净文本”，不是“更多的页面”。
-
-## 参考资料
-
-- Common Crawl 官方文档（大规模语料的质量与范围说明）：https://commoncrawl.org/
-- Scrapy 官方文档（抓取统计与状态监控）：https://docs.scrapy.org/
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html

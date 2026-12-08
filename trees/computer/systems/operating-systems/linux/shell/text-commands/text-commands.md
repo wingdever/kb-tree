@@ -29,10 +29,3 @@ Linux Shell 文本处理命令把“逐行读取、匹配、变换、汇总”�
 ## 边界
 
 这些工具面向行与字段，不适合嵌套结构、二进制、超大单行文件。正则引擎有回溯，复杂模式可能慢；`grep -P` 的 PCRE 与 `-E` 的 POSIX ERE 语法不同。`sed -i` 不是原子写，断电可能留下半截文件；关键文件要先复制。
-
-## 参考资料
-
-- GNU grep 手册：https://www.gnu.org/software/grep/manual/
-- GNU sed 手册：https://www.gnu.org/software/sed/manual/
-- GNU awk 手册：https://www.gnu.org/software/gawk/manual/
-- GNU coreutils：https://www.gnu.org/software/coreutils/manual/

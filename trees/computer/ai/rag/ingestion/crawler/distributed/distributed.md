@@ -47,9 +47,3 @@ name: "Distributed Crawling"
 ## 一句话主线
 
 分布式爬虫把 frontier、worker 与去重拆开共享，按 host 分片与限流，用租约和幂等处理 at-least-once；先控住单站压力与队列背压，再谈扩容。
-
-## 参考资料
-
-- Scrapy 官方文档（分布式抓取与队列组件）：https://docs.scrapy.org/
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html
-- Common Crawl 官方文档（大规模抓取的队列与分区实践）：https://commoncrawl.org/

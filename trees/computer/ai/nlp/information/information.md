@@ -56,8 +56,3 @@ name: "World Information Structures"
 这与属性图（节点-边-属性，内部 ID）形成对比：RDF 用全局 IRI、有 RDFS/OWL 形式语义、SPARQL 查询，适合跨组织数据集成与推理；属性图适合 GraphRAG、欺诈、推荐等遍历场景。
 
 三元组是"描述"的最小原子，而十表是"认识"的组织范式——前者是表达层，后者是认知层。
-
-## 参考资料
-
-- Speech and Language Processing（Jurafsky & Martin, 3rd ed.）：https://web.stanford.edu/~jurafsky/slp3/
-- Introduction to Information Retrieval（Manning et al.）：https://nlp.stanford.edu/IR-book/

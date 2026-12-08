@@ -71,12 +71,3 @@ name: "Training and Fine-Tuning Data Sourcing"
 ## 一句话主线
 
 训练数据按阶段分四种：**预训练靠公开语料，SFT 靠精标与合成，偏好靠人工排序，RLVR 靠可判分题库**；开放平台解决"有没有"，许可与清洗解决"能不能用、好不好用"——真正稀缺的从来不是网页，而是可授权的高质量示范数据。
-
-## 参考资料
-
-- Hugging Face 数据集与模型规模披露（2026-08，约 100 万数据集 / 300 万模型）：https://36kr.com/p/3952917090466950
-- 魔搭 ModelScope 数据集入口（检索总量约 5 万）：https://modelscope.cn/datasets
-- OpenDataLab 首页与数据集统计（7700+ 数据集、220TB+）：https://opendatalab.com/home
-- OpenAI：基础模型的开发与数据来源说明（公开互联网、第三方合作、用户与标注者提供）：https://help.openai.com/en/articles/6783457
-- Rillor：语言模型训练数据的阶段划分与公开语料（2026-11）：https://rillor.com/insights/what-data-is-used-to-train-language-models
-- 澎湃新闻：高质量数据枯竭与后训练标注短缺（2026-04）：https://m.thepaper.cn/newsDetail_forward_33041264

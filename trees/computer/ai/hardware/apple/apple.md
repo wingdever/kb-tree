@@ -32,9 +32,3 @@ MLX、llama.cpp、Ollama、Core ML、PyTorch MPS；MLX 对 Apple GPU 优化较�
 ## 适合谁
 
 适合个人/团队本地跑大模型、隐私敏感推理、轻量微调与开发。
-
-## 参考资料
-
-- https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/
-- https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/
-- https://ml-explore.github.io/mlx/

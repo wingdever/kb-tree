@@ -35,8 +35,3 @@ name: "Contract"
 ## 一句话主线
 
 **合同看“谁承诺什么、怎么验收、违约怎么办”；条款清楚比态度诚恳更有用。**
-
-## 参考资料
-
-- Cornell Law School, Legal Information Institute, Wex: Contract：https://www.law.cornell.edu/wex/contract
-- Cornell Law School, Legal Information Institute, Wex：https://www.law.cornell.edu/wex

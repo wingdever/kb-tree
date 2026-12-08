@@ -42,8 +42,3 @@ name: "Full-Parameter Fine-Tuning"
 ## 一句话主线
 
 全参微调买的是容量，不是免费效果；先证明 PEFT 不够，再承担全量的成本。
-
-## 参考资料
-
-- ZeRO: Memory Optimizations Toward Training Trillion Parameter Models（arXiv:1910.02054）：https://arxiv.org/abs/1910.02054
-- Hugging Face Transformers 训练文档（2026）：https://huggingface.co/docs/transformers/training

@@ -50,9 +50,3 @@ name: "Zhipu AI"
 ## 一句话主线
 
 智谱是境内主体直接上市的模型公司：**港股代码看资本，境内公司看合同，许可证看开源权重**。
-
-## 参考资料
-
-- 智谱：2025 年年度报告（2026 年 1 月 8 日港交所主板上市、GLM-5 与 MaaS 平台进展）：https://www.zhipuai.cn/investor_relations/2025-annual-report.pdf
-- 证券时报：智谱冲刺科创板 IPO 与大模型公司分化（港股上市与回 A 计划）：https://www.stcn.com/article/detail/3945111.html
-- 36 氪：2026 AI 上市潮（智谱代码 2513、上市首日与市值变化）：https://36kr.com/p/3971481903306372

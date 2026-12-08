@@ -1,0 +1,5 @@
+name,url,note
+QQ 机器人官方文档：消息收发概述（群聊回复窗口、频控与消息类型）,https://bot.qq.com/wiki/develop/api-v2/server-inter/message/overview.html,
+QQ 机器人官方文档：群 @ 机器人消息事件（字段、去重与全量接收）,https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html,
+QQ 机器人官方文档：接口文档索引（群消息、群成员与撤回接口）,https://bot.q.qq.com/wiki/develop/api-v2/autogen/,
+TechMagazines：How to Turn Busy Group Chats Into a Searchable Knowledge Base（把重复提问转成 FAQ 的实践）,https://www.techmagazines.net/how-to-turn-busy-group-chats-into-a-searchable-knowledge-base/,

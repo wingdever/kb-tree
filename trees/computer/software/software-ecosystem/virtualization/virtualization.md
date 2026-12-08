@@ -22,9 +22,3 @@ name: "Virtualization"
 ## 关键权衡
 
 虚拟机隔离强、能跑不同内核、支持快照与迁移，但内存与 I/O 开销大；容器轻量、生态成熟，但共享内核，内核漏洞可能穿透。GPU 直通、SR-IOV、vhost 能提升 I/O，但配置复杂、迁移受限。安全边界取决于 hypervisor、内核、设备直通与配置，不是“用了虚拟化就安全”。
-
-## 参考资料
-
-- QEMU 文档：https://www.qemu.org/docs/master/
-- Linux KVM 文档：https://www.kernel.org/doc/html/latest/virt/kvm/
-- Linux 容器：https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html

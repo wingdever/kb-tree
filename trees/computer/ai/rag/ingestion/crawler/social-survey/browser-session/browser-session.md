@@ -78,9 +78,3 @@ Runtime.evaluate 对 Promise/async 支持有限，直接执行 `fetch(...).then(
 ## 一句话主线
 
 受控浏览器会话只在“登录态、JavaScript 或同源请求”确实必要时使用：用 CDP 管理目标页与执行环境，用两步法处理异步，用完整 cookie 读取会话，用隔离、最小权限和停止规则守住边界。
-
-## 参考资料
-
-- Chrome DevTools Protocol 官方文档：https://chromedevtools.github.io/devtools-protocol/
-- Chrome 远程调试官方文档：https://developer.chrome.com/docs/devtools/remote-debugging/
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

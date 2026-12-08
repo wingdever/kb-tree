@@ -1,0 +1,4 @@
+name,url,note
+RFC 9110（HTTP Semantics，2022-06）,https://www.rfc-editor.org/rfc/rfc9110.html,
+RFC 9309（Robots Exclusion Protocol，2022-09）,https://www.rfc-editor.org/rfc/rfc9309.html,
+Scrapy 官方文档（Downloader、重试与限速）,https://docs.scrapy.org/,

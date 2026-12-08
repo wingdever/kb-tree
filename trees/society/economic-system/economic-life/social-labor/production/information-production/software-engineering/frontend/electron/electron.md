@@ -29,9 +29,3 @@ Electron 二进制约 100MB，npm 包只是壳层，安装时由 `@electron/get`
 ## 边界
 
 Electron 应用体积大、内存占用高；Chromium 版本与 Node 版本绑定，升级要测原生模块 ABI。跨平台菜单、托盘、文件关联、权限与高分屏行为不同。Web 安全模型不能直接套桌面：本地文件、命令行与系统权限一旦暴露，XSS 就可能变成任意代码执行。
-
-## 参考资料
-
-- Electron 官方文档：https://www.electronjs.org/docs/latest/
-- Electron 安全：https://www.electronjs.org/docs/latest/tutorial/security
-- Electron 进程模型：https://www.electronjs.org/docs/latest/tutorial/process-model

@@ -39,8 +39,3 @@ name: "Sorting Algorithms"
 - 忽略稳定性，多关键字排序结果错乱。
 - 对浮点数直接用 `==` 比较 key，NaN 与精度问题会破坏顺序。
 - 外部排序只做内存排序，不做多路归并与分块。
-
-## 参考资料
-
-- NIST Dictionary, sorting：https://xlinux.nist.gov/dads/HTML/sorting.html
-- VisuAlgo, sorting：https://visualgo.net/en/sorting

@@ -54,10 +54,3 @@ name: "Management"
 常用指标包括目标达成率、交付周期、决策时延、员工流失率、敬业度、管理跨度、返工率与管理成本。管理者个人风格不能单独解释绩效；同样的风格，在不同任务、团队与经济制度下结果不同。
 
 管理不能替代劳动、技术、经济资料与经济制度。它组织这些要素，但不创造凭空出现的资源；管理过度会挤压执行，管理缺位会让协作失序。判断管理质量，要看组织是否可持续地产出，而不是看管理者是否忙碌。
-
-## 参考资料
-
-- OpenStax, Principles of Management：https://openstax.org/details/books/principles-management
-- ISO 9001:2015 质量管理体系：https://www.iso.org/standard/62085.html
-- OECD, Corporate Governance：https://www.oecd.org/en/topics/corporate-governance.html
-- ILO, Labour Administration：https://www.ilo.org/topics/labour-administration

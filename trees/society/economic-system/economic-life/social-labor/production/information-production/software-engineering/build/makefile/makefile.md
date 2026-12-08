@@ -62,7 +62,3 @@ CFLAGS += -MMD -MP
 - 只写源文件依赖，不写头文件依赖，增量构建产生陈旧对象。
 - 在 recipe 里 `cd` 到别的目录再相对取文件，路径随调用位置漂移。
 - 把密钥、主机名、个人路径写进 Makefile 或命令行回显。
-
-## 参考资料
-
-- GNU Make 官方手册：https://www.gnu.org/software/make/manual/make.html

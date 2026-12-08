@@ -34,8 +34,3 @@ name: "Radiation Balance"
 ## 一句话主线
 
 **地球的温度由“进来多少短波、出去多少长波、中间怎么分配”共同决定。**
-
-## 参考资料
-
-- NASA Earth Observatory, Earth's Energy Budget：https://earthobservatory.nasa.gov/features/EnergyBalance
-- IPCC AR6 Working Group I, Chapter 7：https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/

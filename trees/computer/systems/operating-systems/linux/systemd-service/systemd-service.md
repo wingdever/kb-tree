@@ -63,7 +63,6 @@ WantedBy=multi-user.target
 import time
 import systemd.daemon
 
-
 def main():
     # 在这里完成端口监听、文件打开等初始化
     systemd.daemon.notify("READY=1")
@@ -71,7 +70,6 @@ def main():
     while True:
         print("working", flush=True)
         time.sleep(5)
-
 
 if __name__ == "__main__":
     main()
@@ -105,11 +103,3 @@ timer 通过 `OnCalendar=`、`OnBootSec=`、`OnUnitActiveSec=` 等触发。`Pers
 - 服务脚本在前台阻塞、没写对 `Type=`，systemd 误判启动完成或超时。
 - 直接改 `/usr/lib/systemd/system/`，升级后被覆盖。
 - 把密钥、令牌写进 unit 的 `Environment=` 或命令行，暴露在进程列表与日志里。
-
-## 参考资料
-
-- systemctl 手册：https://www.freedesktop.org/software/systemd/man/latest/systemctl.html
-- systemd.unit 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
-- systemd.service 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
-- systemd.timer 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
-- python-systemd 项目：https://github.com/systemd/python-systemd

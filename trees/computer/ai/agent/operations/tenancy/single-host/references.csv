@@ -1,0 +1,5 @@
+name,url,note
+systemd 资源控制（slice、CPUQuota、MemoryMax、TasksMax）,https://www.freedesktop.org/software/systemd/man/systemd.resource-control.html,
+Linux cgroup v2 文档,https://docs.kernel.org/admin-guide/cgroup-v2.html,
+Docker run 参数参考（read-only、cap-drop、pids-limit 等）,https://docs.docker.com/reference/cli/docker/container/run/,
+gVisor 用户态内核,https://gvisor.dev,

@@ -36,8 +36,3 @@ name: "Privacy and Data Protection"
 ## 一句话主线
 
 **数据保护看“依据、目的、最小必要、期限与权利”；同意只是其中一种依据，不是全部。**
-
-## 参考资料
-
-- European Commission, Data Protection：https://commission.europa.eu/law/law-topic/data-protection_en
-- Cornell Law School, Legal Information Institute, Wex：https://www.law.cornell.edu/wex

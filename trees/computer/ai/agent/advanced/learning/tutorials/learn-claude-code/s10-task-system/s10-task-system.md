@@ -32,8 +32,3 @@ TodoWrite 只有内容和状态，不能表达“数据库表完成后才能写 
 ## 一句话
 
 任务图让目标跨会话存在，让依赖可计算。
-
-## 参考资料
-
-- 课程 README（第 10 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s10_task_system/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s10_task_system/code.py

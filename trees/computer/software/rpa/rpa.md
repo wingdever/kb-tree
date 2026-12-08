@@ -119,10 +119,3 @@ RPA 与 Agent 不是替代关系，而是**执行层与决策层**的关系：
 ## 一句话主线
 
 **RPA 把高重复、强规则、跨系统的界面工作变成可调度、可审计的软件执行；它适合稳定流程，不适合开放判断，未来更像 Agent 的手而不是 Agent 的大脑。**
-
-## 参考资料
-
-- UiPath《What is Robotic Process Automation》：https://www.uipath.com/rpa/robotic-process-automation
-- Microsoft Learn《Desktop flows in Power Automate》：https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction
-- Automation Anywhere《Robotic Process Automation》：https://www.automationanywhere.com/rpa/robotic-process-automation
-- SS&C Blue Prism：https://www.blueprism.com/

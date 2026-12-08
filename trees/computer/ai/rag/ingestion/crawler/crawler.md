@@ -46,9 +46,3 @@ name: "Web Crawler"
 ## 一句话主线
 
 爬虫是把“发现、抓取、解析、存储、更新”串成闭环，并在礼貌、合规与预算约束下持续运行；先定边界与预算，再谈并发和速度。
-
-## 参考资料
-
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html
-- Scrapy 官方文档（调度器、下载器、去重与中间件）：https://docs.scrapy.org/
-- Common Crawl 官方文档（大规模网页抓取的组织方式）：https://commoncrawl.org/

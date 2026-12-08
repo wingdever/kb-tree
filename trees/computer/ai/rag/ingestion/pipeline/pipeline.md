@@ -53,9 +53,3 @@ name: "Incremental Crawl Pipeline"
 ## 一句话主线
 
 用条件请求、内容哈希与结构信号检测变化，按内容类型分频重抓，原始响应与解析结果分层保存并保留版本；增量的目标是“只抓该抓的、只算该算的”。
-
-## 参考资料
-
-- RFC 9110（HTTP Semantics，2022-06；条件请求与 304）：https://www.rfc-editor.org/rfc/rfc9110.html
-- Sitemaps 协议（`lastmod` 与站点地图索引）：https://www.sitemaps.org/protocol.html
-- Scrapy 官方文档（增量抓取与缓存策略）：https://docs.scrapy.org/

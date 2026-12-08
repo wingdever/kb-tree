@@ -14,8 +14,3 @@ name: "Computer Organization"
 ## 一句话主线
 
 **ISA 定义软硬件契约，微架构用流水线与乱序把它做快，存储层次用局部性掩盖 CPU 与内存的鸿沟，并行架构与专用单元突破单核上限，性能公式则把这一切变成可计算的取舍。**
-
-## 参考资料
-
-- Computer Organization and Design（Patterson & Hennessy）：https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6
-- Computer Systems: A Programmer's Perspective（Bryant & O'Hallaron）：https://csapp.cs.cmu.edu/

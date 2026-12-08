@@ -32,9 +32,3 @@ Gaudi 软件生态与算子覆盖弱于 CUDA；部分模型需适配；Arc 显�
 ## 适合谁
 
 适合企业推理、成本敏感型微调、已有 Intel 服务器体系的团队。
-
-## 参考资料
-
-- https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html
-- https://habana.ai/products/gaudi3/
-- https://www.intel.com/content/www/us/en/developer/tools/oneapi/overview.html

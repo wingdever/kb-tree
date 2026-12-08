@@ -66,12 +66,3 @@ Kaggle 是目前唯一把"每周固定小时"写在账号里的，适合当主�
 ## 一句话主线
 
 免费算力足够"学会微调"，但不够"调好模型"：**周期性额度用来排主线，一次性额度用来跑完整实验，显存门槛按 QLoRA 折算，所有产物必须落到持久目录**——真正的成本不是钱，是断线重来的那几小时。
-
-## 参考资料
-
-- Kaggle Notebooks 官方文档（GPU/TPU 配额与会话限制）：https://www.kaggle.com/docs/notebooks
-- 魔搭平台免费资源清单（Notebook 免费算力与绑定阿里云账号说明，2026-10-20）：https://modelscope.cn/headlines/article/1409
-- 魔搭 Notebook 介绍（单次 10 小时、闲置关停、持久化目录）：https://modelscope.cn/docs/notebook/intro
-- Lightning AI 定价页（免费 credits 与 GPU 小时换算）：https://lightning.ai/pricing/
-- Google Colab 常见问题（免费版资源与空闲断开说明）：https://research.google.com/colaboratory/faq.html
-- 飞桨 AI Studio 算力获取说明：https://aistudio.baidu.com/

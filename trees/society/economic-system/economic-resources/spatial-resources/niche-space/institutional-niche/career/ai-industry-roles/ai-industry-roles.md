@@ -86,9 +86,3 @@ AI 行业不是只有算法岗。数据标注与 AI 训练师决定数据质量�
 ## 一句话主线
 
 **AI 行业的岗位不是一条“算法岗”直线，而是十二个职能族围绕同一套模型能力分工；先看交付物，再看 title，才能判断一个岗位真正做什么。**
-
-## 参考资料
-
-- LinkedIn AI 岗位集合（公开招聘口径，用于观察 title 分布）：https://www.linkedin.com/jobs/artificial-intelligence-jobs/
-- O*NET 职业信息数据库（职能与任务描述方法）：https://www.onetonline.org/
-- 知识树《Agent 岗位地图》：trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/agent-jobs/role-map

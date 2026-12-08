@@ -37,7 +37,3 @@ name: "DeepSeek Files API"
 ## 一句话主线
 
 **上传拿 `file-api-...` id、在 Chat Completions 里用 `file_id` 引用；列表靠 `after` 游标翻页，有效期在上传时一次性设定。**
-
-## 参考资料
-
-- DeepSeek Files API：https://api-docs.deepseek.com

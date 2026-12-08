@@ -51,13 +51,3 @@ Freenom 的 `.tk/.ml/.ga/.cf/.gq` 曾是最有名的"免费真域名"，2026 年
 ## 一句话主线
 
 免费域名买到的不是"域名"，而是**别人的根域下的一段租期**：能自管 NS 的（eu.org、deSEC）适合当长期个人入口，平台附赠的适合当临时回调地址，真要做品牌就买成本价域名，别在免费域上押核心业务。
-
-## 参考资料
-
-- EU.org 官方站（1996 年起提供免费子域，可自定义 NS）：https://nic.eu.org/
-- EU.org 申请实录（审核周期、4 字符限制、Gmail 收不到验证信、NS 需预先生效）：https://bbs.huaweicloud.com/blogs/511987
-- deSEC 官网（免费 DNS 托管、原生 DNSSEC、dedyn.io 注册暂停）：https://desec.io/#!/en/product/anydns
-- DuckDNS 官方说明（免费 DDNS、duckdns.org 子域）：https://www.duckdns.org/about.jsp
-- 免费域名渠道盘点（Freenom 停摆、us.kg 等渠道与备案/所有权风险）：https://m.tech.china.com/articles/20260805/202608051933575.html
-- 免费域名指南（eu.org、js.org、is-a.dev 等三级域与商业限制）：https://www.keydal.net/blog/free-domain-guide-2026
-- Cloudflare Registrar 官方（按成本价注册与续费、必须用 Cloudflare DNS、免费 WHOIS 隐私）：https://www.cloudflare.com/pg/registrar-domain-registration/

@@ -33,9 +33,3 @@ name: "Energy Systems"
 ## 一句话主线
 
 **能源系统看的是“资源 → 转换 → 输配 → 储存 → 服务”的全链条，不是单一电价或单一排放数字。**
-
-## 参考资料
-
-- U.S. Department of Energy, Office of Electricity：https://www.energy.gov/oe/office-electricity
-- U.S. Department of Energy, Solar Energy Technologies Office：https://www.energy.gov/eere/solar
-- U.S. Department of Energy, Wind Energy Technologies Office：https://www.energy.gov/eere/wind

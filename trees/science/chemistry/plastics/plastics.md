@@ -25,9 +25,3 @@ name: "Plastics"
 ## 环境
 
 塑料耐久、轻、便宜，但废弃后难降解；回收受分类、污染、混合与 economics 限制。生物降解塑料需要特定工业堆肥条件，不等于“随便埋就消失”。减少一次性、设计可回收、提高回收率比单一材料替换更有效。
-
-## 参考资料
-
-- IUPAC, 高分子术语：https://iupac.org/
-- Plastics Europe：https://plasticseurope.org/
-- OpenStax, Chemistry：https://openstax.org/details/books/chemistry-2e

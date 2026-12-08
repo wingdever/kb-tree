@@ -48,9 +48,3 @@ name: "Crawl Fetching"
 ## 一句话主线
 
 抓取执行要把请求语义、状态码、会话、超时、重试与每站限速当成一套协议来设计；只读、可缓存、可退避，才能稳定而不过界。
-
-## 参考资料
-
-- RFC 9110（HTTP Semantics，2022-06）：https://www.rfc-editor.org/rfc/rfc9110.html
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html
-- Scrapy 官方文档（Downloader、重试与限速）：https://docs.scrapy.org/

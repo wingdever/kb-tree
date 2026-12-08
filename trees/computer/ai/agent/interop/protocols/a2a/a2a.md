@@ -186,7 +186,3 @@ A2A 规定结果放在 Artifact（`artifactId` / `name` / `description` / `parts
 - 对端是固定 JSON schema 的确定性服务——普通 REST 客户端就够，task 生命周期是多余开销。
 
 一条边界：A2A 标准化的是信封与生命周期，不是规划算法；它不保证委派正确，评估、沙箱与成本上限仍在自己这侧。
-
-## 参考资料
-
-- A2A 官方规范（v1.0 及 1.x）：https://a2a-protocol.org/latest/specification/

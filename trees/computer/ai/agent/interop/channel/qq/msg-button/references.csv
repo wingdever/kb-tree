@@ -1,0 +1,7 @@
+name,url,note
+QQ 机器人开放平台《消息按钮》（2026-07-21）,https://bot.q.qq.com/wiki/develop/api-v2/server-inter/message/trans/msg-btn.html,
+QQ 机器人开放平台《互动事件》（2026-07-23）,https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/interaction_create.html,
+QQ 机器人开放平台《发送消息》（2026-06-23）,https://bot.qq.com/wiki/develop/api-v2/server-inter/message/send-receive/send.html,
+QQ 机器人开放平台《发送单聊消息》（2026-11-17）,https://bot.qq.com/wiki/develop/api-v2/autogen/api/v2_users_user_openid_messages.post.html,
+QQ 机器人开放平台《QQ Bot 常见问题答疑》（2026-11-11）,https://bot.q.qq.com/wiki/bot_FAQ/,
+QQ 机器人开放平台《基础消息对话》（2026-05-20）,https://bot.qq.com/wiki/develop/api-v2/client-func/intro/baseinfo.html,

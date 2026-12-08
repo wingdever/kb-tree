@@ -36,9 +36,3 @@ name: "Production"
 ## 边界
 
 产出难以计量时，生产率容易被误读。把“产量”当唯一目标，会掩盖质量、环境外部性、安全与长期维护成本。生产分类是分析工具，不是价值排序；物质生产与信息生产互相依赖，不能用一个部门替代另一个部门。
-
-## 参考资料
-
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC
-- OECD, Productivity：https://www.oecd.org/economy/growth/
-- UNESCO, Open Science：https://www.unesco.org/en/open-science

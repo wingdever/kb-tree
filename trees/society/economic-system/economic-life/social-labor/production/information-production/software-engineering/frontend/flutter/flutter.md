@@ -24,8 +24,3 @@ Flutter 通过平台通道调用原生 API；插件由 Dart 侧接口与原生�
 ## 边界
 
 跨平台不等于“完全一致”：滚动、文本输入、权限、后台任务、推送与无障碍仍要按平台适配。插件维护状态、原生 SDK 版本与商店政策会直接影响可用性；Web 端的首屏体积、字体与 Canvas/HTML 渲染模式也需要单独评估。
-
-## 参考资料
-
-- Flutter 官方文档：https://docs.flutter.dev/
-- Flutter 架构概览：https://docs.flutter.dev/resources/architectural-overview

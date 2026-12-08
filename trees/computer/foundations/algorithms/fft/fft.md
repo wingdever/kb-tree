@@ -39,7 +39,3 @@ X[k]=G[k]+W_N^k H[k],\qquad X[k+N/2]=G[k]-W_N^k H[k]
 - FFT 计算的是离散傅里叶变换；要分析连续信号的物理频率，还要考虑采样率、窗函数、泄漏与栅栏效应。
 - 实数输入通常用实 FFT（rFFT），只计算一半频谱并利用共轭对称，能省一半左右的计算与存储。
 - 浮点 FFT 有舍入误差；定点实现要评估动态范围、溢出与信噪比。
-
-## 参考资料
-
-- Cooley, Tukey, An algorithm for the machine calculation of complex Fourier series（1965）：https://doi.org/10.1090/S0025-5718-1965-0178586-1

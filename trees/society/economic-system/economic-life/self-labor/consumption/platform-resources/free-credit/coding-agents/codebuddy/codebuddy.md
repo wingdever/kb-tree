@@ -30,10 +30,3 @@ Free 积分少，且基础/加赠积分当月有效；CodeBuddy 与 WorkBuddy �
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://www.codebuddy.ai/docs/ide/Account/Subscription
-- https://www.codebuddy.ai/docs/ide/Account/pricing
-- https://www.codebuddy.ai/docs/zh/cli/sdk
-- https://copilot.tencent.com/pricing

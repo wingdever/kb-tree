@@ -14,8 +14,3 @@ name: "Retrieval Algorithms"
 > BGE/GTE 嵌入（Bi-Encoder）+ HNSW 向量索引 + BM25 词法召回 + RRF 融合 + Cross-Encoder 精排
 
 规模不大或对延迟敏感时，先用 HNSW + BGE 跑通，再按需叠加 BM25 与重排。
-
-## 参考资料
-
-- Introduction to Information Retrieval（Manning et al.）：https://nlp.stanford.edu/IR-book/
-- ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT：https://arxiv.org/abs/2004.12832

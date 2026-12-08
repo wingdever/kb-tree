@@ -40,9 +40,3 @@ name: "Confounding"
 ## 一句话主线
 
 **先画因果图，再决定控什么；控制变量不是越多越好。**
-
-## 参考资料
-
-- Judea Pearl, Causality: Models, Reasoning, and Inference：https://doi.org/10.1017/CBO9780511803161
-- Miguel Hernán & James Robins, Causal Inference: What If：https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/
-- Cochrane Handbook for Systematic Reviews of Interventions：https://training.cochrane.org/handbook/current

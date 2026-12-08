@@ -26,9 +26,3 @@ USB 2.0 与 USB 3.x 的接口外形可能相同，但速率、引脚与供电能
 ## 边界
 
 “能插上”不代表“能通信”：电平、协议、供电、方向、时序与地参考都要匹配。差分不等于绝对抗干扰，共模范围超限仍会失效。隔离器件有延迟与寿命，不能无限提高隔离电压。
-
-## 参考资料
-
-- Wikipedia, Electrical connector：https://en.wikipedia.org/wiki/Electrical_connector
-- Wikipedia, Differential signaling：https://en.wikipedia.org/wiki/Differential_signalling
-- USB-IF, 官方规范：https://www.usb.org/documents

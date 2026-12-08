@@ -66,10 +66,3 @@ name: "Social Labor"
 社会劳动常用就业人数、工时、工资、劳动生产率、劳动收入份额与职业结构衡量。无酬的社会劳动——照护家人、社区互助、志愿工作——容易漏出GDP与就业统计，却维持了劳动力再生产与公共服务基础。
 
 社会劳动不等于“有报酬的劳动”，也不等于“正式部门”。它按参与结构与受益结构划分，不按是否登记、是否发工资划分。把社会劳动缩成“上班”，会漏掉大量实际发生的协作与照护。
-
-## 参考资料
-
-- ILO, Decent Work：https://www.ilo.org/topics/decent-work
-- ILOSTAT, Labour Statistics：https://ilostat.ilo.org/
-- OECD, Employment：https://www.oecd.org/employment/
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC

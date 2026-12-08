@@ -33,8 +33,3 @@ name: "Greenhouse Effect"
 ## 一句话主线
 
 **温室效应不是“盖住热”，而是让地表的长波散热变慢，并把能量重新分配到低层大气。**
-
-## 参考资料
-
-- NASA, What Is the Greenhouse Effect?：https://science.nasa.gov/climate-change/what-is-the-greenhouse-effect/
-- IPCC AR6 Working Group I, Chapter 7：https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/

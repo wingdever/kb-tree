@@ -1,0 +1,5 @@
+name,url,note
+Anthropic《Writing effective tools for agents》,https://www.anthropic.com/engineering/writing-tools-for-agents,
+Anthropic《Tool Use》文档,https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview,
+MCP 规范（工具原语）,https://modelcontextprotocol.io,
+OpenAI Function Calling 文档,https://platform.openai.com/docs/guides/function-calling,

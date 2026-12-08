@@ -30,8 +30,3 @@ gRPC 是基于 HTTP/2 的高性能 RPC 框架，默认用 Protocol Buffers 同�
 - proto 破坏性变更不升版本号，导致上下游同时失效。
 - 把 correlation id 等塞进 payload，污染业务 schema。
 - 只追求基准吞吐，忽略实际瓶颈常在数据库与序列化。
-
-## 参考资料
-
-- gRPC 文档：https://grpc.io/docs/
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

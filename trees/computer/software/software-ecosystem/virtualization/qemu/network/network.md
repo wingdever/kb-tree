@@ -29,9 +29,3 @@ Guest 内 `ip addr`、`ip route`、`ping` 网关；宿主 `ip tuntap`、`brctl s
 ## 边界
 
 user 模式不是完整 NAT，Guest 对外不可见；端口转发只覆盖指定端口。tap/bridge 需要宿主网络权限，配错会把宿主网络断掉。MAC 地址冲突、DHCP 冲突、VLAN 与 MTU 问题不会因为“QEMU 能启动”而消失。
-
-## 参考资料
-
-- QEMU 网络文档：https://www.qemu.org/docs/master/system/net.html
-- QEMU 用户模式网络：https://www.qemu.org/docs/master/system/invocation.html
-- Linux man-pages, ip-tuntap：https://man7.org/linux/man-pages/man8/ip-tuntap.8.html

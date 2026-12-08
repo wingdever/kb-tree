@@ -119,10 +119,3 @@ docker run -d --name tenant-a \
 ## 一个必须说清的边界
 
 单机隔离做完，它仍然是一个单点故障。隔离解决"互相不干扰"，不解决"机器挂了"。轻量机的现实做法是每日快照 + 关键租户数据异地备份，并对租户声明可用性等级——不要在单机上承诺多租户的强隔离与高可用。
-
-## 参考资料
-
-- systemd 资源控制（slice、CPUQuota、MemoryMax、TasksMax）：https://www.freedesktop.org/software/systemd/man/systemd.resource-control.html
-- Linux cgroup v2 文档：https://docs.kernel.org/admin-guide/cgroup-v2.html
-- Docker run 参数参考（read-only、cap-drop、pids-limit 等）：https://docs.docker.com/reference/cli/docker/container/run/
-- gVisor 用户态内核：https://gvisor.dev

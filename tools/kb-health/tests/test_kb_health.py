@@ -14,9 +14,10 @@ def write_node(root: Path, rel: str, name: str, questions, links=None, obj=False
     d = root / rel
     d.mkdir(parents=True)
     (d / f"{d.name}.md").write_text(
-        f'---\ndescription: "d"\n描述: "d"\nname: "{name}"\n名称: "{name}"\n---\n\n# {name}\n\n## 定义\n\n内容\n\n## 参考资料\n\n- https://example.com\n',
+        f'---\ndescription: "d"\n描述: "d"\nname: "{name}"\n名称: "{name}"\n---\n\n# {name}\n\n## 定义\n\n内容\n',
         encoding="utf-8",
     )
+    (d / "references.csv").write_text("name,url,note\n示例来源,https://example.com,\n", encoding="utf-8")
     (d / "questions.jsonl").write_text(
         "".join(json.dumps(q, ensure_ascii=False) + "\n" for q in questions), encoding="utf-8"
     )

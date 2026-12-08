@@ -31,8 +31,3 @@ Kafka 是分布式日志/流平台，在 NestJS 中是内置 transporter 之一�
 - 消费者处理非幂等却开启自动提交，重放时重复生效。
 - 忽略消费者组 rebalance，处理中被迫中断。
 - 把消息保留期当长期存储，超出后被清理造成数据丢失。
-
-## 参考资料
-
-- Kafka 文档：https://kafka.apache.org/documentation/
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

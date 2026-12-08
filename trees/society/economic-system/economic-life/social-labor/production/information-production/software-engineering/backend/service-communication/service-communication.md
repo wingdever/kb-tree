@@ -47,7 +47,3 @@ NestJS 的 `ClientProxy` 把各传输层的 `send()`（请求响应）与 `emit(
 - 无界队列堆积，最终 OOM 或雪崩。
 - 忽略序列化边界：跨语言时长度前缀、编码与 schema 不一致导致静默错位。
 - 为简单内部调用引入重型 broker，运维成本超过收益。
-
-## 参考资料
-
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

@@ -59,14 +59,3 @@ name: "Free Map Data of Mainland China"
 ## 一句话主线
 
 大陆的免费地图数据分四种角色：**法定边界看标准地图服务，在线底图看天地图，可视化下钻看 DataV，路网与地形看 OSM 和遥感 DEM**；许可与审图号决定能不能公开用，坐标系决定点位对不对得上。
-
-## 参考资料
-
-- 自然资源部标准地图服务（标准地图下载与审图号）：http://bzdt.ch.mnr.gov.cn/
-- 天地图开发者平台（底图、地名检索与配额说明）：https://www.tianditu.gov.cn/
-- 全国地理信息资源目录服务系统：https://www.webmap.cn/
-- 阿里云 DataV.GeoAtlas 行政区划边界选择器：https://datav.aliyun.com/portal/school/atlas/area_selector
-- OpenStreetMap 版权与 ODbL 许可说明：https://www.openstreetmap.org/copyright
-- Geofabrik 中国区域数据下载：https://download.geofabrik.de/asia/china.html
-- 地理空间数据云（Landsat、SRTM、DEM 免费下载）：http://www.gscloud.cn/
-- 高德开放平台服务条款与配额说明：https://lbs.amap.com/

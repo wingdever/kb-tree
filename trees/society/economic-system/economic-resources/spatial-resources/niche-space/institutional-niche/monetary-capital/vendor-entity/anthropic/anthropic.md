@@ -71,10 +71,3 @@ Anthropic 是一家注册在特拉华州的公益公司（Public Benefit Corpora
 ## 一句话主线
 
 Anthropic 是"公益公司 + 双层股权 + 使命信托"的组合，2026 年 11 月以 ANT 上市：**谈服务看境外签约实体，谈治理看 PBC 与信托安排，谈投资看 SEC 披露**——三者不能互相替代。
-
-## 参考资料
-
-- Anthropic 官方公司页与信任中心：https://www.anthropic.com/
-- 新浪财经：Anthropic 登陆纳斯达克，代码 ANT，首日收涨 17%（2026-11-20）：https://finance.sina.com.cn/roll/2026-11-20/doc-inizixmi5719791.shtml
-- 财联社：Anthropic 募资 813 亿美元、发行价 83 美元（2026-11-20）：https://cj.sina.com.cn/articles/view/2868676035/aafc85c302001zxey
-- 36氪：Anthropic 上市首日开盘 111.50 美元（2026-11-20）：https://36kr.com/p/4077305556259712

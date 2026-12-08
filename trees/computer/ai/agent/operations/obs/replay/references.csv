@@ -1,0 +1,5 @@
+name,url,note
+OpenTelemetry GenAI 语义约定（模型与工具调用应记录的字段）,https://opentelemetry.io/docs/specs/semconv/gen-ai/,
+LangSmith 文档（trace 与数据集、回放工作流）,https://docs.smith.langchain.com,
+Langfuse 文档（trace、评分与数据集）,https://langfuse.com/docs,
+vcrpy（HTTP 录制与回放打桩）,https://github.com/kevin1024/vcrpy,

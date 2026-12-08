@@ -53,9 +53,3 @@ GoF（Gang of Four）把经典模式分为三类：
 ## 一句话主线
 
 设计模式是对象协作问题的命名解法：创建型管“怎么造”，结构型管“怎么组”，行为型管“怎么分工与通信”；先识别问题与变化点，再比较语言特性、框架能力与模式代价，能不用就不用，要用就连同后果一起用。
-
-## 参考资料
-
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software（Addison-Wesley，1994）
-- Refactoring.Guru, Design Patterns：https://refactoring.guru/design-patterns
-- SourceMaking, Design Patterns：https://sourcemaking.com/design_patterns

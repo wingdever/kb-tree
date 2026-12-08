@@ -95,9 +95,3 @@ name: "Cloud Client Link"
 ## 一句话主线
 
 客户端的职责边界只有一句话：**它是视图与输入口，不是真相来源**；会话状态、业务规则、长期凭据都留在服务端，客户端只负责把事件渲染得让人看得懂、把输入送达得让人放心。
-
-## 参考资料
-
-- WebSocket 协议（RFC 6455）：https://www.rfc-editor.org/rfc/rfc6455
-- Server-Sent Events 规范：https://html.spec.whatwg.org/multipage/server-sent-events.html
-- VS Code Remote Development（客户端/服务端职责划分的工程参考）：https://code.visualstudio.com/docs/remote/remote-overview

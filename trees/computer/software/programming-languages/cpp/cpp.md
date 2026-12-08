@@ -26,9 +26,3 @@ C++ 是在 C 之上发展出的多范式编程语言：既保留贴近硬件的�
 ## 边界
 
 C++ 不自动保证内存安全：悬空指针、越界、迭代器失效、数据竞争、未定义行为仍会发生。RAII 能管资源，不管逻辑生命周期；移动后对象处于有效但未指定状态，不能继续假设旧值。模板与虚函数有编译期/运行时开销，但通常可预测；不要用“零开销”当借口忽略可读性与正确性。
-
-## 参考资料
-
-- ISO C++ 官方：https://isocpp.org/
-- cppreference, C++：https://en.cppreference.com/w/cpp
-- C++ Core Guidelines：https://isocpp.github.io/CppCoreGuidelines/

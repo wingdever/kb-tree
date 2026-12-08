@@ -1,0 +1,4 @@
+name,url,note
+RFC 9457：Problem Details for HTTP APIs,https://www.rfc-editor.org/rfc/rfc9457,
+Stripe API 错误设计（错误类型、码与可重试语义的工业实践）,https://docs.stripe.com/api/errors,
+OpenAI Evals（把工具调用与结果判定写成可复跑的评估）,https://github.com/openai/evals,

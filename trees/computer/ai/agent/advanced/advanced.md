@@ -32,9 +32,3 @@ name: "Advanced Agent Topics"
 ## 一句话主线
 
 通用骨架之上按场景选专项：编码与电脑操作靠可验证性换取质量，RL 训练靠可复现环境换取稳定收益，云端运行靠三层解耦换取可接入性，产品化靠把能力翻译成可承诺的条件换取信任，学习资源则用来补齐体系而不是替代实践。
-
-## 参考资料
-
-- SWE-bench 基准论文（arXiv:2310.06770；可验证任务如何驱动 Agent 迭代）：https://arxiv.org/abs/2310.06770
-- SWE-agent 与 ACI 论文（arXiv:2405.15793；脚手架差距的来源）：https://arxiv.org/abs/2405.15793
-- Anthropic 官方文档《Claude Code 最佳实践》：https://www.anthropic.com/engineering/claude-code-best-practices

@@ -77,29 +77,3 @@ name: "Coding Agents with Free Quotas"
 ## 维护方式
 
 每月复核一次三件事：免费档是否还在、额度数字是否变化、条款是否允许自动化。清单里的“截至 2026-11”不是永久承诺；产品一旦改价，节点要同步更新，不能拿旧截图当现行规则。
-
-## 参考资料
-
-- GitHub Copilot 套餐：https://github.com/features/copilot/plans
-- Cursor 模型与定价：https://cursor.com/docs/models-and-pricing
-- Windsurf 额度文档：https://docs.windsurf.com/windsurf/accounts/usage
-- Amazon Q Developer 定价：https://aws.amazon.com/q/developer/pricing/
-- OpenAI Codex 与 ChatGPT 套餐：https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
-- Google Antigravity 定价：https://antigravity.google/pricing/
-- Qwen Code 仓库：https://github.com/QwenLM/qwen-code
-- iFlow CLI：https://cli.iflow.cn/
-- Kilo Code 限额：https://kilo.ai/docs/getting-started/rate-limits-and-costs
-- Trae 国内定价：https://www.trae.cn/pricing
-- CodeBuddy 订阅：https://www.codebuddy.ai/docs/ide/Account/Subscription
-- WorkBuddy 定价：https://www.workbuddy.cn/pricing/
-- Qoder 计费：https://help.aliyun.com/zh/lingma/product-overview/product-billing/
-- Baidu Comate 定价：https://comate.baidu.com/zh/pricing
-- Huawei CodeArts 定价：https://codearts.huaweicloud.com/pricing.html
-- ZCode 配置与试用：https://zcode.z.ai/en/docs/configuration
-- JetBrains AI 定价：https://www.jetbrains.com/store/ai/
-- Bolt 定价：https://bolt.new/pricing
-- Lovable 定价：https://lovable.dev/pricing
-- v0 定价：https://v0.app/docs/pricing
-- Gemini Code Assist 个人版停服说明：https://developers.google.cn/gemini-code-assist/resources/faqs
-- Firebase Studio 停服说明：https://firebase.google.cn/docs/studio/get-started
-- Replit Starter 说明：https://docs.replit.com/billing/plans/starter-plan

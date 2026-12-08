@@ -26,10 +26,3 @@ name: "Academic Search"
 ## 边界
 
 数据库覆盖不全，英文偏多；Google Scholar 结果杂、可能有版本混淆。预印本与会议论文质量差异大。检索不到不等于不存在；可能是术语不同、数据库未收录或未公开。不要用 Sci-Hub 等未授权渠道；用图书馆订阅、开放获取或作者请求。
-
-## 参考资料
-
-- OpenAlex：https://openalex.org/
-- PubMed：https://pubmed.ncbi.nlm.nih.gov/
-- Crossref：https://www.crossref.org/
-- DOAJ：https://doaj.org/

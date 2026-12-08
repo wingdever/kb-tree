@@ -29,8 +29,3 @@ name: "Software and Software Ecosystems"
 ## 一句话主线
 
 **软件工程把需求变成可交付的工程决策，编程语言提供表达这些决策的符号系统，软件生态决定软件在哪里生长与被治理，RPA 在接口缺位时用界面操作补上最后一公里。**
-
-## 参考资料
-
-- SWEBOK Guide V4.0：https://www.computer.org/education/bodies-of-knowledge/software-engineering
-- ISO/IEC/IEEE 12207:2017, Systems and software engineering — Software life cycle processes：https://www.iso.org/standard/63712.html

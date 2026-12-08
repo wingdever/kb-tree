@@ -50,9 +50,3 @@ name: "01.AI"
 ## 一句话主线
 
 零一万物是"创始人光环 + 企业级转身"的公司：**看它现在卖什么，看合同里的迁移条款，看主体而不是看名气**。
-
-## 参考资料
-
-- 零一万物官网：关于我们（2023 年 5 月成立、李开复创立、企业与主权 AI 方向）：https://www.lingyiwanwu.com/en2-0
-- 零一万物官网：公司与产品时间线（万智、万策平台发布）：https://www.lingyiwanwu.com/en/about.html
-- 新浪财经：六小虎估值竞赛（零一万物转向企业大模型与智能体平台）：https://finance.sina.com.cn/wm/2026-05-13/doc-inhxuncf4402811.shtml

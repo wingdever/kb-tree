@@ -36,11 +36,3 @@ name: "Regenerative Software"
 ## 适用边界
 
 再生式软件不是无条件正确的通用方案。没有可执行评估、意图只存在于代码和人的脑子里、或者组件属于密码学、协议解析、性能热点、受监管与安全关键路径时，盲目再生是冒险。它把成本从“生产代码”转移到了“写规格、建评估、做治理”，这笔账必须真实付得起。书中的立场更接近一个决策框架：先问什么必须在替换后仍然成立，再问替换是否比维护更便宜。
-
-## 参考资料
-
-- Chad Fowler, The Phoenix Architecture 系列（2025-12 起连载）：https://chadfowler.com/regenerative-software/
-- Chad Fowler, Regenerative Software（该系列首篇，2025-12-21）：https://chadfowler.com/regenerative-software/3majnyfydzs2y/
-- Chad Fowler, The Phoenix Primitives（2026-04-13）：https://chadfowler.com/regenerative-software/3mjfruwwuck2d/
-- O'Reilly Media, Regenerative Software（Chad Fowler，early release；正式版信息以出版社书目为准）
-- Heavybit, Third Loop Ep. #11: Durable Systems, Disposable Code（2026-08-25）：https://www.heavybit.com/library/podcasts/third-loop/ep-11-durable-systems-disposable-code-with-chad-fowler

@@ -56,8 +56,3 @@ name: "Tool Selection at Scale"
 ## 什么时候不用治理
 
 工具在 10 个以内、单轮只用其中少数、schema 开销可忽略时，全量暴露最省事——动态暴露会增加一次调用与一类新故障。治理的收益随工具数增长，不必提前上。
-
-## 参考资料
-
-- Model Context Protocol 规范（tools/list 与能力协商）：https://modelcontextprotocol.io/specification
-- OpenAI Function Calling 指南（工具定义与选择控制）：https://platform.openai.com/docs/guides/function-calling

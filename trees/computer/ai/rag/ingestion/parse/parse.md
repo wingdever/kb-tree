@@ -45,9 +45,3 @@ OCR 的代价是错误率与版式依赖：能拿到原始 PDF 文本层或源�
 ## 一句话主线
 
 解析要先用 DOM 找正文、再用元数据抽字段，PDF 优先文本层、扫描件才 OCR；输出必须带来源、时间与解析器版本，才能被检索与复算。
-
-## 参考资料
-
-- W3C HTML 规范（DOM 与文档语义）：https://html.spec.whatwg.org/
-- JSON-LD 官方规范（结构化数据格式）：https://www.w3.org/TR/json-ld11/
-- PDF 规范（ISO 32000，文本层与文档结构）：https://www.iso.org/standard/75839.html

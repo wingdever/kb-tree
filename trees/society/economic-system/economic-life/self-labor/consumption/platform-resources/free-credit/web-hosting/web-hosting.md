@@ -84,21 +84,3 @@ Always Free 是"免费且无期限"，但不等于"谁都能开"。注册要过�
 ## 一句话主线
 
 免费托管的选型顺序是**"先分清要静态还是要进程"**：静态站看带宽（Cloudflare 不计量最稳），前端全栈看调用数与商用条款（Vercel 便宜但限个人），要常驻就只有真机一条路（Oracle 的 ARM 实例是主流云里唯一的长期免费选项）。
-
-## 参考资料
-
-- Vercel Hobby 额度（100GB、100 万调用、4 CPU 小时、360 GB 小时）：https://vercel.com/docs/plans/hobby
-- Vercel 计划说明（Hobby 超限暂停、Pro 起价）：https://vercel.com/docs/plans
-- Vercel 限额（构建 45 分钟、每天 100 次部署、100 次/小时）：https://vercel.com/docs/limits
-- Vercel 与 Netlify 免费档对比（Netlify 100GB/300 分钟/12.5 万请求、商用许可）：https://www.productsrelay.com/blog/vercel-vs-netlify-free-tier
-- Vercel / Netlify / Cloudflare Pages 三方对比（带宽与构建口径）：https://gocodelab.com/en/blog/en-vercel-vs-netlify-vs-cloudflare-pages-2026
-- Oracle Cloud 免费套餐（2 台 AMD 微实例、ARM 2 OCPU/12GB、200GB 块存储、2 个 Autonomous DB）：https://www.oracle.com/cn/cloud/free/?t=62s
-- Oracle Always Free 文档（1,500 OCPU 小时 + 9,000 GB 小时、启动卷最小 47GB）：https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
-- Oracle 2026-06 把 ARM 额度从 4 OCPU/24GB 减半（闲置回收与注册验证）：https://prodogon.com/blog/devops/deploy-free-app-oracle/
-- Oracle 免费套餐 FAQ（仅商业 OCI 区域开放、需手机号与信用卡、每人一个账号、闲置 30 天可回收）：https://www.oracle.com/ca-en/cloud/free/faq/
-- Oracle 官方文档（注册需手机号与信用卡、Always Free 只在 home region 发放）：https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm
-- GitHub Pages 限额（站点 1GB、带宽 100GB/月、构建 10 次/小时、部署 10 分钟超时）：https://techie-joe.github.io/library/github-pages/
-- GitHub Pages 条款（禁止当免费商用托管/SaaS、只发静态页）：https://convika.com/ar/compare/github-pages-commercial-use/
-- GitLab Pages 文档（免费、自动 CI/CD 部署、自定义域名）：https://gitlab.com/gitlab-org/gitlab-foss/-/tree/master/doc/user/project/pages
-- GitLab 免费档存储（每项目 10GiB）：https://gitlab.com/gitlab-org/gitlab/-/blob/master/doc/user/storage_usage_quotas.md
-- Gitee 个人免费与 Pages（私有仓库免费、5GB 仓库、静态托管）：https://gitee.com/indexpage

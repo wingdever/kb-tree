@@ -1,0 +1,5 @@
+name,url,note
+OpenTelemetry GenAI 语义约定,https://opentelemetry.io/docs/specs/semconv/gen-ai/,
+Langfuse 文档,https://langfuse.com/docs,
+LangSmith 文档,https://docs.smith.langchain.com,
+Arize Phoenix 仓库,https://github.com/Arize-ai/phoenix,

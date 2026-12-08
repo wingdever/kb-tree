@@ -32,9 +32,3 @@ Apple Core ML、Qualcomm QNN、MediaTek NeuroPilot、Samsung ENN、Android LiteR
 ## 适合谁
 
 适合端侧语音、视觉、输入法、个人助理与隐私推理；不适合通用大模型服务。
-
-## 参考资料
-
-- https://developer.apple.com/machine-learning/core-ml/
-- https://www.qualcomm.com/products/mobile/snapdragon/smartphones
-- https://developer.android.com/ai/hardware-acceleration

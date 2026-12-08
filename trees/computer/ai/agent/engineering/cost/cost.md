@@ -94,9 +94,3 @@ Agent 的成本不在模型单价上，而在"为了做成一件事花了多少�
 ## 一句话主线
 
 成本工程的抓手不是单价，而是**每做成一件事消耗掉多少调用**：先把成本量清楚、把预算分层立起来，再动上下文、缓存与轮次——换便宜模型永远是最后一步。
-
-## 参考资料
-
-- Anthropic：Prompt caching 文档（缓存前缀与计价规则）：https://docs.anthropic.com
-- OpenAI：Prompt caching 指南：https://platform.openai.com/docs/guides/prompt-caching
-- vLLM 文档（吞吐与批处理对延迟的影响）：https://docs.vllm.ai

@@ -42,7 +42,3 @@ DeepSeek API 的**磁盘上下文缓存默认对所有用户开启**，无需修
 ## 一句话主线
 
 **默认开启、按完整前缀单元命中、命中可观测但不保证——把稳定内容放在最前面，让请求尽量完整复用同一个单元。**
-
-## 参考资料
-
-- DeepSeek Context Caching 指南：https://api-docs.deepseek.com

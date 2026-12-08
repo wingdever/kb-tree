@@ -29,9 +29,3 @@ TTY 原本指电传打字机，Linux 里指终端子系统：内核用 tty 抽�
 ## 边界
 
 终端设备名不稳定的（USB 插拔后 `ttyUSB0` 变 `ttyUSB1`），脚本不能硬编码。`/dev/tty` 在某些无控制终端的环境不可用；CI/容器里没有 TTY，交互程序会失败。伪终端有缓冲区与流控，大量输出可能阻塞；`script`、`tmux`、SSH 都依赖 pty。串口通信还要匹配数据位、停止位、校验与流控，不只是波特率。
-
-## 参考资料
-
-- Linux man-pages, tty：https://man7.org/linux/man-pages/man4/tty.4.html
-- Linux man-pages, pty：https://man7.org/linux/man-pages/man7/pty.7.html
-- Linux 内核 TTY 文档：https://www.kernel.org/doc/html/latest/driver-api/tty.html

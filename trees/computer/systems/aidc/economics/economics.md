@@ -50,8 +50,3 @@ CAPEX 要按“每 MW”和“每机柜”拆，不然不同规模项目无法�
 ## 一句话主线
 
 AIDC 的账要按“MW、机柜、token”三层算；只看采购价，会把电费、折旧与闲置藏起来。
-
-## 参考资料
-
-- IEA Data Centres and Data Transmission Networks（2026）：https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks
-- Uptime Institute Tier Standard（2026）：https://uptimeinstitute.com/tiers

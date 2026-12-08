@@ -42,10 +42,3 @@ BCI 把神经数据、身体自主与设备安全绑在一起：神经数据敏�
 ## 一句话主线
 
 脑机接口是“采集神经信号—解码意图—执行命令—反馈结果”的闭环系统；侵入式与非侵入式在信号质量、风险与便携性之间取舍，当前能力集中在有限意图与状态解码，落地必须同时过技术、临床与伦理三道门。
-
-## 参考资料
-
-- Zhang et al., Brain–computer interfaces: the innovative key to unlocking neurological conditions（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC11392146/
-- Invasive Brain-Computer Interfaces: A Critical Assessment of Current Developments and Future Prospects（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC12671281/
-- Silva et al., The speech neuroprosthesis, Nature Reviews Neuroscience（2024）：https://doi.org/10.1038/s41583-024-00819-9
-- NIH BRAIN Initiative：https://braininitiative.nih.gov/

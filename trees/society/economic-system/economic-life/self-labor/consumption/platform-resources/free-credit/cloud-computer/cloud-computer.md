@@ -86,23 +86,3 @@ token 是边际成本，云机是固定成本：一台实例要占 CPU、内存�
 ## 一句话主线
 
 云机的免费额度几乎不存在，能免费的通常是 token：**先问扣的是调用还是机时，再按真实用量算按量与订阅的交叉点**，别把限时免费当成长期定价。
-
-## 参考资料
-
-- 豆包：专业版权益说明（免费次数与订阅档位）：http://www.shturl.cc/4c4c26a483ffd4dd788f2287cd4bb803
-- 豆包：工作任务功能须知（云电脑模式与产物存放）：https://www.doubao.com/legal/DoubaoAgentModeNotice
-- AutoGLM 订阅与积分规则（月卡、加油包、积分过期）：https://autoglm.zhipuai.cn/pay/product
-- AutoClaw 积分充值服务协议（积分为统一计价凭证）：https://autoglm.aminer.cn/web/md2html/index.html?favicon=autoglm&md=autoclaw_pay_agreement
-- AutoGLM 安卓安装包直链（智谱官网页面内提供的 APK，2026-11 可用）：https://autoglm.aminer.cn/web/deep_research/apk/autoglm.apk
-- AutoGLM 下载页（PC 客户端与浏览器入口，网页端启动云电脑）：https://autoglm.zhipuai.cn/htdocs/download.html
-- 应用宝：AutoGLM 版本与更新记录（安卓分发渠道）：https://sj.qq.com/appdetail/com.zhipu.agent
-- 中国电信 TeleAgent 定价页（免费版、个人标准与高级版）：https://ta.teleai.com.cn/pricing
-- 天翼 AI 更新日志（积分体系、免费积分与错峰折扣）：https://www.teleai.com.cn/doc/YMP2z8La01W7T5qIHEww/vl1kQ5tUwikhl5urqiuD
-- 天翼 AI 网页端手册（限时免费体验期说明）：https://www.teleai.com.cn/doc/IxaFWb5NsmbgdWG3lffl/Yk2rSh2YgON6Y5JHmoDz
-- Grok Bot 定价（各档是否包含云电脑与用量倍数口径）：https://www.gosearch.ai/blog/grok-bot-pricing-and-alternatives/
-- 云电脑平台计价对比（Windows 365 for Agents、Simular box 的按量与月费）：https://www.simular.ai/alternatives/cloud-computers-for-ai-agents
-- 阿里云无影云电脑个人版（免费试用与规格说明）：https://www.aliyun.com/product/wuying/gws/personal_edition
-- 阿里云帮助中心：无影个人版新用户免费试用（1 台 1 个月、40 核时、灵豆扣减规则）：https://help.aliyun.com/zh/edsp/getting-started/free-trial-for-new-users
-- 移动云：云电脑产品页（公众版、政企版与订购入口）：https://ecloud.10086.cn/portal/product/computer
-- 移动云：一键部署 OpenClaw 活动（4C8G 云电脑免费体验一个月、2500 万 tokens）：https://www.hubpd.com/detail/index.html?contentId=2305843009218705024
-- 腾讯云：Computer Use Agent 云手机与云桌面计费：https://cloud.tencent.com/act/pro/cvp

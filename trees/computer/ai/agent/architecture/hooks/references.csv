@@ -1,0 +1,4 @@
+name,url,note
+LangChain Middleware 官方文档,https://docs.langchain.com/oss/python/langchain/middleware,
+LangGraph 持久化与 Checkpointer 文档,https://docs.langchain.com/oss/python/langgraph/persistence,
+Claude Code Hooks 文档（docs.claude.com）,,

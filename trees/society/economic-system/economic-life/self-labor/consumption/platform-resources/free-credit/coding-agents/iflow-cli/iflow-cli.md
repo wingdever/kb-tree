@@ -30,9 +30,3 @@ iFlow CLI 是阿里心流团队的终端 Agent，官方定位“面向个人用�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://cli.iflow.cn/
-- https://platform.iflow.cn/cli/quickstart
-- https://platform.iflow.cn/cli/changelog

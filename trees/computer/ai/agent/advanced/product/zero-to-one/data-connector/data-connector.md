@@ -112,9 +112,3 @@ Agent 的“智能”很容易被看见，Agent 的“接通”却最容易坏�
 ## 一句话主线
 
 **插件负责接通，代码负责转换，字段映射负责对齐；授权最小化、写入幂等、失败可诊断，数据连接才算真正可用。**
-
-## 参考资料
-
-- 知乎原文《从0到1开发一个商用 Agent（智能体），Agent零基础入门到精通》：https://zhuanlan.zhihu.com/p/1944072815566362307
-- 作者 CSDN 镜像：https://blog.csdn.net/m0_67612764/article/details/146060612
-- 飞书多维表格开放接口文档：https://open.feishu.cn/document/server-docs/docs/bitable-v1/bitable-overview

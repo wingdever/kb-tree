@@ -86,9 +86,3 @@ name: "Prompt as a Contract"
 ## 一句话主线
 
 **系统提示写角色、技能、输出格式与限制，用户提示只放变量；结构化输出要字段级对齐下游，并用代码校验兜住模型的不稳定。**
-
-## 参考资料
-
-- 知乎原文《从0到1开发一个商用 Agent（智能体），Agent零基础入门到精通》：https://zhuanlan.zhihu.com/p/1944072815566362307
-- 作者 CSDN 镜像：https://blog.csdn.net/m0_67612764/article/details/146060612
-- 知识树《提示工程》节点：trees/computer/ai/agent/fundamentals/prompt

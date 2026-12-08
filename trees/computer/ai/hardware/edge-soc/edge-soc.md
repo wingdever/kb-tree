@@ -32,9 +32,3 @@ Qualcomm QNN/GenieX、AMD Ryzen AI/ROCm、NVIDIA JetPack/TensorRT、Intel OpenVI
 ## 适合谁
 
 适合端侧 AI、机器人、隐私本地推理、轻量 Agent；不适合大模型训练。
-
-## 参考资料
-
-- https://www.qualcomm.com/snapdragon/laptops-and-tablets/consumer/ai
-- https://www.amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo/ryzen-ai-max-plus-395.html
-- https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/

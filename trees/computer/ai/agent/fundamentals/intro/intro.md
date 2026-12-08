@@ -175,9 +175,3 @@ Anthropic 特别指出两个最有前景的应用方向：
 ## 一句话主线
 
 Agent 不是"更聪明的聊天机器人"，而是**把决策权从代码移交给模型的系统**；判断它值不值得建，只看三件事：路径是否真开放、成败是否可判定、错误代价是否兜得住。
-
-## 参考资料
-
-- Anthropic《Building Effective Agents》：https://www.anthropic.com/research/building-effective-agents
-- ReAct（arXiv:2210.03629）：https://arxiv.org/abs/2210.03629
-- Anthropic《Effective context engineering for AI agents》：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

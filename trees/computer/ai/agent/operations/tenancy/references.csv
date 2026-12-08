@@ -1,0 +1,4 @@
+name,url,note
+PostgreSQL 行级安全（RLS）,https://www.postgresql.org/docs/current/ddl-rowsecurity.html,
+Kubernetes 多租户设计考量,https://kubernetes.io/docs/concepts/security/multi-tenancy/,
+OWASP Authorization Cheat Sheet,https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html,

@@ -41,9 +41,3 @@ name: "Core Architectures and Design Patterns"
 ## 一句话主线
 
 从最简单的 ReAct 循环起步，按任务结构用 Plan-and-Execute / ReWOO 降本、用工作流模式组合，关键处用状态机接管控制流，用 ACI 原则设计工具，用自我修正与树搜索提质；但每加一层复杂度，都要有评测证明它挡掉了具体的失败。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（2024-12-19；五种工作流模式与自主 Agent 的原始划分）：https://www.anthropic.com/engineering/building-effective-agents
-- ReAct 论文（arXiv:2210.03629）：https://arxiv.org/abs/2210.03629
-- Tree of Thoughts 论文（arXiv:2305.10601）：https://arxiv.org/abs/2305.10601

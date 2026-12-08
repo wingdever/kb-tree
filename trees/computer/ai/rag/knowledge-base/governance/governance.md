@@ -87,9 +87,3 @@ name: "Knowledge Base Governance"
 > 判断：治理强度要与知识库的规模、风险和使用面匹配。小库用清单和固定复查节奏即可；一旦涉及权限、隐私、对外发布或多团队写入，就必须有 owner、分级和审计。
 
 治理的目标不是让流程变重，而是让“谁负责、凭什么信、什么时候退”这三个问题随时有答案。
-
-## 参考资料
-
-- ISO 30401 Knowledge management systems：https://www.iso.org/standard/68683.html
-- W3C Data on the Web Best Practices：https://www.w3.org/TR/dwbp/
-- NIST Privacy Framework：https://www.nist.gov/privacy-framework

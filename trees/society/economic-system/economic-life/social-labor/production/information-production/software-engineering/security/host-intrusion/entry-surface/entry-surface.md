@@ -38,7 +38,3 @@ name: "SSH Authentication Exposure"
 - **审计登录后的动作**：保留 sudo 与关键命令记录，单纯记录"谁登录了"无法回答"登录后做了什么"。
 - **变更留痕**：改配置前备份、改后验证生效并记录时间与原因；配置漂移是这类入口最常见的复发原因。
 - **定期复扫**：每月确认一次公网暴露端口清单与预期一致，新增端口要能解释来源。
-
-## 参考资料
-
-- OpenSSH sshd_config 手册：https://man.openbsd.org/sshd_config

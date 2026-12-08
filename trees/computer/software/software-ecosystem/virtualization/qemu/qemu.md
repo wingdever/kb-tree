@@ -25,9 +25,3 @@ QEMU 提供 IDE、SATA、virtio-blk、virtio-scsi、NVMe 等存储控制器；�
 ## 边界
 
 QEMU 不是“装个系统就完事”：CPU 模型、机器类型、固件（BIOS/UEFI）、设备顺序、时钟与迁移兼容性都要匹配。TCG 下性能与指令语义可能有差异；KVM 需要宿主支持与权限。快照不是备份，后端链损坏会丢数据；生产迁移要验证 CPU 特性与设备兼容。
-
-## 参考资料
-
-- QEMU 官方文档：https://www.qemu.org/docs/master/
-- QEMU 系统模拟：https://www.qemu.org/docs/master/system/
-- QEMU 磁盘镜像：https://www.qemu.org/docs/master/system/images.html

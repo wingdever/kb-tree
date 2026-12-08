@@ -28,9 +28,3 @@ AI 模型框架是把张量计算、自动微分、网络层、优化器、数�
 ## 边界
 
 框架不保证模型正确：数据泄漏、标签错误、过拟合、数值不稳定仍要自己查。自动微分有显存与计算开销；混合精度可能溢出。导出到推理引擎时，动态控制流、自定义算子与后处理常不兼容。版本升级可能改变默认行为与 API，训练复现要锁版本与随机种子。
-
-## 参考资料
-
-- PyTorch 官方文档：https://pytorch.org/docs/stable/index.html
-- TensorFlow 官方文档：https://www.tensorflow.org/guide
-- ONNX 官方文档：https://onnx.ai/onnx/

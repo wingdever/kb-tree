@@ -33,7 +33,3 @@ Anthropic Messages 格式也支持 `stream: true`，但事件名是 `message_sta
 ## 一句话主线
 
 **Chat Completions 的增量在 `choices[].delta`，以 `data: [DONE]` 结束，用量只在末块给一次；Anthropic 格式用另一套事件名且没有 `[DONE]`。**
-
-## 参考资料
-
-- DeepSeek Chat Completions API Reference：https://api-docs.deepseek.com

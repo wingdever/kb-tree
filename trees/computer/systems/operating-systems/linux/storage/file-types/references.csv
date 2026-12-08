@@ -1,0 +1,5 @@
+name,url,note
+"Linux man-pages, file",https://man7.org/linux/man-pages/man1/file.1.html,
+"Linux man-pages, inode",https://man7.org/linux/man-pages/man7/inode.7.html,
+"Linux man-pages, ELF",https://man7.org/linux/man-pages/man5/elf.5.html,
+Linux 内核文件系统,https://www.kernel.org/doc/html/latest/filesystems/,

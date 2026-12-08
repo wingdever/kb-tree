@@ -54,10 +54,3 @@ name: "Economic System"
 常用指标包括 GDP、国民收入、就业、消费、投资、通胀与国际收支。GDP统计市场产出，不统计无酬家务、生态损耗与分配公平；它适合总量比较，不适合直接当福利指标。消费统计要区分居民消费、政府消费与中间投入，避免重复计算。
 
 经济分析要交代口径、时间与边界。局部均衡结论不能直接推到一般均衡；短期刺激与长期结构问题不能用同一套工具。经济不能替社会做价值选择，只能说明不同选择的代价、受益者与风险。
-
-## 参考资料
-
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC
-- ILO, Decent Work：https://www.ilo.org/topics/decent-work
-- World Bank, Data：https://databank.worldbank.org/

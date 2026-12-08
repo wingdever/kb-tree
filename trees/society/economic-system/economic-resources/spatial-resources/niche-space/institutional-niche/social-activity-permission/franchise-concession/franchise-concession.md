@@ -38,10 +38,3 @@ name: "Franchise and Concession Rights"
 评估特许经营权要看期限、区域范围、排他强度、费率、投资义务、覆盖率、续约条件、移交安排与补偿规则。商业特许还要看加盟费、权利金、区域保护、供应链绑定与终止条件。
 
 特许经营权不等于普通许可，也不等于所有权。它是在期限内使用、经营或授权的位置；期限结束、条件违反或公共利益需要时，权利可能被收回。把特许当成永久产权，会低估监管与再谈判风险。
-
-## 参考资料
-
-- World Bank, Public-Private Partnerships：https://ppp.worldbank.org/
-- OECD, Regulatory Policy：https://www.oecd.org/gov/regulatory-policy/
-- International Franchise Association：https://www.franchise.org/
-- UNCITRAL, Public Procurement：https://uncitral.un.org/en/texts/procurement

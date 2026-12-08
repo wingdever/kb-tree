@@ -32,8 +32,3 @@ Lead 负责用户对话与分工提案；队友有独立循环，在 WORK 与 ID
 ## 一句话
 
 团队运行时把分工、消息、任务认领和目录隔离变成协议。
-
-## 参考资料
-
-- 课程 README（第 13 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s13_agent_teams/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s13_agent_teams/code.py

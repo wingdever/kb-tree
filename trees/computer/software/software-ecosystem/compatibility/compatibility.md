@@ -20,8 +20,3 @@ name: "Compatibility Layers"
 ## 边界
 
 兼容层能覆盖“应用可见的接口”，覆盖不了内核驱动、反作弊、硬件直通与未文档化的行为。翻译层越厚，性能开销与语义偏差越大；依赖特定内核模块、注册表深层结构或专有运行时的应用，成功率会明显下降。
-
-## 参考资料
-
-- WineHQ Wiki：https://wiki.winehq.org/
-- Wine 官方项目：https://www.winehq.org/

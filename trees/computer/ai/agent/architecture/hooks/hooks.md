@@ -103,9 +103,3 @@ Middleware 不是独立运行时——hooks 在 `create_agent` 返回的编译�
 ## 一句话主线
 
 Hooks 存在的理由只有一个：**有些规则必须每次执行、且不能交给模型自觉**；把它们写在循环的关键位置，护栏才从"请求"变成"事实"。
-
-## 参考资料
-
-- LangChain Middleware 官方文档：https://docs.langchain.com/oss/python/langchain/middleware
-- LangGraph 持久化与 Checkpointer 文档：https://docs.langchain.com/oss/python/langgraph/persistence
-- Claude Code Hooks 文档（docs.claude.com）

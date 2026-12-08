@@ -29,8 +29,3 @@ MQTT 是基于主题的轻量发布/订阅协议，最初为低带宽、不稳�
 - 主题层级设计混乱，订阅通配符过宽导致消息风暴。
 - 把所有消息设为最高 QoS，带宽与确认开销失控。
 - 把设备侧的不可靠网络假设照搬到数据中心内部。
-
-## 参考资料
-
-- MQTT 规范：https://mqtt.org/
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

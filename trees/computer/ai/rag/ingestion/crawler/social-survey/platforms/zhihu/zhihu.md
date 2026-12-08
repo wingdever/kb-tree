@@ -44,8 +44,3 @@ name: "Zhihu Long-form Collection"
 ## 一句话主线
 
 知乎采集先展开搜索页的全文，再按回答 ID 去重；正文缺失时用授权会话调详情接口补全；字段上区分回答、文章与视频，质量上重点防截断和作者/时间缺失。
-
-## 参考资料
-
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）
-- Chrome DevTools Protocol 官方文档：https://chromedevtools.github.io/devtools-protocol/

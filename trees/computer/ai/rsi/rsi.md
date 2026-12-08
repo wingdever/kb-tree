@@ -77,12 +77,3 @@ name: "Recursive Self-Improvement"
 ## 一句话主线
 
 RSI 是“改进能力本身也在改进”的复利循环，不是某个产品；它会让静态能力壁垒变薄，但不会让生态壁垒归零——壁垒只是从“谁更聪明”转向“谁掌握分发、数据、工作流、信任与算力”。
-
-## 参考资料
-
-- I.J. Good, Speculations Concerning the First Ultraintelligent Machine（1965）：https://philpapers.org/archive/GOOSCT.pdf
-- LessWrong: Recursive Self-Improvement 标签：https://www.lesswrong.com/tag/recursive-self-improvement
-- AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms：https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
-- Voyager: An Open-Ended Embodied Agent with LLMs：https://voyager.minedojo.org/
-- STOP: Self-Taught Optimizer：https://arxiv.org/abs/2310.02304
-- Self-Rewarding Language Models：https://arxiv.org/abs/2401.10020

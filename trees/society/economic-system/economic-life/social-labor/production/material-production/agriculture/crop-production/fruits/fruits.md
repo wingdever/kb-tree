@@ -66,11 +66,3 @@ name: "Fruit Crops"
 ## 一句话主线
 
 水果种植是多年生系统：建园时把气候、砧木、品种与授粉配好，成年后用水肥、修剪与疏果维持树势与果实的平衡，再按成熟度而不是外观采收。
-
-## 参考资料
-
-- UC IPM, Cultural Tips for Growing Apple：https://ipm.ucanr.edu/home-and-landscape/cultural-tips-for-growing-apple/
-- Oklahoma State University Extension, Growing Apples in the Home Garden：https://extension.okstate.edu/fact-sheets/growing-apples-in-the-home-garden
-- Penn State Extension, Home Orchards: Why is There No Fruit on My Tree?：https://extension.psu.edu/home-orchards-why-is-there-no-fruit-on-my-tree
-- Mississippi State University Extension, Fruit and Nut Review: Citrus：https://extension.msstate.edu/publications/fruit-and-nut-review-citrus?page=2
-- UC Master Gardeners, Growing Great Citrus：https://mgsantaclara.ucanr.edu/garden-help/fruits-nuts/citrus/growing-great-citrus/

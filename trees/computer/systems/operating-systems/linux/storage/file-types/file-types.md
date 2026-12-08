@@ -32,10 +32,3 @@ inode 存元数据（权限、所有者、大小、时间、数据块位置）�
 ## 边界
 
 文件类型不是安全边界：可执行权限、`setuid`、符号链接与挂载点都能被滥用。`file` 只看魔数，可能误判；扩展名可任意改。硬链接不能跨文件系统；符号链接可以指向不存在目标（悬空链接）。FIFO 与 socket 的阻塞/权限问题会让脚本挂起，超时要自己设。
-
-## 参考资料
-
-- Linux man-pages, file：https://man7.org/linux/man-pages/man1/file.1.html
-- Linux man-pages, inode：https://man7.org/linux/man-pages/man7/inode.7.html
-- Linux man-pages, ELF：https://man7.org/linux/man-pages/man5/elf.5.html
-- Linux 内核文件系统：https://www.kernel.org/doc/html/latest/filesystems/

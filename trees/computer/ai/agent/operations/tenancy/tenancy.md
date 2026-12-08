@@ -61,9 +61,3 @@ name: "Multi-Tenancy"
 ## 什么时候需要
 
 需要：一个部署服务多个互不信任的客户；或同一企业内部多个部门之间有数据边界。单租户自建部署、内部小团队共用一套凭证的场景，做好权限即可，不必引入完整租户体系。
-
-## 参考资料
-
-- PostgreSQL 行级安全（RLS）：https://www.postgresql.org/docs/current/ddl-rowsecurity.html
-- Kubernetes 多租户设计考量：https://kubernetes.io/docs/concepts/security/multi-tenancy/
-- OWASP Authorization Cheat Sheet：https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

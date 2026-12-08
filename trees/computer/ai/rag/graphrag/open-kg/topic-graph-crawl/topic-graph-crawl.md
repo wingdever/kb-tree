@@ -106,10 +106,3 @@ name: "Topic Graph Crawl"
 ## 一句话主线
 
 用开放知识图谱把主题展开成“锚点实体 → 关系邻居 → 候选实体”，再用实体到来源的映射生成带路径、字段、预算与停止条件的抓取计划；图谱解决“抓什么”，来源映射解决“去哪抓”，质量门禁解决“抓到哪停”。
-
-## 参考资料
-
-- Wikidata 数据访问（SPARQL、实体 URL 与 dump）：https://www.wikidata.org/wiki/Wikidata:Data_access
-- OpenAlex 官方文档（实体 ID、API 与快照）：https://docs.openalex.org/
-- DBpedia 官方文档（SPARQL 与数据集）：https://www.dbpedia.org/
-- Scrapy 2.x 官方文档（把计划落成 Spider 与 Pipeline）：https://docs.scrapy.org/en/latest/topics/architecture.html

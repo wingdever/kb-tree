@@ -106,41 +106,48 @@ def check_front(root, mds):
             err(p, f"name 含非英文字符: {fields['name']}")
 
 
-NO_SOURCE_PAGES = set()
 
-
-def load_no_source_pages():
-    """读取「确认无外部来源」清单，避免对着纯经验页反复报警。"""
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "references", "no-source-pages.json")
-    if not os.path.exists(here):
-        return set()
-    try:
-        return {str(x) for x in json.load(open(here, encoding="utf-8")).get("pages", [])}
-    except Exception:
-        return set()
-
-
-def check_sources(root, mds):
+def check_references(root, mds):
+    """每个节点目录的 references.csv 是唯一的来源索引；正文不再保留参考资料小节。"""
     for p in mds:
         text = read(p)
         if re.search(r"迁移自|原笔记|补抓|源于原笔记|另一来源", text):
             for i, ln in enumerate(text.splitlines(), 1):
                 if re.search(r"迁移自|原笔记|补抓|源于原笔记|另一来源", ln):
                     err(p, "出现操作痕迹/含糊来源", i)
-        body = body_of(text)
-        secs = sections(body)
-        if "参考资料" not in secs:
-            if os.path.relpath(p, root) not in NO_SOURCE_PAGES:
-                warn(p, "无「## 参考资料」小节（确认确实无外部来源）")
-        else:
-            last = [s for s in secs if not s.startswith(" ")]
-            tail = body.rsplit("## 参考资料", 1)[0]
-            after = body.split("## 参考资料", 1)[1]
-            if re.search(r"^#{1,2}\s+\S", after, re.M):
-                warn(p, "「参考资料」不是最后一节")
-            if re.match(r"^\s*\n?#{1,2}\s", tail.splitlines()[-1] if tail.splitlines() else ""):
-                pass
+        if re.search(r"^## 参考资料\s*$", text, re.M):
+            err(p, "正文仍保留「## 参考资料」；来源索引应写入同目录 references.csv")
 
+        fp = os.path.join(os.path.dirname(p), "references.csv")
+        if not os.path.exists(fp):
+            err(fp, "缺 references.csv")
+            continue
+        seen = set()
+        with open(fp, encoding="utf-8", newline="") as f:
+            reader = csv.reader(f)
+            header = next(reader, None)
+            if not header:
+                err(fp, "空文件，缺表头 name,url,note")
+                continue
+            header[0] = header[0].lstrip("\ufeff")
+            if [x.strip() for x in header] != ["name", "url", "note"]:
+                err(fp, f"表头应为 name,url,note，实际为 {header}")
+            for lineno, row in enumerate(reader, 2):
+                if not row or all(not x.strip() for x in row):
+                    continue
+                if len(row) != 3:
+                    err(fp, f"应为 3 列，实际 {len(row)} 列", lineno)
+                    continue
+                name, url, _note = (x.strip() for x in row)
+                if not name:
+                    err(fp, "name 不能为空", lineno)
+                    continue
+                if url and not re.match(r"^https?://", url):
+                    err(fp, f"url 必须是 http(s) 链接或留空: {url}", lineno)
+                key = (name, url)
+                if key in seen:
+                    err(fp, f"重复来源: {name}", lineno)
+                seen.add(key)
 
 def check_cross_refs(root, mds):
     for p in mds:
@@ -517,11 +524,10 @@ def main():
     mds = sorted(glob.glob(os.path.join(root, "**", "*.md"), recursive=True))
     mds = [p for p in mds if "/skills/" not in p]
     REGISTRY.update(load_registry())
-    NO_SOURCE_PAGES.update(load_no_source_pages())
 
     check_structure(root)
     check_front(root, mds)
-    check_sources(root, mds)
+    check_references(root, mds)
     check_cross_refs(root, mds)
     check_node_mentions(mds)
     check_numbers(mds, root)

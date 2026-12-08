@@ -107,9 +107,3 @@ description: Helps with PDFs.
 ## 一句话主线
 
 技能的本质是**把"怎么做"从提示词里搬进一个可发现、可版本化、按需加载的包里**；它的收益来自可复用与省上下文，代价是必须把触发条件和边界写清楚。
-
-## 参考资料
-
-- Agent Skills 官方规范：agentskills.io —— 对目录结构、字段定义与描述写法最权威。
-- Microsoft Learn — Agent Skills：详细说明"渐进式披露"等核心设计模式。
-

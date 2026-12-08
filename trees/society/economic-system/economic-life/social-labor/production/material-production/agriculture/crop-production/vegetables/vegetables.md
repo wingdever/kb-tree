@@ -71,11 +71,3 @@ name: "Vegetable Crops"
 ## 一句话主线
 
 蔬菜种植是短周期、多茬口的系统工程：按科属轮作、把苗育壮、把水肥节奏与采收窗口对齐，再用设施与植株管理把品质做稳。
-
-## 参考资料
-
-- NC State Extension, Vegetable Gardening: A Beginner's Guide：https://content.ces.ncsu.edu/home-vegetable-gardening-a-quick-reference-guide
-- UGA Extension, Disease Management in the Home Vegetable Garden：https://fieldreport.caes.uga.edu/publications/c862/disease-management-in-the-home-vegetable-garden/
-- Oregon State Extension, Vegetable Gardening in Oregon：https://extension.oregonstate.edu/pub/ec-871-0
-- NC State Extension, Using Plastic Mulches and Drip Irrigation for Vegetables：https://content.ces.ncsu.edu/using-plastic-mulches-and-drip-irrigation-for-vegetables
-- UConn IPM, Pollination of Greenhouse Tomatoes：https://ipm.cahnr.uconn.edu/pollination-of-greenhouse-tomatoes/

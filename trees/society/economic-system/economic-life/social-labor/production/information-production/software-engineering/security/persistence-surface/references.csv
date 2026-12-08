@@ -1,0 +1,4 @@
+name,url,note
+systemd 单元与搜索路径,https://www.freedesktop.org/software/systemd/man/systemd.unit.html,
+MITRE ATT&CK T1543.002（Systemd Service）,https://attack.mitre.org/techniques/T1543/002/,
+MITRE ATT&CK T1037（Boot or Logon Initialization Scripts）,https://attack.mitre.org/techniques/T1037/,

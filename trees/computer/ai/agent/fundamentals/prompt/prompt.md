@@ -131,13 +131,3 @@ few-shot 的收益几乎全来自"例子选得对不对"，与数量关系不大
 ## 一句话主线
 
 提示词不是"把话说清楚"，而是**把不确定性收进可验证的形状**：能交给代码判的交给代码，剩下必须由语言表达的，才写成规则、示例与结构化契约。
-
-## 参考资料
-
-- Prompt Engineering Guide：https://www.promptingguide.ai
-- Wei et al.《Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》（2022）：https://arxiv.org/abs/2201.11903
-- Wang et al.《Self-Consistency Improves Chain of Thought Reasoning in Language Models》（2022）：https://arxiv.org/abs/2203.11171
-- Liu et al.《Lost in the Middle: How Language Models Use Long Contexts》（2023）：https://arxiv.org/abs/2307.03172
-- Anthropic《Prompt Engineering Overview》：https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
-- Anthropic《Prompt caching》：https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- OpenAI 文档《Structured outputs》

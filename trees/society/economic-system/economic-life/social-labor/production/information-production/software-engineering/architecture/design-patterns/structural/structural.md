@@ -53,8 +53,3 @@ name: "Structural Patterns"
 ## 一句话主线
 
 结构型模式通过组合调整接口、能力与访问：适配器翻译接口，桥接拆双维度，组合建树，装饰器叠能力，外观收入口，享元省内存，代理控访问；每加一层包装都要问“它解决的是结构问题，还是只在掩盖设计问题”。
-
-## 参考资料
-
-- Refactoring.Guru, Structural Patterns：https://refactoring.guru/design-patterns/structural-patterns
-- Erich Gamma et al., Design Patterns（Addison-Wesley，1994）

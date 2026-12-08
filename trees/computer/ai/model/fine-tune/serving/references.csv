@@ -1,0 +1,5 @@
+name,url,note
+vLLM 文档（2026）,https://docs.vllm.ai/,
+Hugging Face PEFT 文档（2026）,https://huggingface.co/docs/peft,
+GPTQ（arXiv:2210.17323）,https://arxiv.org/abs/2210.17323,
+AWQ（arXiv:2306.00978）,https://arxiv.org/abs/2306.00978,

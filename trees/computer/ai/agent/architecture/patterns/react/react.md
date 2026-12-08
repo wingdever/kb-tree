@@ -92,9 +92,3 @@ ReAct 是默认，但不是普适：
 ## 一句话主线
 
 ReAct 的可靠性来自**每一步都被外部事实纠偏一次**，代价是每步都要重付上下文；它的所有变体，本质上都是在"少付一点"和"多纠一次"之间重新分配预算。
-
-## 参考资料
-
-- ReAct: Synergizing Reasoning and Acting in Language Models（arXiv:2210.03629）：https://arxiv.org/abs/2210.03629
-- Anthropic 工程博客《Building effective agents》：https://www.anthropic.com/engineering/building-effective-agents
-- OpenAI Agents SDK 文档（工具调用与循环）：https://openai.github.io/openai-agents-python/

@@ -36,8 +36,3 @@ name: "Electrical and Thermal Conductivity"
 ## 一句话主线
 
 **先问谁在运载电荷或热量，再问什么在散射它；电与热相关，但不能互相代替。**
-
-## 参考资料
-
-- NIST, Materials Science and Engineering Division：https://www.nist.gov/mml/materials-science-and-engineering-division
-- OpenStax, Chemistry 2e：https://openstax.org/details/books/chemistry-2e

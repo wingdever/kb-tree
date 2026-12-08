@@ -22,8 +22,3 @@ Linux 严格说是内核，不是一套完整操作系统。发行版把内核�
 ## 边界
 
 内核版本不等于发行版版本，发行版版本也不等于某个软件版本。容器共享宿主内核，所以“容器里是 Ubuntu”不代表它有独立内核；内核参数、驱动与安全模块仍由宿主决定。把发行版包管理器的行为当成内核行为，是排障时常见的混淆。
-
-## 参考资料
-
-- Linux 内核文档：https://www.kernel.org/doc/html/latest/
-- Linux man-pages：https://man7.org/linux/man-pages/

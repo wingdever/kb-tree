@@ -26,9 +26,3 @@ AI 专家系统是把领域知识显式表示成规则、框架、本体或案�
 ## 边界
 
 专家系统依赖知识获取：规则漏了、冲突了、过时了，系统就给错答案。它不擅长感知、自然语言与开放世界；规则爆炸后维护成本高。与机器学习相比，它可解释但覆盖窄；混合系统常用 ML 做感知/打分，规则做约束与解释。安全关键领域要有保守兜底，不能只信置信度。
-
-## 参考资料
-
-- Stanford CS221, Expert Systems：https://stanford.edu/~cpiech/cs221/
-- Protégé 本体编辑器：https://protege.stanford.edu/
-- W3C OWL：https://www.w3.org/OWL/

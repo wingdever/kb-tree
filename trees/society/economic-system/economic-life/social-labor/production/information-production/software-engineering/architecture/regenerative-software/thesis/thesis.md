@@ -59,9 +59,3 @@ name: "System as the Asset"
 ## 一句话主线
 
 代码越便宜，系统身份越不能藏在代码里；把行为、接口、数据和不变量外部化成可验证的约束，删除与重建才会从冒险变成保守选择。
-
-## 参考资料
-
-- Chad Fowler, Regenerative Software（2025-12-21）：https://chadfowler.com/regenerative-software/3majnyfydzs2y/
-- Chad Fowler, The System Is the Asset（2026-01-05）：https://chadfowler.com/regenerative-software/3mbp5ukeuzs22/
-- Chad Fowler, The Deletion Test（2026-01-24）：https://chadfowler.com/regenerative-software/3md5ftetaes2e/

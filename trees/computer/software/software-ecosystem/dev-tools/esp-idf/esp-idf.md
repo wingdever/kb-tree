@@ -26,9 +26,3 @@ GPIO、I2C、SPI、UART、ADC、PWM、RMT、I2S 由驱动层封装；Wi-Fi 支�
 ## 边界
 
 ESP32 资源有限：RAM、Flash、CPU 与功耗都紧；大缓冲、浮点运算、TLS 握手要算预算。Wi-Fi 与蓝牙共存会争射频时间；深睡唤醒源与 GPIO 保持要按芯片型号查。OTA 要防回滚、签名与分区空间；直接覆盖运行中的 app 分区会变砖。
-
-## 参考资料
-
-- ESP-IDF 官方文档：https://docs.espressif.com/projects/esp-idf/en/latest/
-- ESP-IDF 构建系统：https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/build-system.html
-- ESP-IDF 分区表：https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/partition-tables.html

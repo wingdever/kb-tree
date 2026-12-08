@@ -51,9 +51,3 @@ name: "Speech Transcription"
 ## 一句话主线
 
 语音转录按“抽音频→检查→选模型→分片→转录→抽检”执行；语言、模型与分片决定质量，机器转录要标注来源并保留时间戳，静音段与专有名词是重点抽检对象。
-
-## 参考资料
-
-- faster-whisper 官方仓库：https://github.com/SYSTRAN/faster-whisper
-- ffmpeg 官方文档：https://ffmpeg.org/documentation.html
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

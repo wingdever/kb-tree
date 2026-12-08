@@ -49,9 +49,3 @@ name: "StepFun"
 ## 一句话主线
 
 阶跃星辰是"模型供应商"而不是"流量入口"：**C 端看跃问，收入看终端客户，风险看车载与授权条款**。
-
-## 参考资料
-
-- 新浪财经：六小虎与 DeepSeek 千亿估值竞赛（阶跃星辰融资与终端产业链资本）：https://finance.sina.com.cn/wm/2026-05-13/doc-inhxuncf4402811.shtml
-- 阶跃星辰官网（产品与开放平台入口）：https://www.stepfun.com
-- 上海阶跃星辰智能科技有限公司工商信息（国家企业信用信息公示系统）：https://www.gsxt.gov.cn

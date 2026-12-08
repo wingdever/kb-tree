@@ -37,8 +37,3 @@ name: "Confidence Interval"
 ## 一句话主线
 
 **区间说的是“这套抽样程序有多可靠”，不是“这个参数有多少概率在这里”。**
-
-## 参考资料
-
-- OpenStax, Introductory Statistics 2e：https://openstax.org/details/books/introductory-statistics-2e
-- NIST/SEMATECH, e-Handbook of Statistical Methods：https://www.itl.nist.gov/div898/handbook/

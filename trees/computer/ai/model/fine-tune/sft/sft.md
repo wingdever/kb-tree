@@ -43,8 +43,3 @@ SFT 用“输入 → 期望输出”的样本，把基座模型拉到任务格�
 ## 一句话主线
 
 SFT 教的是“怎么答”，不是“知道什么”；格式、掩码与终止符错一个，训练就会安静地失败。
-
-## 参考资料
-
-- Training language models to follow instructions with human feedback（InstructGPT，arXiv:2203.02155）：https://arxiv.org/abs/2203.02155
-- Hugging Face TRL 文档（2026）：https://huggingface.co/docs/trl

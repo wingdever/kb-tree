@@ -34,8 +34,3 @@ name: "Fine-Tuning"
 ## 一句话主线
 
 微调是一条工程链：数据、参数范围、训练目标、评估、部署与治理；PEFT 只是其中一种参数策略。
-
-## 参考资料
-
-- LoRA: Low-Rank Adaptation of Large Language Models（arXiv:2106.09685）：https://arxiv.org/abs/2106.09685
-- Training language models to follow instructions with human feedback（InstructGPT，arXiv:2203.02155）：https://arxiv.org/abs/2203.02155

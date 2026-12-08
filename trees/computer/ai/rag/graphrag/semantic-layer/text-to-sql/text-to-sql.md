@@ -92,8 +92,3 @@ Agentic 循环优于一次性翻译：schema 探索 → 对活库执行 → 从�
 - **LangChain / MAC-SQL / MCP DB 工具**：工具箱抽象、多 Agent 协作、直连数据库的 MCP server（Google MCP Toolbox for Databases 等）。
 
 Vanna 2.0 适合嵌入式开发工具，Wren AI 适合受治理企业 BI——解决不同问题，不是同一定价档。
-
-## 参考资料
-
-- BIRD Benchmark：https://bird-bench.github.io/
-- Spider Benchmark：https://yale-lily.github.io/spider

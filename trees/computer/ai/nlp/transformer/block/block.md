@@ -82,9 +82,3 @@ class Block(nn.Module):
 | 偏置项 | 有 | 无 |
 
 骨架自 2017 未变，改进集中在这些替换。
-
-## 参考资料
-
-- Attention Is All You Need（Vaswani et al., 2017）：https://arxiv.org/abs/1706.03762
-- On Layer Normalization in the Transformer Architecture：https://arxiv.org/abs/2002.04745
-- Root Mean Square Layer Normalization：https://arxiv.org/abs/1910.07467

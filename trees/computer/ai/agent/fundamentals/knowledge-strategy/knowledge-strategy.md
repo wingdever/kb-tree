@@ -137,9 +137,3 @@ name: "Knowledge and Memory Strategies"
 ## 一句话主线
 
 **先问信息放在哪里、归谁维护，再按时效、可溯源、一致性、更新成本与治理成本取舍；方案通常叠加而非互斥，选完还要用评估与治理信号验证它没有悄悄过期。**
-
-## 参考资料
-
-- RAG 原始论文（Lewis et al., 2020）：https://arxiv.org/abs/2005.11401
-- Self-RAG（arXiv:2310.11511）：https://arxiv.org/abs/2310.11511
-- Anthropic《Effective context engineering for AI agents》：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

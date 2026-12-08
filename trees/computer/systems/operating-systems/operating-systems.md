@@ -23,7 +23,3 @@ name: "Operating Systems"
 ## 边界
 
 操作系统提供机制，不替应用决定策略。它可以让多个进程隔离，但不能自动保证业务幂等；它可以提供文件锁，但不能替应用设计事务边界；它可以限制资源，但不能判断一个请求是否恶意。内核稳定不等于应用正确。
-
-## 参考资料
-
-- Operating Systems: Three Easy Pieces：https://pages.cs.wisc.edu/~remzi/OSTEP/

@@ -45,8 +45,3 @@ name: "Vector DB Cost and Operations"
 - 重索引频率与回填开销
 
 > 若 Provider 无法在你的预期规模给出清晰成本，视作风险。
-
-## 参考资料
-
-- pgvector：https://github.com/pgvector/pgvector
-- Milvus 文档：https://milvus.io/docs

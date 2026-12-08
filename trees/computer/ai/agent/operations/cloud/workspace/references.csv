@@ -1,0 +1,4 @@
+name,url,note
+Docker 镜像与 digest（固定版本的做法）,https://docs.docker.com,
+Kubernetes 存储与资源配额概念,https://kubernetes.io/docs,
+XFS 项目配额（按目录限制磁盘用量）,https://docs.kernel.org/filesystems/xfs/,

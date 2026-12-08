@@ -33,8 +33,3 @@ name: "Legal System"
 ## 一句话主线
 
 **先问“谁的规则、什么位阶、哪个法院”，再问“条文怎么写”。**
-
-## 参考资料
-
-- Cornell Law School, Legal Information Institute, Wex：https://www.law.cornell.edu/wex/legal_systems
-- WIPO, What is Intellectual Property?：https://www.wipo.int/about-ip/en/

@@ -97,8 +97,3 @@ GraphRAG 的落地路径：**LLM 抽取实体关系 → 实体消歧 → 写入�
 - 不是每条边都要亚秒新鲜度——按 SLA 匹配架构，别浪费成本。
 
 一个生产知识库常同时跑四种：OLTP 在 PostgreSQL、分析在数仓、相似在 Qdrant/Pinecone、关系在 Neo4j/GraphDB，在 API 层联邦。
-
-## 参考资料
-
-- Neo4j 文档：https://neo4j.com/docs/
-- Cypher 手册：https://neo4j.com/docs/cypher-manual/

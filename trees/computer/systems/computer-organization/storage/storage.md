@@ -25,7 +25,3 @@ name: "Storage Hierarchy"
 ## 边界
 
 层级解决平均访问成本，不解决单次尾延迟。缓存会引入一致性与替换策略问题；持久存储会引入写放大、磨损、掉电一致性与寿命问题；分布式存储还会引入网络分区与复制成本。把“平均快”当成“每次都快”，是容量规划中最常见的误判。
-
-## 参考资料
-
-- Operating Systems: Three Easy Pieces：https://pages.cs.wisc.edu/~remzi/OSTEP/

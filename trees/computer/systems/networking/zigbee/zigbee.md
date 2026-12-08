@@ -33,7 +33,3 @@ Zigbee 3.0 使用 AES-128 的 CCM* 模式做链路层安全，入网、密钥分
 - 2.4 GHz 与 Wi-Fi 共享频段，信道规划与共存策略直接影响丢包与重传。
 - 终端设备休眠越深，下行延迟越大；要低延迟就得牺牲电池寿命。
 - mesh 不是无限扩展：跳数增加会抬高延迟与占用，路由表与广播风暴要有上限。
-
-## 参考资料
-
-- Connectivity Standards Alliance, Zigbee：https://csa-iot.org/all-solutions/zigbee/

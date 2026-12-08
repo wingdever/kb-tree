@@ -30,8 +30,3 @@ Free/Go 额度小且不公开；Codex Cloud 不可用；模型可用性随套餐
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
-- https://openai.com/codex/

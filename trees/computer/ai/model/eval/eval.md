@@ -113,11 +113,3 @@ MMMU / MMMU-Pro（大学学科 MCQ）、MathVista、ChartQA、DocVQA、VideoMME�
 - 供应链采购
 
 这 16 项是招聘方的业务覆盖口径，不是官方行业分类；边界互有重叠，实际建集时还要按客户、数据源与任务类型再细分。领域名只说明“出题选哪个行业”，不说明该行业需要哪些模型能力；能力维度仍按本页前面的矩阵切。
-
-## 参考资料
-
-- MMLU: Measuring Massive Multitask Language Understanding：https://arxiv.org/abs/2009.03300
-- HELM: Holistic Evaluation of Language Models：https://arxiv.org/abs/2211.09110
-- GPQA: A Graduate-Level Google-Proof Q&A Benchmark：https://arxiv.org/abs/2311.12022
-- HumanEval: Evaluating Large Language Models Trained on Code：https://arxiv.org/abs/2107.03374
-- 大模型评测岗位招聘说明（2026-12，招聘方未署名）：无公开链接

@@ -33,10 +33,3 @@ Linux Shell 网络排查按层进行：先看接口与地址，再看路由，�
 ## 边界
 
 `curl` 成功只证明这一条路径与这一次请求成功，不证明服务全局健康；`ss` 看到 LISTEN 不代表应用能处理请求。容器网络要看命名空间、veth、网桥与 NAT 规则，宿主机上的 `ss` 可能看不到容器内进程。抓包会看到明文与敏感信息，不能长期无授权保存。
-
-## 参考资料
-
-- Linux man-pages, ip：https://man7.org/linux/man-pages/man8/ip.8.html
-- Linux man-pages, ss：https://man7.org/linux/man-pages/man8/ss.8.html
-- curl 官方文档：https://curl.se/docs/
-- tcpdump 官方文档：https://www.tcpdump.org/manpages/tcpdump.1.html

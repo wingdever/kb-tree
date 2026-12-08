@@ -100,11 +100,3 @@ name: "Evaluation Simulation"
 - 从不校准模拟器，指标连续上涨，上线后体验不变。
 
 > 判断：模拟器也是被测系统的一部分。先花力气证明它「够难但不作弊」，再拿它的结论做决策。
-
-## 参考资料
-
-- τ-bench：工具—Agent—用户交互的多轮评测基准：https://arxiv.org/abs/2406.12045
-- WebArena：真实网页环境下的 Agent 评测：https://arxiv.org/abs/2307.13854
-- OSWorld：真实桌面环境下的 Agent 评测：https://arxiv.org/abs/2404.07972
-- SWE-bench：可验证任务（测试判定）的评测范式：https://arxiv.org/abs/2310.06770
-- vcrpy（HTTP 录制回放，环境可复现的基础件）：https://github.com/kevin1024/vcrpy

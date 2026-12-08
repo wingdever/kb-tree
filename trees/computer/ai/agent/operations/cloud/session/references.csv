@@ -1,0 +1,4 @@
+name,url,note
+WebSocket 协议（RFC 6455）,https://www.rfc-editor.org/rfc/rfc6455,
+Server-Sent Events（HTML 标准中的事件流定义）,https://html.spec.whatwg.org/multipage/server-sent-events.html,
+Temporal 文档（长任务的状态与恢复语义参照）,https://docs.temporal.io,

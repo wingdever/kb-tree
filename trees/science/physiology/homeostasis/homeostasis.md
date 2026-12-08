@@ -27,9 +27,3 @@ name: "Homeostasis and Feedback"
 ## 失衡
 
 脱水、失血、感染、内分泌疾病、肾衰竭都会破坏稳态。代偿机制能维持一段时间，但代偿本身有代价：例如失血时血管收缩保血压，却可能造成组织灌注不足。评估要看趋势与多指标，不只看单点。
-
-## 参考资料
-
-- OpenStax, Homeostasis：https://openstax.org/books/anatomy-and-physiology/pages/1-5-homeostasis
-- NIH, 生理调节：https://www.nih.gov/
-- 《生理学》教材，人民卫生出版社

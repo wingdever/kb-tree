@@ -24,9 +24,3 @@ name: "Society"
 ## 边界
 
 社会现象多因多果，不能用单一变量解释；相关不等于因果。数据受定义、口径、覆盖与自报偏差影响。比较不同国家/地区要控制制度、发展阶段与文化差异。社会理论是解释框架，不是预言。
-
-## 参考资料
-
-- OpenStax, Sociology：https://openstax.org/details/books/introduction-sociology-3e
-- UNESCO, 社会与人文：https://www.unesco.org/
-- World Bank, 世界发展指标：https://databank.worldbank.org/

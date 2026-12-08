@@ -33,9 +33,3 @@ name: "Tree Structures"
 ## 边界
 
 树的结构选择取决于操作组合：频繁范围查询用 B+ 树或平衡 BST；只要极值用堆；前缀匹配用 trie；层级分类用普通树。树不等于 BST，堆也不是排序结构；把中序遍历当成“自动排序”只在 BST 成立。
-
-## 参考资料
-
-- NIST Dictionary, tree：https://xlinux.nist.gov/dads/HTML/tree.html
-- NIST Dictionary, binary search tree：https://xlinux.nist.gov/dads/HTML/binarySearchTree.html
-- NIST Dictionary, heap：https://xlinux.nist.gov/dads/HTML/heap.html

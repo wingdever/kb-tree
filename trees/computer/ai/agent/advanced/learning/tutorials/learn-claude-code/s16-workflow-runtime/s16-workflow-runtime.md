@@ -32,8 +32,3 @@ name: "S16 Workflow Runtime"
 ## 一句话
 
 模型决定单步，脚本决定编排，journal 决定可恢复。
-
-## 参考资料
-
-- 课程 README（第 16 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s16_workflow_runtime/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s16_workflow_runtime/code.py

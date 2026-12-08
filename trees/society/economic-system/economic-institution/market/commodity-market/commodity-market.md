@@ -48,10 +48,3 @@ name: "Commodity Market"
 常用指标包括交易量、价格指数、库存、毛利率、市场集中度、进入退出率、退货率与履约时效。单一指标容易失真：销量大不等于竞争充分，价格低不等于质量好。
 
 商品市场不能替代就业市场、金融市场与公共分配。它连接生产与消费，但不决定劳动条件、资本配置与再分配。把商品市场当成全部经济，会忽略要素市场与制度前提。
-
-## 参考资料
-
-- OECD, Product Market Regulation：https://www.oecd.org/en/topics/sub-issues/product-market-regulation.html
-- World Bank, Markets and Competition：https://www.worldbank.org/en/topic/competition
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC

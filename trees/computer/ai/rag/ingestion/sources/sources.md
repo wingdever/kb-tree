@@ -42,9 +42,3 @@ name: "RAG Data Sources"
 ## 一句话主线
 
 先按覆盖、时效、结构、授权与成本给数据源分层，再决定要不要爬；数据源选对，后面的抓取与解析才有意义。
-
-## 参考资料
-
-- Sitemaps 协议（站点地图格式与发现约定）：https://www.sitemaps.org/protocol.html
-- Common Crawl 官方文档（开放网页语料的来源与范围）：https://commoncrawl.org/
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html

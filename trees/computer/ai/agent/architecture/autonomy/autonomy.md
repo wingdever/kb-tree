@@ -121,11 +121,3 @@ L5 在开放域里基本不成立：不是模型不够强，而是**错误无法
 5. **再谈 L4**：只有在事故率、回滚率、审计覆盖都稳定之后。
 
 从 L5 起步的系统通常活不过第一次真实事故——不是因为它错得多，而是因为没有人知道它错在哪一步。
-
-## 参考资料
-
-- Parasuraman, Sheridan & Wickens, A Model for Types and Levels of Human Interaction with Automation（IEEE SMC, 2000）：自动化分级的原始框架，含四类功能与十级刻度，https://ieeexplore.ieee.org/document/844354
-- SAE J3016, Taxonomy and Definitions for Terms Related to Driving Automation Systems：工业界最成熟的分级写法，可作为术语参照，https://www.sae.org/standards/content/j3016_202104/
-- Anthropic, Building effective agents：工作流与 Agent 的边界、何处插入人工检查点，https://www.anthropic.com/engineering/building-effective-agents
-- NIST, AI Risk Management Framework — Generative AI Profile（NIST AI 600-1）：人类监督与风险分级的合规口径，https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
-- Microsoft HAX Toolkit：人机交互中何时该自动化、何时该交回人的设计指南，https://www.microsoft.com/en-us/haxtoolkit/

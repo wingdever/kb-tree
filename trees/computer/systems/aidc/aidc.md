@@ -40,9 +40,3 @@ AIDC 是行业对“以 AI 训练与推理为主要负载”的数据中心的�
 ## 一句话主线
 
 AIDC 的瓶颈通常不在 GPU，而在电、冷、网、运维与利用率；任何一项短板都会把算力变成昂贵的闲置。
-
-## 参考资料
-
-- Uptime Institute Tier Standard（2026）：https://uptimeinstitute.com/tiers
-- ASHRAE Thermal Guidelines for Data Processing Environments（2026）：https://www.ashrae.org/technical-resources/bookstore/thermal-guidelines-for-data-processing-environments
-- IEA Data Centres and Data Transmission Networks（2026）：https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks

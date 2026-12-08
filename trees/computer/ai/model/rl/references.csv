@@ -1,0 +1,4 @@
+name,url,note
+Reinforcement Learning: An Introduction（Sutton & Barto）,http://incompleteideas.net/book/the-book-2nd.html,
+"Proximal Policy Optimization Algorithms（Schulman et al., 2017）",https://arxiv.org/abs/1707.06347,
+Training language models to follow instructions with human feedback（InstructGPT）,https://arxiv.org/abs/2203.02155,

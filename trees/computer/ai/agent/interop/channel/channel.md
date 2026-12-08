@@ -123,11 +123,3 @@ Agent 的能力不只在模型循环里——它还要能被人从微信、QQ、
 ## 一句话主线
 
 **渠道接入是「消息系统 → Agent 会话」的适配层：先选合规的接入方式，再定会话边界、身份准入与富媒体策略；模型循环本身不必改。**
-
-## 参考资料
-
-- Slack API 文档，Rate Limits：按方法与工作区的分层配额与 `Retry-After`，https://api.slack.com/docs/rate-limits
-- 飞书开放平台，接口频率控制：按应用与接口维度的限流规则，https://open.feishu.cn/document/server-docs/api-call-guide/frequency-control
-- 飞书开放平台，发送消息接口：消息类型与富文本能力边界，https://open.feishu.cn/document/server-docs/im-v1/message/create
-- QQ 机器人开放平台文档（v2 API）：官方 Bot 的能力与权限范围，https://bot.q.qq.com/wiki/develop/api-v2/
-- OneBot 11 标准（协议端网关的事实约定）：https://github.com/botuniverse/onebot-11

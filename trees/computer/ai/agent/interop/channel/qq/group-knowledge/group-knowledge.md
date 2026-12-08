@@ -107,10 +107,3 @@ QQ 官方机器人的群聊能力有几条硬约束，直接决定沉淀流程�
 ## 一句话主线
 
 群聊沉淀的难点不在采集，而在**把口语、半截、多人拼凑的对话压成一条带条件、带出处、能被后来者直接用的结论**；做不到这三点，存下来的只是聊天记录。
-
-## 参考资料
-
-- QQ 机器人官方文档：消息收发概述（群聊回复窗口、频控与消息类型）：https://bot.qq.com/wiki/develop/api-v2/server-inter/message/overview.html
-- QQ 机器人官方文档：群 @ 机器人消息事件（字段、去重与全量接收）：https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html
-- QQ 机器人官方文档：接口文档索引（群消息、群成员与撤回接口）：https://bot.q.qq.com/wiki/develop/api-v2/autogen/
-- TechMagazines：How to Turn Busy Group Chats Into a Searchable Knowledge Base（把重复提问转成 FAQ 的实践）：https://www.techmagazines.net/how-to-turn-busy-group-chats-into-a-searchable-knowledge-base/

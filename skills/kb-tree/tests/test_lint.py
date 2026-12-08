@@ -19,10 +19,6 @@ name: "Demo Node"
 ## 小节
 
 正文出现 RAG 与检索增强生成。
-
-## 参考资料
-
-- 示例来源：https://example.com
 '''
 
 
@@ -38,6 +34,10 @@ class LintTest(unittest.TestCase):
         )
         (self.target / "links.csv").write_text("term,target\n", encoding="utf-8")
         (self.demo / "demo.md").write_text(FRONT, encoding="utf-8")
+        for md in (self.demo / "demo.md", self.target / "target.md"):
+            (md.parent / "references.csv").write_text(
+                "name,url,note\n示例来源,https://example.com,\n", encoding="utf-8"
+            )
         (self.demo / "object.json").write_text(json.dumps({
             "realm": "logical", "kind": "event", "generality": "type",
             "canonical": "演示对象", "volatility": "medium", "verify": "示例来源"
@@ -122,6 +122,21 @@ class LintTest(unittest.TestCase):
     def test_list_url_must_be_http(self):
         self.set_list("示例教程,示例分组,示例机构,example.com,一条说明\n")
         self.assert_lint_error("url 必须以")
+
+    def test_references_csv_required(self):
+        (self.demo / "references.csv").unlink()
+        self.assert_lint_error("缺 references.csv")
+
+    def test_legacy_reference_heading_rejected(self):
+        with (self.demo / "demo.md").open("a", encoding="utf-8") as f:
+            f.write("\n## 参考资料\n\n- 示例来源：https://example.com\n")
+        self.assert_lint_error("## 参考资料")
+
+    def test_references_url_must_be_http(self):
+        (self.demo / "references.csv").write_text(
+            "name,url,note\n示例来源,example.com,\n", encoding="utf-8"
+        )
+        self.assert_lint_error("url 必须是")
 
     def test_list_name_must_be_unique(self):
         self.set_list(

@@ -47,8 +47,3 @@ name: "Runtime Guardrails"
 - **每日摘要包含可行动项**：失败登录分布、非白名单来源的成功登录、首次出现的来源、自启单元变化——每条都能直接指向下一步动作。
 - **演练一次误报与一次真报**：确认从告警到人、从人到处置的链路真的通；只验证"服务在运行"不算验证。
 - **保留取证通道**：处置时不要清空日志，先把原始记录与快照归档再动手。
-
-## 参考资料
-
-- fail2ban 文档：https://fail2ban.readthedocs.io/
-- systemd.timer 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html

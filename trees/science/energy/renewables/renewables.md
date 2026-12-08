@@ -34,9 +34,3 @@ name: "Renewable Energy"
 ## 一句话主线
 
 **可再生能源不是“免费能源”，而是“低燃料成本 + 高前期投资 + 受天气和地理约束”的转换系统。**
-
-## 参考资料
-
-- U.S. Department of Energy, Solar Energy Technologies Office：https://www.energy.gov/eere/solar
-- U.S. Department of Energy, Wind Energy Technologies Office：https://www.energy.gov/eere/wind
-- U.S. Department of Energy, Office of Electricity：https://www.energy.gov/oe/office-electricity

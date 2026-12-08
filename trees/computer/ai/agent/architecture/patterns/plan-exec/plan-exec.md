@@ -88,8 +88,3 @@ Plan-and-Execute 是单线的计划；把步骤分派给子 Agent 是并行化�
 ## 一句话主线
 
 Plan-and-Execute 用**一次前置规划**换执行阶段的并行、稳定与便宜；代价是计划一旦成型就看不见意外——所以它适合步骤能事先列出、每步可独立验收的任务。
-
-## 参考资料
-
-- Plan-and-Solve Prompting（arXiv:2305.04091）：先规划再执行的提示侧起源与效果，https://arxiv.org/abs/2305.04091
-- ReWOO（arXiv:2305.18323）：规划阶段用占位符、执行后回填，省掉规划时携带观察的 token：https://arxiv.org/abs/2305.18323

@@ -55,9 +55,3 @@ name: "Tencent Holdings"
 ## 一句话主线
 
 腾讯的资本关系在开曼与港交所，经营关系在深圳的一串境内公司：**看股价看 0700，签合同看具体产品对应的境内法人，谈数据责任看隐私政策里的处理者**。
-
-## 参考资料
-
-- 香港交易所：腾讯控股（0700）证券资料（上市日期、注册地、主席）：https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=zh-HK&sym=700
-- 腾讯 2004 年年度报告（开曼注册、2004 年 6 月 16 日港交所上市、总部位置）：https://static.www.tencent.com/uploads/2020/07/23/c86207ea62f63eac60659f722c43f168.pdf
-- 腾讯官网公司简介（成立年份、总部、上市信息）：https://www.tencent.com/zh-cn/about.html

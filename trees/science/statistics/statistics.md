@@ -31,9 +31,3 @@ name: "Statistics"
 ## 一句话主线
 
 **先问“数据怎么来的”，再问“误差有多大”，最后才问“这个数字说明什么”。**
-
-## 参考资料
-
-- OpenStax, Introductory Statistics 2e：https://openstax.org/details/books/introductory-statistics-2e
-- NIST/SEMATECH, e-Handbook of Statistical Methods：https://www.itl.nist.gov/div898/handbook/
-- Cochrane Handbook for Systematic Reviews of Interventions：https://training.cochrane.org/handbook/current

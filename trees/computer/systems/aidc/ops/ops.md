@@ -44,8 +44,3 @@ SLA 要写清可用性、响应时间、恢复时间、赔付与例外；内部�
 ## 一句话主线
 
 运维的目标不是零告警，而是故障可发现、可定位、可隔离、可恢复；四件事缺一，密度越高风险越大。
-
-## 参考资料
-
-- Uptime Institute Tier Standard（2026）：https://uptimeinstitute.com/tiers
-- ASHRAE Thermal Guidelines for Data Processing Environments（2026）：https://www.ashrae.org/technical-resources/bookstore/thermal-guidelines-for-data-processing-environments

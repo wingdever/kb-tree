@@ -44,9 +44,3 @@ BCI 的价值在于补回被疾病或损伤切断的通路，而不是替代所�
 ## 一句话主线
 
 BCI 应用先看“是否补回了被切断的通路”：医疗通信与运动恢复是当前最明确的方向，消费级多停留在状态监测与简单交互；从实验室到临床要同时过技术、临床、监管、支付与伦理门槛，不能用演示替代批准。
-
-## 参考资料
-
-- Zhang et al., Brain–computer interfaces: the innovative key to unlocking neurological conditions（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC11392146/
-- The state of clinical trials of implantable brain–computer interfaces, Nature Reviews Bioengineering（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC12671281/
-- Silva et al., The speech neuroprosthesis, Nature Reviews Neuroscience（2024）：https://doi.org/10.1038/s41583-024-00819-9

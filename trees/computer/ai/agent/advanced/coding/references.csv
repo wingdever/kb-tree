@@ -1,0 +1,10 @@
+name,url,note
+SWE-bench 论文（仓库级修复评测）,https://arxiv.org/abs/2310.06770,
+SWE-agent 与 Agent-Computer Interface 论文,https://arxiv.org/abs/2405.15793,
+SWE-Bench Pro 论文（长程软件工程任务）,https://arxiv.org/abs/2509.16941,
+SWE-bench 官方榜单（数字以当时榜单为准）,https://www.swebench.com/,
+Anthropic 工程博客《Claude Code 最佳实践》,https://www.anthropic.com/engineering/claude-code-best-practices,
+Claude Code 官方文档,https://docs.claude.com/en/docs/claude-code/overview,
+OpenAI Codex 仓库,https://github.com/openai/codex,
+Gemini CLI 仓库,https://github.com/google-gemini/gemini-cli,
+Aider 仓库,https://github.com/Aider-AI/aider,

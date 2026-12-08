@@ -1,0 +1,4 @@
+name,url,note
+libinput 触摸板文档,https://wayland.freedesktop.org/libinput/doc/latest/touchpads.html,
+Linux 内核 HID,https://www.kernel.org/doc/html/latest/hid/,
+Linux 内核 Input,https://www.kernel.org/doc/html/latest/input/,

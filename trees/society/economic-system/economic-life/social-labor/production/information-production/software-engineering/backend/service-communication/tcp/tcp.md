@@ -40,7 +40,3 @@ TCP 传输不写裸 JSON：`JsonSocket` 先写 JSON 文本长度，再写 `#`，
 - 用字节数或码点数计算长度前缀，非 ASCII 负载错位。
 - 把 TCP 当持久消息系统，期望消息不丢或可重放。
 - 忽略 `maxBufferSize` 与超时，超大包或半开连接拖垮服务。
-
-## 参考资料
-
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

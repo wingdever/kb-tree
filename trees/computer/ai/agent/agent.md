@@ -31,8 +31,3 @@ name: "Agent Engineering"
 ## 一句话主线
 
 Agent 的工程质量主要不取决于模型，而取决于 harness：先把边界与上下文定清楚，再选循环与协作形态，把外部接口标准化，用评测与安全护栏兜住，最后才谈规模化与专项优化。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（2024-12-19；Agent 与工作流的分界、五种工作流模式）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic《Effective context engineering for AI agents》（2025-09-29；上下文是稀缺资源）：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

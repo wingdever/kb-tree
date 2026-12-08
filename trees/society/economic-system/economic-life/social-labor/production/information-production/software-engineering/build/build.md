@@ -26,8 +26,3 @@ name: "Build Systems"
 ## 边界
 
 构建系统不保证代码正确，也不替代包管理器、测试框架与部署系统。它管“怎么从源码得到产物”，不管“产物在哪个环境运行、依赖如何分发、版本如何回滚”。把构建脚本写成能联网下载任意依赖、能改宿主环境、能隐式读取开发者 home 目录，都会破坏可重复性。
-
-## 参考资料
-
-- GNU Make 官方手册：https://www.gnu.org/software/make/manual/make.html
-- CMake 官方教程：https://cmake.org/cmake/help/latest/guide/tutorial/

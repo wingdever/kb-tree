@@ -39,8 +39,3 @@ SFT 教模型“怎么答”，偏好对齐教它“哪种答法更好”。当�
 ## 一句话主线
 
 偏好对齐优化的是“取舍”，不是“知识”；没有清晰偏好定义，RLHF 与 DPO 都只会放大标注偏见。
-
-## 参考资料
-
-- Direct Preference Optimization（DPO，arXiv:2305.18290）：https://arxiv.org/abs/2305.18290
-- Training language models to follow instructions with human feedback（InstructGPT，arXiv:2203.02155）：https://arxiv.org/abs/2203.02155

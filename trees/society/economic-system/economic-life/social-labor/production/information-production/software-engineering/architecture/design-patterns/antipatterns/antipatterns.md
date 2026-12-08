@@ -64,9 +64,3 @@ name: "Anti-patterns"
 ## 一句话主线
 
 反模式是“看起来正确、实际反复制造维护成本”的常见结构：上帝对象、包装地狱、接口爆炸、模式狂热、单例全局化都是典型；识别看变更成本、依赖可见性、测试难度与包装职责，处理先加测试再小步拆，不要用另一个模式掩盖问题。
-
-## 参考资料
-
-- SourceMaking, AntiPatterns：https://sourcemaking.com/antipatterns
-- Refactoring.Guru, Design Patterns：https://refactoring.guru/design-patterns
-- Erich Gamma et al., Design Patterns（Addison-Wesley，1994）

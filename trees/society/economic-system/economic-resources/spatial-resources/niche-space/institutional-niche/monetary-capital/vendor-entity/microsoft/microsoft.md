@@ -71,10 +71,3 @@ name: "Microsoft Corporation"
 ## 一句话主线
 
 微软是"全球上市母公司 + 境内销售法人 + 中国区云独立运营方"的三层结构：**日常采购看收款主体，中国区云看运营方，资本与财报看母公司**——品牌一致不代表合同主体一致。
-
-## 参考资料
-
-- Microsoft Azure 由世纪互联运营（官方文档，运营与签约方式）：https://learn.microsoft.com/zh-cn/azure/china/overview-operations
-- 由世纪互联运营的 Microsoft Azure、Office 365 和 Power BI 云服务运营模式（信任中心）：https://www.trustcenter.cn/file/Windows_Azure_and_Office_365_cloud_services_business_model_operated_by_21Vianet12.pdf
-- Azure 中国市场发布者协议（运营方与微软的授权关系）：https://docs.azure.cn/zh-cn/legal/marketplace/azure-china-marketplace-publisher-agreement
-- Microsoft 投资者关系（公司结构与年报入口）：https://www.microsoft.com/en-us/investor

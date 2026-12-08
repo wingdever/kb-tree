@@ -26,8 +26,3 @@ RTCP 周期发送发送者报告、接收者报告、SDES 与 BYE，提供丢包
 ## 边界
 
 RTP 不加密，需要 SRTP 提供机密性与完整性；它不保证带宽，需要拥塞控制（如 GCC、BBR 思路）与码率自适应。RTP 时间戳不是墙上时钟，不能直接当 UTC 用；跨流同步要靠 RTCP SR 的 NTP 时间映射。RTP 可以组播，但组播本身不保证可靠与拥塞友好。
-
-## 参考资料
-
-- RFC 3550, RTP: A Transport Protocol for Real-Time Applications：https://www.rfc-editor.org/rfc/rfc3550
-- RFC 3711, SRTP：https://www.rfc-editor.org/rfc/rfc3711

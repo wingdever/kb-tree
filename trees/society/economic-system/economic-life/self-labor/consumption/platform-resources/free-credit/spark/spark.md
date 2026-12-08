@@ -64,10 +64,3 @@ name: "Xinghuo Free Quota"
 ## 一句话主线
 
 星火的免费额度适合**把想法跑通**：200 万/500 万 tokens 配 QPS 2 足够联调与小流量验证，但撑不起对外服务；把它当开发预算，不当生产容量。
-
-## 参考资料
-
-- 讯飞开放平台：星火大模型套餐与免费包（个人 200 万 tokens、企业 500 万 tokens、QPS 2、有效期 1 年）：https://www.xfyun.cn/activities/discount
-- 讯飞星火 API 定价页（模型价格、限时免费模型与上下文长度）：https://xinghuo.xfyun.cn/sparkapi
-- 讯飞星辰 MaaS 平台首页（活动额度入口与模型集市公告）：https://training.xfyun.cn/overview
-- 讯飞开放平台文档：SparkDesk 使用指南（接入方式与鉴权）：https://www.xfyun.cn/doc/spark/Guide.html

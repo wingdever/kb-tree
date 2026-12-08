@@ -30,8 +30,3 @@ name: "Consumer Protection"
 ## 一句话主线
 
 **消费者保护看“成交前是否知情、条款是否公平、出问题能否找到救济”。**
-
-## 参考资料
-
-- U.S. Federal Trade Commission, Consumer Protection：https://consumer.ftc.gov/
-- Cornell Law School, Legal Information Institute, Wex：https://www.law.cornell.edu/wex

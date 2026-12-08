@@ -140,9 +140,3 @@ name: "Tool Result Contract"
 ## 一句话主线
 
 结果契约的价值不在"结构好看"，而在**让模型不需要猜**：成功时知道拿全了没有，失败时知道能不能重试、该改什么、该找谁——把这三件事写进返回体，纠错就从提示词工程变成了接口设计。
-
-## 参考资料
-
-- RFC 9457：Problem Details for HTTP APIs：https://www.rfc-editor.org/rfc/rfc9457
-- Stripe API 错误设计（错误类型、码与可重试语义的工业实践）：https://docs.stripe.com/api/errors
-- OpenAI Evals（把工具调用与结果判定写成可复跑的评估）：https://github.com/openai/evals

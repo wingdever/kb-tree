@@ -27,9 +27,3 @@ name: "Academic Writing"
 ## 边界
 
 写作不能修补研究设计缺陷；统计显著不等于实践重要。预印本、会议论文、期刊论文的规范不同。不要把“综述”写成文献堆叠；综述要有检索策略、筛选标准与主题综合。AI 可以辅助语言，但不能伪造数据、引用或作者贡献。
-
-## 参考资料
-
-- Purdue OWL, 学术写作：https://owl.purdue.edu/owl/purdue_owl.html
-- ICMJE, 投稿规范：https://www.icmje.org/recommendations/
-- Nature, 作者指南：https://www.nature.com/nature/for-authors

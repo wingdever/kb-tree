@@ -126,11 +126,3 @@ name: "Agent Data Flywheel"
 5. 稳定后再考虑自动聚类、自动归因、训练数据生产。
 
 第 2 步是分水岭：没有人工分诊，后面全是自动化幻觉。
-
-## 参考资料
-
-- Chip Huyen, Data Distribution Shifts and Monitoring：线上分布漂移、监控与「评测集过期」的系统讲法，https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html
-- Sculley et al., Hidden Technical Debt in Machine Learning Systems（NeurIPS 2015）：反馈环、管道丛林与隐蔽债的经典论述，https://papers.nips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf
-- Anthropic, Writing effective tools for agents：从真实失败 trace 迭代工具描述与返回结构的方法，https://www.anthropic.com/engineering/writing-tools-for-agents
-- LangSmith 文档, Evaluation concepts：从 trace 建数据集、评测与回归的工程口径，https://docs.smith.langchain.com/evaluation/concepts
-- Arize Phoenix 文档, Datasets and Experiments：开源方案里 trace → dataset → experiment 的实际流程，https://arize.com/docs/phoenix

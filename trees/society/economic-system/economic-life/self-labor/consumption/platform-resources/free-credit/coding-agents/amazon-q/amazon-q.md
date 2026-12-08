@@ -30,9 +30,3 @@ Amazon Q Developer 有永久免费层，覆盖 IDE 插件与 CLI 的 Agent 对�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://aws.amazon.com/q/developer/pricing/
-- https://aws.amazon.com/q/developer/
-- https://aws.amazon.com/q/developer/build/

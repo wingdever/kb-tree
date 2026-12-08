@@ -91,7 +91,3 @@ print(message.content)                # "The current temperature in Hangzhou is 
 ## 一句话主线
 
 **标准 OpenAI 循环直接可用，扩展参数走 `extra_body`；唯一硬限制是 Chat Completions 不能在历史中间插入工具调用。**
-
-## 参考资料
-
-- DeepSeek API 文档：https://api-docs.deepseek.com

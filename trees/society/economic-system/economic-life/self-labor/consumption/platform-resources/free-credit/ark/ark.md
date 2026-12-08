@@ -71,10 +71,3 @@ name: "Volcano Ark Free Quota"
 ## 一句话主线
 
 方舟的免费额度适合**横向比模型、纵向压成本**：每模型一份试用包加每日返还，能把验证阶段的费用压到很低；但抵扣范围窄、共享规则多、返还依赖授权，把它当"试错预算"，不要当"生产容量"。
-
-## 参考资料
-
-- 火山方舟：免费推理额度（按模型计算、主账号共享、抵扣范围）：https://docs.volcengine.com/docs/ark/free-inference-quota
-- 火山方舟：开通管理与安心体验模式（50 万 token 额度与自动暂停）：https://www.volcengine.com/docs/82379/1159200
-- 火山方舟：协作奖励计划（采集上限、次日返还、30 天有效期）：https://docs.volcengine.com/docs/82379/1391869
-- 火山方舟产品页：各模型免费额度一览（文本、图像、语音）：https://www.volcengine.com/product/ark

@@ -61,8 +61,3 @@ AI 生成切断了这条链。代理读规格、权衡约束、选择方案、�
 ## 一句话主线
 
 代码可重建之后，版本控制要版本化的是意图：把需求、约束、计划和决策做成内容寻址的因果图，让每次变更都能回答“为什么必须变”，而不是只在差异里事后猜。
-
-## 参考资料
-
-- Chad Fowler, Provenance Is the New Version Control（2026-01-13）：https://chadfowler.com/regenerative-software/3mcbiyal7jc2y/
-- Chad Fowler, The Phoenix Primitives（2026-04-13）：https://chadfowler.com/regenerative-software/3mjfruwwuck2d/

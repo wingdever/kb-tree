@@ -99,15 +99,3 @@ AI 系统自主规划、写、测、调、部署代码，极少人工指导。�
 ## 一句话主线
 
 编码 Agent 的强弱，一半在模型，一半在**脚手架怎么找文件、怎么落补丁、怎么验证**；而它之所以能持续变强，是因为这个领域有廉价可自动判定的对错信号——换到别的领域，先造出那个信号，再谈优化。
-
-## 参考资料
-
-- SWE-bench 论文（仓库级修复评测）：https://arxiv.org/abs/2310.06770
-- SWE-agent 与 Agent-Computer Interface 论文：https://arxiv.org/abs/2405.15793
-- SWE-Bench Pro 论文（长程软件工程任务）：https://arxiv.org/abs/2509.16941
-- SWE-bench 官方榜单（数字以当时榜单为准）：https://www.swebench.com/
-- Anthropic 工程博客《Claude Code 最佳实践》：https://www.anthropic.com/engineering/claude-code-best-practices
-- Claude Code 官方文档：https://docs.claude.com/en/docs/claude-code/overview
-- OpenAI Codex 仓库：https://github.com/openai/codex
-- Gemini CLI 仓库：https://github.com/google-gemini/gemini-cli
-- Aider 仓库：https://github.com/Aider-AI/aider

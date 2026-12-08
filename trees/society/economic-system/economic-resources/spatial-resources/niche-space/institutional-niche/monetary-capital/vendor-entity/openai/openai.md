@@ -71,10 +71,3 @@ OpenAI 的服务协议把签约方写得很清楚：
 ## 一句话主线
 
 OpenAI 是"基金会控制公益公司"的双层结构，服务合同落在 OpenAI OpCo 等经营实体上：**谈合作看签约实体，谈治理看基金会，谈中国业务则要看有没有本地相对方——目前没有**。
-
-## 参考资料
-
-- OpenAI 官方组织架构说明（2025-10-28 重组）：https://openai.com/zh-Hans-CN/our-structure/
-- OpenAI Services Agreement（签约主体定义，2026-01-01 生效）：https://openai.com/policies/services-agreement/
-- OpenAI 使用条款（个人服务的合同相对方）：https://openai.com/zh-Hans-CN/policies/row-terms-of-use/
-- OpenAI 企业版与 API 条款入口：https://openai.com/policies/

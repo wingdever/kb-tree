@@ -67,8 +67,3 @@ name: "RAG Production Practices"
 - [ ] RBAC 在检索前按用户组过滤。
 - [ ] 索引重建与数据同步机制就位。
 - [ ] 延迟分解（改写/检索/重排/生成）已埋点。
-
-## 参考资料
-
-- Retrieval-Augmented Generation for Large Language Models: A Survey：https://arxiv.org/abs/2312.10997
-- OWASP Top 10 for LLM Applications：https://owasp.org/www-project-top-10-for-large-language-model-applications/

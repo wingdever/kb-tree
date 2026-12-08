@@ -40,8 +40,3 @@ AI 集群的瓶颈经常出现在网络，而不是 GPU。训练参数同步、�
 ## 一句话主线
 
 AI 网络按“尾延迟 + 无损 + 可运维”设计；只看峰值带宽，训练仍会被偶发拥塞拖慢。
-
-## 参考资料
-
-- InfiniBand Trade Association（2026）：https://www.infinibandta.org/
-- RoCE Initiative（2026）：https://www.roceinitiative.org/

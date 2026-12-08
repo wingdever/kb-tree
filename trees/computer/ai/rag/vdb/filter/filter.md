@@ -45,8 +45,3 @@ def adaptive_search(query_vec, filter_dict, k=10, selectivity_threshold=0.05):
 - Qdrant 的 payload 过滤下推最干净；Weaviate 对象模型元数据是一等公民。
 - 强 tenant 隔离需按 tenant_id 预过滤，避免跨租户泄露。
 - 过滤字段建索引（如 keyword/keyword 数组类型）以获得高效过滤。
-
-## 参考资料
-
-- Qdrant Filtering 文档：https://qdrant.tech/documentation/concepts/filtering/
-- Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs：https://arxiv.org/abs/1603.09320

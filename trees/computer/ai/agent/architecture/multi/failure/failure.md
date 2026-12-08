@@ -70,8 +70,3 @@ name: "Multi-Agent Failure Modes"
 ## 一句话主线
 
 多智能体的失败大多不是"模型不够强"，而是**规格、协调、验证三处的结构性缺口**；把失效模式当作设计输入，比再加一个 Agent 有效。
-
-## 参考资料
-
-- Why Do Multi-Agent LLM Systems Fail?（MAST，arXiv:2503.13657）：https://arxiv.org/abs/2503.13657
-- Groupthink 相关研究（arXiv:2508.05687）：https://arxiv.org/abs/2508.05687

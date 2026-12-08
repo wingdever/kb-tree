@@ -27,9 +27,3 @@ C 标准库是 C 语言标准规定的函数与类型集合：字符串、内存
 ## 边界
 
 C 标准库只规定接口行为，不规定实现；同一函数在 glibc 与 musl 上性能、错误码、线程安全可能不同。`strtok`、`getenv`、`localtime` 等有静态状态，多线程要换 `_r` 版本或自己同步。`malloc` 失败要检查；`free` 后继续用是未定义行为。libc 不是安全边界：缓冲区溢出、格式化字符串、竞态仍要程序员防。
-
-## 参考资料
-
-- GNU C Library 手册：https://www.gnu.org/software/libc/manual/
-- Linux man-pages：https://man7.org/linux/man-pages/
-- musl libc：https://musl.libc.org/

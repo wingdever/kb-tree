@@ -95,9 +95,3 @@ name: "Agent Publishing and Operations"
 ## 一句话主线
 
 **发布前按渠道能力、权限、失败、幂等、配额、成本、日志与回滚做检查；发布后用成功率、接管率、耗时与成本迭代，不要用加功能代替修问题。**
-
-## 参考资料
-
-- 知乎原文《从0到1开发一个商用 Agent（智能体），Agent零基础入门到精通》：https://zhuanlan.zhihu.com/p/1944072815566362307
-- 作者 CSDN 镜像：https://blog.csdn.net/m0_67612764/article/details/146060612
-- 知识树《Agent 产品化》节点：trees/computer/ai/agent/advanced/product

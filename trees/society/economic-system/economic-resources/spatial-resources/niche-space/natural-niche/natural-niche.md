@@ -42,10 +42,3 @@ name: "Natural Niche Space"
 常用指标包括生态足迹、承载力、生物多样性、水质、土壤质量、植被覆盖、连通性与恢复力。面积不能代表生态位质量；同样的面积，水源、土壤与连通性不同，支持能力差很多。
 
 自然生态位不能被无限替代。人工修复、迁移与生态补偿可以缓解损害，但不能保证等价；把“可替代”当成“无代价”，会透支长期条件。
-
-## 参考资料
-
-- IPBES, Global Assessment：https://www.ipbes.net/global-assessment
-- FAO, Natural Resources：https://www.fao.org/natural-resources/en/
-- UN Environment Programme, Ecosystems：https://www.unep.org/topics/nature-action/ecosystems
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

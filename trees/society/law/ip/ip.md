@@ -37,8 +37,3 @@ name: "Intellectual Property"
 ## 一句话主线
 
 **知识产权是“排他权组合”，先问保护对象、取得方式、地域与期限，再问使用是否落在权利范围内。**
-
-## 参考资料
-
-- WIPO, What is Intellectual Property?：https://www.wipo.int/about-ip/en/
-- Cornell Law School, Legal Information Institute, Wex：https://www.law.cornell.edu/wex

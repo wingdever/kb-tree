@@ -23,9 +23,3 @@ name: "Economics"
 ## 边界
 
 经济模型是简化，假设（理性、完全信息、竞争）常不成立；预测有误差。GDP 不等于福利；价格不是唯一价值。政策效果依赖执行、时滞与一般均衡反应。经济学不能替人做价值选择，只能说明权衡与代价。
-
-## 参考资料
-
-- OpenStax, Principles of Economics：https://openstax.org/details/books/principles-economics-3e
-- World Bank, 数据：https://databank.worldbank.org/
-- OECD, 经济统计：https://www.oecd.org/statistics/

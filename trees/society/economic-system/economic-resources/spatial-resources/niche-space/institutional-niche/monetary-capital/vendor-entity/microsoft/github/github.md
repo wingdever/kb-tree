@@ -63,10 +63,3 @@ GitHub 是一个品牌，也是一个独立法人：GitHub, Inc.，总部在旧�
 ## 一句话主线
 
 GitHub 的主体是"微软全资持有的美国公司、境内零法人"：**代码托管可以免费用，但合同、票据、数据位置和争议管辖都在境外**——它适合做开发协作，不适合被当成境内合规基础设施。
-
-## 参考资料
-
-- Microsoft 2018 年 12 月季度 10-Q（GitHub 收购对价与分部归属）：https://microsoft.gcs-web.com/static-files/88061c80-0a06-40d3-962f-ad6e6d0e4625
-- 微软官方新闻稿：Microsoft to acquire GitHub for $7.5 billion：https://news.microsoft.com/en-my/2018/06/05/microsoft-to-acquire-github-for-7-5-billion/
-- GitHub Status：中国未登录用户访问受阻事件报告：https://www.githubstatus.com/incidents/jfvgcls9swln
-- GitHub 官方文档（计费、企业版与数据驻留说明入口）：https://docs.github.com

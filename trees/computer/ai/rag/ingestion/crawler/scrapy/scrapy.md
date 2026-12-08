@@ -70,9 +70,3 @@ Scrapy 的默认去重是请求指纹，不等于 URL 规范化：带跟踪参�
 ## 一句话主线
 
 Scrapy 把调度、下载、解析、去重与管道做成一条可配置的流水线；先把 Item 契约、单站限速、robots 与去重定好，再写 Spider，不要把它当成“更快的 requests”。
-
-## 参考资料
-
-- Scrapy 2.x 官方文档（架构与数据流）：https://docs.scrapy.org/en/latest/topics/architecture.html
-- Scrapy 2.x 官方文档（设置项参考）：https://docs.scrapy.org/en/latest/topics/settings.html
-- Scrapy 2.x 官方文档（Spider 与选择器）：https://docs.scrapy.org/en/latest/topics/spiders.html

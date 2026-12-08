@@ -36,8 +36,3 @@ name: "Materials Science"
 ## 一句话主线
 
 **材料的性能不是成分标签，而是结构、工艺与服役条件共同决定的组合。**
-
-## 参考资料
-
-- OpenStax, Chemistry 2e：https://openstax.org/details/books/chemistry-2e
-- NIST, Materials Science and Engineering Division：https://www.nist.gov/mml/materials-science-and-engineering-division

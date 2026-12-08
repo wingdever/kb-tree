@@ -32,8 +32,3 @@ name: "S03 Permission"
 ## 一句话
 
 权限是工具执行前的门，不是提示词里的劝告。
-
-## 参考资料
-
-- 课程 README（第 03 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission/code.py

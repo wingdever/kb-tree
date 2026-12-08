@@ -30,8 +30,3 @@ Qoder CN 提供 Desktop、JetBrains 插件、Qoder CLI 与移动端，Credits �
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://help.aliyun.com/zh/lingma/product-overview/product-billing/
-- https://www.qoder.com/pricing

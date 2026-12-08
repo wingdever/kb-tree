@@ -13,7 +13,8 @@ python3 tools/new-node/new_node.py trees/computer/ai/example \
 
 生成：
 
-- `trees/.../example/example.md`：四字段 front matter 与空的定义/边界/参考资料小节；
+- `trees/.../example/example.md`：四字段 front matter 与空的定义/边界小节；
+- `references.csv`：仅表头 `name,url,note`；
 - `links.csv`：仅表头；
 - `questions.jsonl`：空文件。
 

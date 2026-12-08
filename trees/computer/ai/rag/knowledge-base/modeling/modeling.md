@@ -69,9 +69,3 @@ name: "Knowledge Modeling"
 > 判断：知识建模的目标不是“把世界建完整”，而是“让当前查询能稳定命中、能解释、能维护”。
 
 先为真实查询建模，再为未来扩展留字段；不要为了本体美感牺牲可用性。小库可以从“节点 + 章节 + 别名 + 来源”开始，等出现多跳关系或跨源对齐需求，再引入本体和图谱。
-
-## 参考资料
-
-- W3C SKOS 参考（分类法与受控词表）：https://www.w3.org/TR/skos-reference/
-- W3C OWL 2 概览（本体语言）：https://www.w3.org/TR/owl2-overview/
-- W3C Data on the Web Best Practices（元数据与来源）：https://www.w3.org/TR/dwbp/

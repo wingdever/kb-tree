@@ -1,0 +1,6 @@
+name,url,note
+Scrapy 2.x 官方文档（架构与组件）,https://docs.scrapy.org/en/latest/topics/architecture.html,
+Redis 官方文档（集合、有序集合与队列）,https://redis.io/docs/latest/,
+Apache Kafka 官方文档（高吞吐 URL 流与分区）,https://kafka.apache.org/documentation/,
+Playwright 官方文档（浏览器渲染与网络拦截）,https://playwright.dev/docs/,
+OpenSearch 官方文档（全文检索与索引）,https://docs.opensearch.org/,

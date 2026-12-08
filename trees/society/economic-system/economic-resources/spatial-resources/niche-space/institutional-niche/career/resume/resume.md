@@ -129,13 +129,3 @@ GitHub 上的简历项目大致分六类，按使用方式选，不要按 star �
 ## 一句话主线
 
 简历不是写给自己看的经历总结，而是让机器能解析、让人能快速找到匹配证据的一份定向索引。
-
-## 参考资料
-
-- JSON Resume 官方 Schema：https://jsonresume.org/schema/
-- Reactive Resume 官方站：https://rxresu.me/
-- OpenResume 官方站：https://www.open-resume.com/
-- RenderCV 官方文档：https://docs.rendercv.com/
-- Resume-Matcher 官方站：https://resumematcher.fyi/
-- career-ops 官方站：https://career-ops.org/
-- geekcompany/ResumeSample 仓库：https://github.com/geekcompany/ResumeSample

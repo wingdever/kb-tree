@@ -24,9 +24,3 @@ name: "Labor Economics"
 ## 边界
 
 劳动市场不是完全竞争：信息不对称、议价能力、制度与地域限制普遍存在。平均工资差异不能直接证明歧视；要控制职业、工时、经验、地区与选择偏差。宏观政策与微观激励会相互作用，单一指标不能说明全部。
-
-## 参考资料
-
-- ILO, 劳动力市场统计：https://ilostat.ilo.org/
-- OECD, 就业展望：https://www.oecd.org/employment/
-- OpenStax, Principles of Economics：https://openstax.org/details/books/principles-economics-3e

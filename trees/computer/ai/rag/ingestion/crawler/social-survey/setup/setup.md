@@ -55,10 +55,3 @@ name: "Collection Environment and Credentials"
 ## 一句话主线
 
 采集环境要先把 Python、浏览器、ffmpeg 与可选的 GPU/容器跑通，再按信源分流网络；凭证只给授权账号、只存受保护位置、只授最小权限；依赖按项目隔离并固定版本。
-
-## 参考资料
-
-- Python 官方文档：https://docs.python.org/3/
-- ffmpeg 官方文档：https://ffmpeg.org/documentation.html
-- Docker 官方文档：https://docs.docker.com/
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

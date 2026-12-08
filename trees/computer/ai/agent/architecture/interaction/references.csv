@@ -1,0 +1,5 @@
+name,url,note
+AG-UI 事件参考（中断、工具调用、步骤事件如何支撑界面反馈）,https://docs.ag-ui.com/concepts/events,
+Nielsen Norman Group《Response Times: The 3 Important Limits》（0.1 / 1 / 10 秒阈值）,https://www.nngroup.com/articles/response-times-3-important-limits/,
+Nielsen Norman Group《10 Usability Heuristics》（系统状态可见性等原则）,https://www.nngroup.com/articles/ten-usability-heuristics/,
+Anthropic《Building effective agents》（人在环与检查点的工程视角）,https://www.anthropic.com/engineering/building-effective-agents,

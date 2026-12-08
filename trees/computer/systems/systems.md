@@ -30,10 +30,3 @@ name: "Computer Systems and Infrastructure"
 ## 一句话主线
 
 **指令集定义软硬件契约，操作系统与网络把单机扩成系统，电子学保证物理信号正确，AI 数据中心把算力变成可交付的基础设施；任何一层短板都会沿链路放大。**
-
-## 参考资料
-
-- Computer Systems: A Programmer's Perspective（Bryant & O'Hallaron）：https://csapp.cs.cmu.edu/
-- Operating Systems: Three Easy Pieces：https://pages.cs.wisc.edu/~remzi/OSTEP/
-- IETF RFC 1122, Requirements for Internet Hosts：https://www.rfc-editor.org/rfc/rfc1122
-- Uptime Institute Tier Standard（2026）：https://uptimeinstitute.com/tiers

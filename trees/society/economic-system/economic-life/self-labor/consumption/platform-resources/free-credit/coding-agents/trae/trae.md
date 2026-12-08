@@ -30,9 +30,3 @@ Trae CN：每月 500 积分，所有功能可用，2 个云端任务并发；签
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://www.trae.cn/pricing
-- https://www.trae.ai/pricing/
-- https://docs.trae.ai/ide/new-plans-and-billing

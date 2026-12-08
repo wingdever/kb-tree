@@ -61,8 +61,3 @@ name: "Browser-Use Agents"
 ## 一句话主线
 
 **浏览器 Agent 的价值来自「浏览器自带结构」：默认用 DOM/a11y 求快求稳，视觉只在必要时兜底；生产上把重复流程交给确定性脚本，把需要推理的少数步骤交给 Agent，并用审计与审批兜住不可信页面。**
-
-## 参考资料
-
-- Browser Use 官方仓库：https://github.com/browser-use/browser-use
-- Playwright 官方文档：https://playwright.dev

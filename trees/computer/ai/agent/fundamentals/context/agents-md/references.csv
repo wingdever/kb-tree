@@ -1,0 +1,6 @@
+name,url,note
+AGENTS.md 官方站（开放格式、示例、FAQ 与支持工具列表）,https://agents.md/,
+AgentProtocol：AGENTS.md 的约定性质、嵌套优先级与内容边界,https://agentprotocol.ai/agents-md/,
+LocalSkills：AGENTS.md 完整指南与 monorepo 优先级,https://localskills.sh/blog/agents-md-complete-guide,
+腾讯新闻《一个文件让 AI Coding 效率翻倍：AGENTS.md 实践指南》,https://view.inews.qq.com/a/20260506A0271500,
+GitHub awesome-copilot 的 create-agentsmd 技能说明,https://github.com/github/awesome-copilot,

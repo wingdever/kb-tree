@@ -1,0 +1,4 @@
+name,url,note
+Neural Machine Translation of Rare Words with Subword Units（BPE）,https://arxiv.org/abs/1508.07909,
+Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates（Unigram / SentencePiece）,https://arxiv.org/abs/1804.10959,
+Google's Neural Machine Translation System（WordPiece）,https://arxiv.org/abs/1609.08144,

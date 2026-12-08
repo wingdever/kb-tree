@@ -67,9 +67,3 @@ name: "Overseas Work"
 ## 一句话主线
 
 海外务工是一条**用真实劳动换居留资格**的路径：合法、可行，但成本主要是资格与时间而不是中介费；它给的是居留与账户，不是身份，路径选择要看"能不能长期留下、资历能不能带走、净结余是否真的更高"。
-
-## 参考资料
-
-- 国际劳工组织：移民工人的招聘与雇佣公平原则（招聘费不应由工人承担）：https://www.ilo.org/global/topics/labour-migration/lang--en/index.htm
-- 国际移民组织：全球劳务移民与招聘伦理相关出版物入口：https://www.iom.int/labour-mobility-and-human-development
-- 中国领事服务网：出国劳务与劳务合作的政策与风险提示：https://cs.mfa.gov.cn/

@@ -75,7 +75,3 @@ print(json.loads(response.choices[0].message.content))
 ## 一句话主线
 
 **`response_format: json_object` + 提示词里写明 JSON 并给示例 + 足够的 `max_tokens`；解析前处理空 `content`，别把 `stop` 当成格式一定正确。**
-
-## 参考资料
-
-- DeepSeek JSON Output 指南：https://api-docs.deepseek.com

@@ -84,9 +84,3 @@ name: "Agent Stack Selection"
 ## 一句话主线
 
 **平台按交付约束选，模型按节点任务选，工具按接口稳定性选；选型结论要写成“选择 + 理由 + 替代方案”，而不是一句品牌名。**
-
-## 参考资料
-
-- 知乎原文《从0到1开发一个商用 Agent（智能体），Agent零基础入门到精通》：https://zhuanlan.zhihu.com/p/1944072815566362307
-- 作者 CSDN 镜像：https://blog.csdn.net/m0_67612764/article/details/146060612
-- Anthropic《Building effective agents》（工作流与 Agent 的边界）：https://www.anthropic.com/engineering/building-effective-agents

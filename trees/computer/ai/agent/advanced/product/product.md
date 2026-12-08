@@ -118,8 +118,3 @@ Agent 的失败不是异常，是常态分布的一部分。四层兜底要提�
 ## 一句话主线
 
 产品化的核心是把**"能力"翻译成"可承诺的条件 + 可接受的失败方式 + 可解释的计量"**：三样写清楚，Agent 才从"能演示"变成"能交付"。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（能力边界与复杂度的取舍）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic 多 Agent 研究系统工程实录（真实系统的成本与失败率取舍）：https://www.anthropic.com/engineering/multi-agent-research-system

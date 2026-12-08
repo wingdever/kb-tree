@@ -78,10 +78,3 @@ name: "Trace Replay and Debugging"
 - 只做单条回放，没有成对 diff，排查全靠肉眼读几百行 JSON。
 
 > 判断：可观测性不是「有日志就算有」，而是「出事时能不能在半小时内锁定到具体一次工具调用」。达不到这个标准，就还停在猜的阶段。
-
-## 参考资料
-
-- OpenTelemetry GenAI 语义约定（模型与工具调用应记录的字段）：https://opentelemetry.io/docs/specs/semconv/gen-ai/
-- LangSmith 文档（trace 与数据集、回放工作流）：https://docs.smith.langchain.com
-- Langfuse 文档（trace、评分与数据集）：https://langfuse.com/docs
-- vcrpy（HTTP 录制与回放打桩）：https://github.com/kevin1024/vcrpy

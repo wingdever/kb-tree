@@ -58,12 +58,3 @@ YAGO、BabelNet 等也有开放或学术版本，但商用与再分发限制要�
 ## 一句话主线
 
 开放知识图谱可以作为 GraphRAG 的冷启动与实体底座：优先 Wikidata/OpenAlex 这类许可清晰的源，按实体取子图、保留来源与版本，再用私有语料补领域事实；先看许可与时效，再谈覆盖。
-
-## 参考资料
-
-- Wikidata 数据访问（CC0；SPARQL、dump 与 API）：https://www.wikidata.org/wiki/Wikidata:Data_access
-- DBpedia 官方文档（数据集、SPARQL 与许可）：https://www.dbpedia.org/
-- OpenAlex 官方文档（CC0 学术图谱与快照）：https://docs.openalex.org/
-- GeoNames 官方文档（地名数据与许可）：https://www.geonames.org/
-- ConceptNet 官方文档（常识图谱与数据格式）：https://conceptnet.io/
-- OpenStreetMap 官方文档（ODbL 许可与数据使用）：https://www.openstreetmap.org/

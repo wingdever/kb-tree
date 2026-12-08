@@ -12,7 +12,3 @@ name: "Chat Completions API Reference"
 ## 一句话主线
 
 **请求侧 20 个顶层字段中有 6 个是 DeepSeek 扩展或工具相关；响应侧把 `choices[].message` 与 `usage` 两层展开，流式只在末块给一次完整用量。**
-
-## 参考资料
-
-- DeepSeek Chat Completions API Reference：https://api-docs.deepseek.com

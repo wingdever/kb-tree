@@ -73,11 +73,3 @@ Agentic RL 不是给 Agent 加一块新知识，而是用环境反馈改变它�
 ## 一句话主线
 
 Agentic RL 增强的是“在环境里做对”的策略能力；验证器决定它能增强什么，也决定它会在哪里学会作弊。
-
-## 参考资料
-
-- Proximal Policy Optimization Algorithms（arXiv:1707.06347）：https://arxiv.org/abs/1707.06347
-- DeepSeekMath：GRPO（arXiv:2402.03300）：https://arxiv.org/abs/2402.03300
-- SWE-bench：Can Language Models Resolve Real-World GitHub Issues?（arXiv:2310.06770）：https://arxiv.org/abs/2310.06770
-- WebArena：A Realistic Web Environment for Building Autonomous Agents（arXiv:2307.13854）：https://arxiv.org/abs/2307.13854
-- AgentBench：Evaluating LLMs as Agents（arXiv:2308.03688）：https://arxiv.org/abs/2308.03688

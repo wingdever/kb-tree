@@ -43,7 +43,3 @@ name: "Context Caching and Cost"
 ## 一句话主线
 
 **把不变的内容固定在最前面，让重复请求只付新增部分的钱；命中率是可观测、可优化的工程指标，不是黑盒。**
-
-## 参考资料
-
-- DeepSeek API 文档：https://api-docs.deepseek.com

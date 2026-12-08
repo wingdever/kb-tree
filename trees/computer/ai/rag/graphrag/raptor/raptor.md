@@ -40,8 +40,3 @@ RAPTOR（Recursive Abstractive Processing for Tree-Organized Retrieval）用递�
 **用**：长文档、答案需跨多节综合、需要不同抽象层级上下文。
 
 **不用**：简单事实查询、语料小、延迟敏感、语料频繁变动（重建成本高）。
-
-## 参考资料
-
-- RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval：https://arxiv.org/abs/2401.18059
-- Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models：https://arxiv.org/abs/2409.04701

@@ -49,9 +49,3 @@ name: "SenseTime Group Inc."
 ## 一句话主线
 
 商汤的资本在开曼、运营实体在上海、业务分三条线：**签合同找合并范围内的境内实体，评估稳定性看治理结构，判断产品属性看它是不是真的面向普通消费者**。
-
-## 参考资料
-
-- 港交所披露：商汤集团 2025 年年报（开曼注册、日日新模型进展、注册办事处）：https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700723_c.pdf
-- 港交所披露：商汤集团股东周年大会通告（2014 年 10 月 15 日开曼注册、合并联属实体清单）：https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0601/2026060101589_c.pdf
-- 商汤科技官网：公司介绍与上市信息：https://www.sensetime.com/hk/about-index

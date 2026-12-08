@@ -94,9 +94,3 @@ name: "Free Quota Ledger"
 ## 一句话主线
 
 台账的价值是**把"免费的幻觉"变成可核对的数字**：剩多少、能跑多少次、什么时候没、没了换谁——四件事写清楚，薅羊毛才不至于在关键节点翻车。
-
-## 参考资料
-
-- 讯飞开放平台：星火套餐与免费包（额度、QPS、有效期）：https://www.xfyun.cn/activities/discount
-- 火山方舟：免费推理额度与开通管理（余量查询与共享规则）：https://docs.volcengine.com/docs/ark/free-inference-quota
-- 火山方舟产品页：各模型免费额度一览：https://www.volcengine.com/product/ark

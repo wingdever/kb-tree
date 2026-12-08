@@ -97,8 +97,3 @@ Agent 的活儿经常比一次 HTTP 请求长：等文件解析、等人工审�
 ## 一句话主线
 
 持久执行的全部功夫只有一条：**让每个步骤都能回答"如果现在重来，会多做哪一件事"**；答得出来，就把那件事做成幂等；答不出来，就不要让它出现在可恢复任务里。
-
-## 参考资料
-
-- Temporal 文档（工作流与活动、确定性重放）：https://docs.temporal.io
-- LangGraph 仓库（检查点与中断的实现参考）：https://github.com/langchain-ai/langgraph

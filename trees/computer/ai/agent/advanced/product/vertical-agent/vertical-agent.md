@@ -115,9 +115,3 @@ name: "Vertical Agent Three Elements"
 ## 一句话主线
 
 **垂直领域 Agent 的价值 = 确定的业务流程 × 私有的领域数据 × 可控的执行工具；模型只是把这些资产组织起来，任何一项缺失，产品都会退回演示。**
-
-## 参考资料
-
-- Anthropic《Building effective agents》：https://www.anthropic.com/engineering/building-effective-agents
-- 知识树《场景到 SOP 与流程》：trees/computer/ai/agent/advanced/product/zero-to-one/process-sop
-- 知识树《四步 RAG 基线流水线》：trees/computer/ai/rag/baseline-pipeline

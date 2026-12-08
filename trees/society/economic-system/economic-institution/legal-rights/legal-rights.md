@@ -60,10 +60,3 @@ name: "Legal Rights"
 法权不等于道德权利，也不等于实际控制。形式上合法的产权可能来自圈地、殖民或强制征收；事实上使用的权利可能缺少登记。分析法权，要同时看法律文本、执行能力、社会认可与分配后果。
 
 法权可以激励投资、降低交易成本与保护弱者，也可以制造垄断、阻碍进入与固化不平等。判断一项权利安排，不能只看“是否保护产权”，还要看谁被排除、补偿是否到位、公共品是否受损、争议是否有救济。
-
-## 参考资料
-
-- FAO, Voluntary Guidelines on the Responsible Governance of Tenure：https://www.fao.org/tenure/voluntary-guidelines/en/
-- World Bank, Land：https://www.worldbank.org/en/topic/land
-- WIPO, Intellectual Property：https://www.wipo.int/about-ip/en/
-- UNOHCHR, International Covenant on Economic, Social and Cultural Rights：https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-economic-social-and-cultural-rights

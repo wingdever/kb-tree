@@ -64,9 +64,3 @@ name: "Cloud-Hosted Agents"
 - 客户端承担了业务逻辑，换端行为不一致。
 - 云端进程用长期高权凭证，用户之间权限边界模糊。
 - 没有"会话结束"的明确定义，进程与存储长期泄漏。
-
-## 参考资料
-
-- VS Code Remote Development（远端开发的连接与工作区分层参考）：https://code.visualstudio.com/docs/remote/remote-overview
-- E2B 文档（云端沙箱执行环境的产品化形态）：https://e2b.dev/docs
-- Model Context Protocol 规范（云端工具与能力的接入方式）：https://modelcontextprotocol.io/specification

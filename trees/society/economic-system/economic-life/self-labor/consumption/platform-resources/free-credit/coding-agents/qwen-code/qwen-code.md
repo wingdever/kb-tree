@@ -30,8 +30,3 @@ Qwen OAuth 免费层每天 1,000 次请求；早期文档写 2,000 次/天，已
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://github.com/QwenLM/qwen-code
-- https://qwen.ai/blog?id=4074cca80393150c248e508aa62983f9cb7d27cd&from=research.latest-advancements-list

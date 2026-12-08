@@ -64,8 +64,3 @@ name: "File Integrity Baseline"
 - 比对按计划执行并与变更联动：正常变更后更新基线，未更新导致的告警会训练人忽略告警。
 - 输出要可行动：报"哪些文件新增/修改/删除"，附文件路径与包归属，而不是只报一个总数。
 - 基线不覆盖数据文件与日志，把范围控制住才能长期维护。
-
-## 参考资料
-
-- AIDE 手册：https://aide.github.io/
-- dpkg 手册：https://manpages.debian.org/dpkg

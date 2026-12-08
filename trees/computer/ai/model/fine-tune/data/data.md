@@ -52,8 +52,3 @@ name: "Fine-Tuning Data"
 ## 一句话主线
 
 微调数据要“有权、有覆盖、有清洗、有隔离”；只堆量，模型会学会更多噪声。
-
-## 参考资料
-
-- Self-Instruct: Aligning Language Models with Self-Generated Instructions（arXiv:2212.10560）：https://arxiv.org/abs/2212.10560
-- LIMA: Less Is More for Alignment（arXiv:2305.11206）：https://arxiv.org/abs/2305.11206

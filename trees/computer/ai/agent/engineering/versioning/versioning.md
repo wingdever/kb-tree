@@ -60,8 +60,3 @@ Agent 的行为由六样东西共同决定：模型、提示词、工具 schema�
 需要：有真实用户、有质量或成本压力、迭代频率高于每月一次、变更会引起行为差异（几乎所有 Agent 都符合）。
 
 不需要：内部一次性脚本、原型验证阶段、无状态单轮问答且错误代价极低。这些场景记一个 git commit 就够。
-
-## 参考资料
-
-- Anthropic：Building Effective Agents（评估与迭代的工程建议）：https://www.anthropic.com/research/building-effective-agents
-- LangSmith 文档（实验与版本对比）：https://docs.langchain.com

@@ -65,9 +65,3 @@ C ≈ 6 · N · D        （每参数每 token 约 6 FLOPs：前向+反向+更�
 ## 预训练评估
 
 主要看**训练 loss 曲线**与 held-out 的**困惑度（perplexity = e^cross-entropy loss**，越低越好，衡量模型对留出文本多"惊讶"），加上定期在标准 benchmark 上跑，跟踪能力涌现（而非只看终点）。监控数据管道各阶段损耗、重复率、污染检查。
-
-## 参考资料
-
-- Scaling Laws for Neural Language Models（Kaplan et al., 2020）：https://arxiv.org/abs/2001.08361
-- Training Compute-Optimal Large Language Models（Chinchilla）：https://arxiv.org/abs/2203.15556
-- Language Models are Few-Shot Learners（GPT-3）：https://arxiv.org/abs/2005.14165

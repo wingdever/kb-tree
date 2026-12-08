@@ -166,7 +166,3 @@ if response.stop_reason == "tool_use":
         messages=messages,
     )
 ```
-
-## 参考资料
-
-- Anthropic Tool Use 文档：https://docs.anthropic.com/en/docs/build-with-claude/tool-use

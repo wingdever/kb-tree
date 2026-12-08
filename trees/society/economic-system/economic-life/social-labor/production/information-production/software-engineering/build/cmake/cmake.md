@@ -53,8 +53,3 @@ target_link_libraries(app PRIVATE common)
 - 用 `file(GLOB ...)` 收集源文件；新增文件不会自动触发重新配置，构建系统可能漏编。
 - 把绝对路径、本机用户名、编译器路径硬编码进 `CMakeLists.txt`。
 - 在构建脚本里联网下载依赖却不做校验与锁定，破坏可重复构建。
-
-## 参考资料
-
-- CMake 官方教程：https://cmake.org/cmake/help/latest/guide/tutorial/
-- CMake 构建系统手册：https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html

@@ -53,7 +53,3 @@ AAIF 是 Linux Foundation 下的**定向基金**，给 Agent 开放协议与构�
 ## 一句话主线
 
 **AAIF 把 Agent 的关键协议与构件放进 Linux Foundation 的中立治理下——竞争留在模型与产品层，连接层成为公共基础设施；它的成立标志着协议战争以「无人独占」收场。**
-
-## 参考资料
-
-- Agentic AI Foundation 官网与 Linux Foundation 成立公告，未附固定链接

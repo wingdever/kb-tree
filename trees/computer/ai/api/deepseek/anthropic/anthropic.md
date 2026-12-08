@@ -94,7 +94,3 @@ message = client.messages.create(
 ## 一句话主线
 
 **换 base_url 和认证头即可用 Anthropic SDK 接入；字段等价但有专属差异——工具省略 `type`、`tool_result` 必须在文本前、思考模式回传完整内容、流式用量取最终 delta。**
-
-## 参考资料
-
-- Anthropic Messages API（DeepSeek 兼容层）：https://api-docs.deepseek.com

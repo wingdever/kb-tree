@@ -52,12 +52,3 @@ name: "Free Vector Search"
 ## 一句话主线
 
 免费向量检索的关键是**先把"维度 × 条数 × 4 字节"算清楚，再看额度是按存储、按乘积还是按查询给**：小数据量优先复用已有 Postgres，要托管再选专用库，并且记得免费档会回收闲置资源。
-
-## 参考资料
-
-- Pinecone 免费档额度（2GB、每月 100 万读/写、500 万嵌入 token）：https://www.pinecone.io/blog/turn-azure-data-into-an-ai-ready-knowledge-base
-- Pinecone 定价（超额阻断、月额度重置、Starter 示例负载）：https://www.pinecone.io/pricing/
-- Qdrant Cloud 免费档（0.5 vCPU/1GB RAM/4GB 磁盘、约 100 万 768 维、闲置 1 周挂起 4 周删除）：https://qdrant.tech/cloud/
-- Qdrant 定价页（免费档资源与超限后的升级路径）：https://qdrant.tech/pricing/
-- Upstash Vector 免费档（200M 向量×维度、1GB、每日 1 万查询、1536 维）：https://upstash.com/pricing/vector
-- 免费向量库汇总（Weaviate 10 万对象/Zilliz 5GB，二手来源待核）：https://agentdeals.dev/best/free-vector

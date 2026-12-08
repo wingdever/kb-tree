@@ -51,9 +51,3 @@ name: "Learn Claude Code Harness Course"
 ## 一句话主线
 
 **模型负责聪明，Harness 负责让聪明能落地；17 节就是从一条 Bash 命令走到一个可治理、可恢复、可协作的 Agent 运行环境。**
-
-## 参考资料
-
-- shareAI-lab/learn-claude-code：https://github.com/shareAI-lab/learn-claude-code
-- 课程站点：https://learn.shareai.run
-- 仓库 README（17 节主轨与旧 12 节说明）：https://github.com/shareAI-lab/learn-claude-code/blob/main/README.zh.md

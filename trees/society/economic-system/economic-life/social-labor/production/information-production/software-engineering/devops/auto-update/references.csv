@@ -1,0 +1,9 @@
+name,url,note
+The Update Framework（TUF）,https://theupdateframework.io/,
+Sparkle（macOS 自动更新）,https://sparkle-project.org/,
+electron-updater 文档,https://www.electron.build/auto-update,
+Squirrel.Windows,https://github.com/Squirrel/Squirrel.Windows,
+MSIX App Installer,https://learn.microsoft.com/windows/msix/app-installer/app-installer-file-overview,
+Android A/B 无缝更新,https://source.android.com/docs/core/ota/ab,
+rpm-ostree 原子系统,https://coreos.github.io/rpm-ostree/,
+Chrome Omaha 更新器,https://chromium.googlesource.com/chromium/src/+/main/components/omaha/,

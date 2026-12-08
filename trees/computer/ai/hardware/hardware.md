@@ -66,19 +66,3 @@ name: "Hardware for Large Models"
 ## 一句话主线
 
 能跑大模型的硬件分三层：**数据中心 GPU 做通用训练推理，专用 ASIC/NPU 做极致成本或延迟，端侧/消费硬件做本地与隐私**；选型先看内存与带宽，再看软件栈，最后才看峰值算力。
-
-## 参考资料
-
-- NVIDIA DGX B200：https://www.nvidia.com/en-us/data-center/dgx-b200/
-- NVIDIA GB200 NVL72：https://www.nvidia.com/en-us/data-center/gb200-nvl72/
-- AMD Instinct MI350：https://www.amd.com/en/products/accelerators/instinct/mi350.html
-- Intel Gaudi 3：https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html
-- Google Ironwood TPU：https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/
-- AWS Trainium：https://aws.amazon.com/ai/machine-learning/trainium/
-- 华为昇腾：https://www.hiascend.com/
-- 摩尔线程：https://www.mthreads.com/
-- Cerebras CS-4：https://www.cerebras.ai/blog/introducing-cerebras-cs-4
-- Apple M5 Ultra：https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/
-- NVIDIA RTX 5090：https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/
-- Qualcomm Snapdragon X2 Elite：https://www.qualcomm.com/snapdragon/laptops-and-tablets/consumer/ai
-- AMD Versal：https://www.amd.com/en/products/adaptive-socs-and-fpgas/versal.html

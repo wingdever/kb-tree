@@ -112,13 +112,3 @@ Agent 资料最容易错在“内容是对的，但版本已经不对”。拿�
 ## 一句话主线
 
 **从可决策的问题出发，先拿一手材料，再用二手材料当地图；每条结论都带版本、证据和一次可复现的验证。**
-
-## 参考资料
-
-- Anthropic 工程博客《Building effective agents》（Agent 与工作流的分界、模式与限制）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic 工程博客《Effective context engineering for AI agents》（上下文预算与压缩）：https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
-- OpenAI Agents SDK 官方文档（agents、tools、handoffs、guardrails、tracing）：https://openai.github.io/openai-agents-python/
-- Model Context Protocol 官方规范（工具与上下文接入标准，按当前版本查阅）：https://modelcontextprotocol.io/specification/
-- Model Context Protocol 规范仓库（官方 GitHub，规范变更与 issue）：https://github.com/modelcontextprotocol/modelcontextprotocol
-- GitHub Docs：Understanding GitHub Code Search syntax（代码搜索语法与限定符）：https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax
-- arXiv 预印本库（Agent、评测与上下文工程论文的原始入口）：https://arxiv.org/

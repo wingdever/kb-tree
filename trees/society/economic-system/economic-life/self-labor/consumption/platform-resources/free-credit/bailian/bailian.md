@@ -58,10 +58,3 @@ name: "Bailian New User Quota"
 ## 一句话主线
 
 百炼的免费额度是**按模型发放的试用装**：宽度靠多模型，深度只有每款百万 token 和 90 天，它适合把选型做完，不适合把服务跑起来。
-
-## 参考资料
-
-- 阿里云百炼：免费 Tokens 领取条件、额度查询与"用完即停"：https://developer.aliyun.com/article/1781497
-- 阿里云百炼：7000 万 token 新人额度规则（90 天、华北 2、额度独立）：https://developer.aliyun.com/article/1762121
-- 阿里云百炼：双十一期间额度与 Token Plan 口径（sk-sp 密钥不抵扣）：https://developer.aliyun.com/article/1782040
-- 阿里云百炼产品页（开通入口）：https://www.aliyun.com/product/bailian

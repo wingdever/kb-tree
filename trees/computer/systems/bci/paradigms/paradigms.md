@@ -49,9 +49,3 @@ name: "BCI Paradigms"
 ## 一句话主线
 
 范式是信号、任务与使用者的匹配：非侵入式以低风险换较低信息量，侵入式以手术风险换高信号质量；P300/SSVEP/运动想象各有适用边界，选型先看使用者与任务，再看风险与运维。
-
-## 参考资料
-
-- Zhang et al., Brain–computer interfaces: the innovative key to unlocking neurological conditions（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC11392146/
-- Silva et al., The speech neuroprosthesis, Nature Reviews Neuroscience（2024）：https://doi.org/10.1038/s41583-024-00819-9
-- NIH BRAIN Initiative：https://braininitiative.nih.gov/

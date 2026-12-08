@@ -35,9 +35,3 @@ name: "PCB Stackup and Vias"
 ## 边界
 
 层叠设计要与制造能力匹配：最小线宽/间距、孔径、板厚、铜厚、阻抗公差都要问工厂。教科书阻抗公式是近似，实际要由板厂用场求解器计算。层数增加不一定降低 EMI；回流路径与分割比层数更关键。
-
-## 参考资料
-
-- Wikipedia, Printed circuit board：https://en.wikipedia.org/wiki/Printed_circuit_board
-- IPC, 标准与设计指南：https://www.ipc.org/
-- Wikipedia, Via (electronics)：https://en.wikipedia.org/wiki/Via_(electronics)

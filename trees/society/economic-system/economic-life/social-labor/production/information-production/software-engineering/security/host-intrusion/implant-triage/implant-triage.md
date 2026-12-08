@@ -41,8 +41,3 @@ name: "Implant Triage"
 5. **单元与二进制互相印证**：单元名与实际执行路径、二进制是否在包内，三者不一致即视为手写单元。
 6. **按顺序清理**：先禁用自启，再终止进程，最后删除文件；顺序反了会被自启机制重新拉起。
 7. **重启后再复查**：清理完成不等于结束，重启一次并复查自启清单与进程，确认没有第二套机制。
-
-## 参考资料
-
-- systemd.unit 手册：https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
-- dpkg 手册：https://manpages.debian.org/dpkg

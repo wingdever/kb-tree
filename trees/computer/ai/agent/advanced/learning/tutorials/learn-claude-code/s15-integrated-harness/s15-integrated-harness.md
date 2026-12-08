@@ -32,8 +32,3 @@ name: "S15 Integrated Harness"
 ## 一句话
 
 Harness 的复杂度在循环外，循环本身仍然只有几行。
-
-## 参考资料
-
-- 课程 README（第 15 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s15_integrated_harness/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s15_integrated_harness/code.py

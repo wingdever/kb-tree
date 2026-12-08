@@ -46,9 +46,3 @@ name: "Computer Organization in Practice"
 - 只记概念不做测量，知识停留在名词层面。
 - 用微基准推断整体性能，忽略真实负载特征。
 - 忽视硬件现实，写出缓存不友好或同步开销巨大的代码。
-
-## 参考资料
-
-- Computer Organization and Design（Patterson & Hennessy）：https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6
-- Computer Systems: A Programmer's Perspective（Bryant & O'Hallaron）：https://csapp.cs.cmu.edu/
-- perf wiki：https://perf.wiki.kernel.org/

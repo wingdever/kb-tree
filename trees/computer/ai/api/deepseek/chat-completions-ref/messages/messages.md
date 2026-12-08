@@ -75,7 +75,3 @@ name: "Chat Messages Schema"
 ## 一句话主线
 
 **user/tool 的 content 可以是字符串或带 `type` 的 parts 数组；图片用 `image_url`、文件用 `file_id`/`file_data` 二选一，assistant 的 `prefix` 是 Beta 续写入口。**
-
-## 参考资料
-
-- DeepSeek Chat Completions API Reference：https://api-docs.deepseek.com

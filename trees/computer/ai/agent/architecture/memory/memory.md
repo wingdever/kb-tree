@@ -128,12 +128,3 @@ name: "Agent Memory"
 3. **最后做自动抽取的语义记忆**：等前两步稳定、命中率可测之后再开。
 
 跳过前两步直接做自动抽取，得到的通常不是记忆，而是一个会自我强化的谣言库。
-
-## 参考资料
-
-- MemGPT: Towards LLMs as Operating Systems（Packer et al., 2023）：分层记忆与自主换页的早期完整设计，arXiv:2310.08560，https://arxiv.org/abs/2310.08560
-- Generative Agents: Interactive Simulacra of Human Behavior（Park et al., 2023）：记忆流、反思与检索打分的组合方式，arXiv:2304.03442，https://arxiv.org/abs/2304.03442
-- Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory（Chhikara et al., 2025）：抽取—更新—检索三段式与工业界评测口径，arXiv:2504.19413，https://arxiv.org/abs/2504.19413
-- Zep: A Temporal Knowledge Graph Architecture for Agent Memory（Rasmussen et al., 2025）：以时间知识图谱处理事实过期与冲突覆盖，arXiv:2501.13956，https://arxiv.org/abs/2501.13956
-- Anthropic, Effective context engineering for AI agents：把记忆与上下文窗口的分工讲清楚，https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
-- LangGraph 文档，Persistence：checkpointer 与 thread 级状态的实际实现方式，https://docs.langchain.com/oss/python/langgraph/persistence

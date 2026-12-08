@@ -53,11 +53,3 @@ name: "Crawler Components and Stack"
 ## 一句话主线
 
 爬虫由发现调度、抓取、渲染、解析、去重、限速、存储与监控组成；选型按规模与合规约束走，单机能解决就不上分布式，渲染只给必要页面，存储分层，抓取量不等于数据质量。
-
-## 参考资料
-
-- Scrapy 2.x 官方文档（架构与组件）：https://docs.scrapy.org/en/latest/topics/architecture.html
-- Redis 官方文档（集合、有序集合与队列）：https://redis.io/docs/latest/
-- Apache Kafka 官方文档（高吞吐 URL 流与分区）：https://kafka.apache.org/documentation/
-- Playwright 官方文档（浏览器渲染与网络拦截）：https://playwright.dev/docs/
-- OpenSearch 官方文档（全文检索与索引）：https://docs.opensearch.org/

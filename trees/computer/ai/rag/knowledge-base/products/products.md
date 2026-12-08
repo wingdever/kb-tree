@@ -46,16 +46,3 @@ name: "Knowledge Base Products"
 > 判断：没有“最好的知识库产品”，只有“与现有生态、权限边界和检索评测最匹配的产品”。先用自己的一批真实文档和 20–50 条查询做小范围试用，比较召回、引用支撑、权限隔离和迁移成本，再谈采购。
 
 生态匹配通常比功能多寡更重要：已经在飞书/企微/钉钉的组织，换一套独立 Wiki 的隐性成本往往高于功能收益；技术团队的重心在 Jira 时，Confluence 的集成优势也很难被纯文档工具替代。
-
-## 参考资料
-
-- HappySupport《Best Knowledge Base Software 2026: 10 Tools Compared》（2026-11-25）：https://www.happysupport.ai/en/blog/best-knowledge-base-software
-- ONES《10 Best Knowledge Base Platforms for 2026》（2026-07-24）：https://ones.com/blog/10-best-knowledge-base-platforms-for-2026-our-top-picks/
-- 飞书知识库产品页：https://www.feishu.cn/product/wiki
-- 腾讯乐享 AI 知识库产品页：https://www.tencentcloud.com/zh/products/lexiang
-- 腾讯 ima 官网：https://ima.qq.com/
-- 腾讯云《WorkBuddy 企业 ima 知识库》：https://cloud.tencent.cn/document/product/1831/134397
-- Glean 企业 AI 平台：https://glean.com
-- GitBook 文档平台：https://gitbook.com/docs/documentation/zh
-- BookStack 官方站：https://www.bookstackapp.com/
-- Microsoft Learn《SharePoint Knowledge Base（预览）》：https://learn.microsoft.com/en-us/sharepoint/sharepoint-knowledge-base

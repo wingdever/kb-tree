@@ -37,8 +37,3 @@ name: "Mechanical Properties"
 ## 一句话主线
 
 **力学性能是“刚度、强度、韧性、寿命”的组合；先问载荷类型，再问失效模式。**
-
-## 参考资料
-
-- NIST, Materials Science and Engineering Division：https://www.nist.gov/mml/materials-science-and-engineering-division
-- OpenStax, Chemistry 2e：https://openstax.org/details/books/chemistry-2e

@@ -63,9 +63,3 @@ links = [a.get("href") for a in soup.select("a[href]")]
 ## 一句话主线
 
 BeautifulSoup 把 HTML 变成可查询的树，解决“静态页面怎么稳定抽字段”；它只覆盖解析这一段，抓取、渲染、去重、更新仍要由整条链路补齐。
-
-## 参考资料
-
-- BeautifulSoup 4 官方文档（解析器与选择器说明）：https://www.crummy.com/software/BeautifulSoup/bs4/doc/
-- W3C HTML 规范（DOM 与文档语义）：https://html.spec.whatwg.org/
-- CSS Selectors Level 4（选择器语义）：https://www.w3.org/TR/selectors-4/

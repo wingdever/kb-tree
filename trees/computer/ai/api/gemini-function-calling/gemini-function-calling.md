@@ -218,7 +218,3 @@ Google Gen AI SDK 可把本地 MCP server 作为工具直接传入（通过 `mcp
 
 - 并行返回多个 `functionCall` 时，回灌的 `functionResponse` 顺序必须与之一致。
 - 不要在多个轮次间交错 functionCall / functionResponse parts。
-
-## 参考资料
-
-- Gemini Function Calling 官方文档：https://ai.google.dev/gemini-api/docs/function-calling

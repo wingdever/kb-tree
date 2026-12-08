@@ -99,9 +99,3 @@ name: "Cloud Workspace"
 ## 一句话主线
 
 工作区设计的核心是**分清"会消亡的"和"要留下的"**：能重建的交给镜像与可写层，只有用户真正在意的东西才进持久卷——判错一处，要么数据丢，要么磁盘满。
-
-## 参考资料
-
-- Docker 镜像与 digest（固定版本的做法）：https://docs.docker.com
-- Kubernetes 存储与资源配额概念：https://kubernetes.io/docs
-- XFS 项目配额（按目录限制磁盘用量）：https://docs.kernel.org/filesystems/xfs/

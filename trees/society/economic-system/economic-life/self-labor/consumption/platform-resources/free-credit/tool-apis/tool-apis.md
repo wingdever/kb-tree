@@ -85,14 +85,3 @@ Cloudflare Workers AI 是少数"每天固定送、不需要新用户资格"的�
 ## 一句话主线
 
 工具型 API 的免费额度要按**单位**读、按**池**算、按**刷新周期**用：翻译看并发、嵌入看神经元、OCR 看共享次数、ASR 看小时——四项都不是"有多少 token"能回答的问题。
-
-## 参考资料
-
-- Cloudflare Workers AI 定价（每天 10,000 Neurons、UTC 零点重置）：https://developers.cloudflare.com/workers-ai/platform/pricing
-- 百度翻译开放平台：通用翻译 API 服务升级说明（标准版不限字符量、QPS 1）：https://fanyiapp.cdn.bcebos.com/api/doc/%E7%99%BE%E5%BA%A6%E7%BF%BB%E8%AF%91%E5%BC%80%E6%94%BE%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BF%BB%E8%AF%91API%E6%9C%8D%E5%8A%A1%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E.pdf
-- 百度翻译 API 开通页（标准版与高级版档位）：https://fanyi-api.baidu.com/
-- 腾讯云文字识别定价（1,000 次/月共享池、一次性资源包、老账号后付费）：https://buy.cloud.tencent.com/pricing/ocr
-- 阿里云 Paraformer 计量计费（每月 36,000 秒免费、语音段计费）：https://help.aliyun.com/zh/isi/developer-reference/metering-and-billing
-- 阿里云录音文件识别接口说明（试用版 3 个月、每 24 小时 2 小时）：https://help.aliyun.com/zh/isi/user-guide/api-reference-2
-- 知乎：2026 年仍有官方免费额度的 Embedding 入口对比（线索来源，数字以各平台官方页为准）：https://zhuanlan.zhihu.com/p/2069067583622475996?utm_medium=openapi_platform&utm_source=b38f6831b176
-- 知乎：做小产品视频转文字怎么接（阿里云每月免费时长的实践视角）：https://zhuanlan.zhihu.com/p/2105722685451941231?utm_medium=openapi_platform&utm_source=b38f6831b176

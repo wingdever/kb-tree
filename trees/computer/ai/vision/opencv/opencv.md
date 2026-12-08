@@ -27,9 +27,3 @@ OpenCV 是开源计算机视觉库，提供图像读写、颜色空间、滤波�
 ## 边界
 
 OpenCV 不是深度学习框架：DNN 模块能加载 ONNX 等模型，但训练要用 PyTorch/TensorFlow。`cv2.imshow` 需要 GUI 后端，服务器/无显示环境要用 headless 版。BGR/RGB 混用、`uint8` 溢出、ROI 视图共享、通道顺序错误是最常见 bug。多线程调用同一 `Mat` 要自己同步。
-
-## 参考资料
-
-- OpenCV 官方文档：https://docs.opencv.org/
-- OpenCV Python 教程：https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
-- OpenCV `Mat`：https://docs.opencv.org/4.x/d3/d63/classcv_1_1Mat.html

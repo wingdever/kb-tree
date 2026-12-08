@@ -32,8 +32,3 @@ name: "S07 Skill Loading"
 ## 一句话
 
 先给目录，再按需加载正文。
-
-## 参考资料
-
-- 课程 README（第 07 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s07_skill_loading/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s07_skill_loading/code.py

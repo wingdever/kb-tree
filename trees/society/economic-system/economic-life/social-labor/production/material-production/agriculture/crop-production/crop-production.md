@@ -66,10 +66,3 @@ name: "Crop Production Principles"
 ## 一句话主线
 
 作物生产是把品种放到合适的环境里，用可复盘的管理把光热水肥变成产量与品质；先找限制因子，再决定播期、密度、水肥与轮作，比单项技术堆叠更重要。
-
-## 参考资料
-
-- FAO, Conservation Agriculture：https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/zh/
-- FAO, The International Code of Conduct for the Sustainable Use and Management of Fertilizers（4R 养分管理）：https://openknowledge.fao.org/server/api/core/bitstreams/a8edc4fb-1614-426b-b21c-440fff19c46b/content
-- UMass Amherst, Essential Elements of IPM：https://www.umass.edu/agriculture-food-environment/pesticide-education/massachusetts-core-supplement/integrated-pest-management-ipm/essential-elements-of-ipm
-- G×E×M 与产量潜力：https://pmc.ncbi.nlm.nih.gov/articles/PMC7438886/

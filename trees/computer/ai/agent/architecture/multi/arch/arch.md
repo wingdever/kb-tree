@@ -74,10 +74,3 @@ name: "Multi-Agent Architecture Patterns"
 ## 一句话主线
 
 多智能体是**用协调成本换上下文效率**：拆得对，每个 Agent 只读自己该读的；拆得错，只是在多个上下文里重复同一场混乱。
-
-## 参考资料
-
-- Anthropic 工程博客《How we built our multi-agent research system》：https://www.anthropic.com/engineering/multi-agent-research-system
-- AutoGen 论文：https://arxiv.org/abs/2308.08155
-- MetaGPT 论文：https://arxiv.org/abs/2308.00352
-- 《Why Do Multi-Agent LLM Systems Fail?》（MAST）：https://arxiv.org/abs/2503.13657

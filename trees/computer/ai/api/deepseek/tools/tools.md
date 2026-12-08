@@ -46,7 +46,3 @@ HTTP 响应体直接流式输出音频：wav 为 `audio/wav`，pcm 为 24 kHz、
 ## 一句话主线
 
 **五个独立端点各管一种能力：Search/Fetch 补信息，OCR/ASR/TTS 处理文件与语音；按次、按页、按时长、按字符分别计费。**
-
-## 参考资料
-
-- DeepSeek 内置工具 API（Search / Fetch / OCR / ASR / TTS）：https://api-docs.deepseek.com

@@ -1,0 +1,4 @@
+name,url,note
+Scrapy 2.x 官方文档（架构与数据流）,https://docs.scrapy.org/en/latest/topics/architecture.html,
+Scrapy 2.x 官方文档（设置项参考）,https://docs.scrapy.org/en/latest/topics/settings.html,
+Scrapy 2.x 官方文档（Spider 与选择器）,https://docs.scrapy.org/en/latest/topics/spiders.html,

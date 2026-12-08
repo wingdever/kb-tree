@@ -243,13 +243,3 @@ CodeBuddy 的云端形态 CloudAgent 把 A2A 做成平台能力：外部 Agent �
 ## 一句话主线
 
 **CodeBuddy 的价值不只是“会写代码”，而是能被 REST、ACP、A2A 与 SDK 从外部驱动的代码执行体：REST 派活、ACP 接客户端、A2A 接其他 Agent、SSE 收事件、审批回填、权限收窄；界面只是客户端，人只在目标、审批与验收处出现。**
-
-## 参考资料
-
-- CodeBuddy Code ACP 协议集成（`--acp`、Zed 配置、工具代理、命令推送与 Agent Teams 扩展）：https://www.codebuddy.ai/docs/cli/acp-protocol
-- CodeBuddy Code CLI 参考（2026-10-26，`--a2a` 的 stdio 入口、任务方法与 `--acp` 互斥）：https://www.codebuddy.ai/docs/zh/cli/cli-reference
-- CodeBuddy Code 环境变量参考（2026-11-25，出站 A2A 开关与 Agent Card 发现缓存）：https://www.codebuddy.ai/docs/zh/cli/env-vars
-- 腾讯云 CloudAgent 课程（A2A 多智能体协作与沙箱编码 Agent）：https://cloud.tencent.com/edu/learning/course-4659-82951
-- CodeBuddy Code HTTP API（Beta，REST 与 `/api/v1/acp` 两套接口、端点与认证）：https://www.codebuddy.ai/docs/cli/http-api
-- CodeBuddy Agent SDK（TypeScript / Python 的程序化调用与会话）：https://www.codebuddy.ai/docs/cli/sdk
-- CodeBuddy OpenAPI 文档（服务地址、API Key 与鉴权头）：https://copilot.tencent.com/apiDocs/index.html

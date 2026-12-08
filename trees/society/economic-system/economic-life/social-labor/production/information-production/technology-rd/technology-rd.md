@@ -48,10 +48,3 @@ name: "Technology Research and Development"
 常用指标包括研发投入强度、项目周期、TRL 进展、原型指标、良率、技术转移成功率、专利与许可收入。研发投入不等于创新产出；论文、专利、样机也不能直接当商业成功。指标要结合阶段与行业，不能用一套口径比较所有项目。
 
 科技研发不能替代科学研究、工程设计、制造与市场验证。它把可能性推进到可验证的技术方案，但不保证可交付、可盈利或可持续。研发结论有适用条件，超出条件就要重新验证，不能直接外推。
-
-## 参考资料
-
-- OECD, Frascati Manual 2015：https://www.oecd.org/en/publications/frascati-manual-2015_9789264239012-en.html
-- UNESCO Institute for Statistics, Research and Development：https://uis.unesco.org/en/topic/research-and-development
-- NASA, Technology Readiness Levels：https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/
-- ISO 56002 Innovation management：https://www.iso.org/standard/68221.html

@@ -26,8 +26,3 @@ name: "Network Switch"
 ## 边界
 
 MAC 表容量、背板带宽、缓冲区与队列决定拥塞表现；多口同时满速可能丢包。STP 收敛慢，RSTP/ MSTP 改善但仍有环路风险；VLAN 配置错误会把广播域接错。交换机不防 ARP 欺骗、MAC 泛洪与环路风暴，需要额外安全策略。
-
-## 参考资料
-
-- IEEE 802.1 标准：https://www.ieee802.org/1/
-- Linux 网桥文档：https://www.kernel.org/doc/html/latest/networking/bridge.html

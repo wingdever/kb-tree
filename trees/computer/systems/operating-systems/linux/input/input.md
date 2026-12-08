@@ -26,9 +26,3 @@ Linux 输入子系统把键盘、鼠标、触摸板、触摸屏、手柄等设�
 ## 边界
 
 `/dev/input/event*` 权限通常只给 `input` 组或 root；容器/Flatpak 需要设备授权。libinput 不是驱动，它不替代内核；内核不报事件，libinput 也看不到。Wayland 合成器独占输入，X11 的全局抓键工具在 Wayland 下可能失效。触摸板手势因硬件、固件与合成器而异，不能照搬某个发行版配置。
-
-## 参考资料
-
-- libinput 文档：https://wayland.freedesktop.org/libinput/doc/latest/
-- Linux 内核 Input 子系统：https://www.kernel.org/doc/html/latest/input/
-- Linux man-pages, evdev：https://man7.org/linux/man-pages/man4/evdev.4.html

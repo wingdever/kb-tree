@@ -28,9 +28,3 @@ name: "Agent Fundamentals"
 ## 一句话主线
 
 先分清 Agent 与工作流、聊天机器人的边界，再把上下文当预算分配（指令优先、证据其次），最后按变化频率决定知识放提示、放检索还是放权重。
-
-## 参考资料
-
-- Anthropic《Effective context engineering for AI agents》（2025-09-29；上下文是稀缺预算）：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
-- Anthropic《Building effective agents》（2024-12-19；Agent 与工作流的分界）：https://www.anthropic.com/engineering/building-effective-agents
-- ReAct 论文（arXiv:2210.03629；推理与行动交错的原始动机）：https://arxiv.org/abs/2210.03629

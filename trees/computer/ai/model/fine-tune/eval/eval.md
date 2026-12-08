@@ -47,8 +47,3 @@ name: "Fine-Tuning Evaluation"
 ## 一句话主线
 
 微调评估不是“跑个分”，而是证明它比好提示词下的基座更好，且没有把别的能力弄坏。
-
-## 参考资料
-
-- MMLU: Measuring Massive Multitask Language Understanding（arXiv:2009.03300）：https://arxiv.org/abs/2009.03300
-- HELM: Holistic Evaluation of Language Models：https://crfm.stanford.edu/helm/

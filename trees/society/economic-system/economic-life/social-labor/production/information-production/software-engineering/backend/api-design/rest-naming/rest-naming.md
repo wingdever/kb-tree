@@ -41,9 +41,3 @@ REST 是一种 API 架构风格，不是“用 JSON 发 HTTP 请求”的同义�
 - 返回裸数组、无分页、无稳定排序，客户端无法增量同步。
 - 把内部枚举、数据库主键、异常堆栈直接暴露给外部。
 - 版本策略只靠 URL 前缀，不定义字段兼容与弃用期。
-
-## 参考资料
-
-- RFC 9110, HTTP Semantics：https://www.rfc-editor.org/rfc/rfc9110
-- Google API Design Guide：https://cloud.google.com/apis/design
-- RFC 7396, JSON Merge Patch：https://www.rfc-editor.org/rfc/rfc7396

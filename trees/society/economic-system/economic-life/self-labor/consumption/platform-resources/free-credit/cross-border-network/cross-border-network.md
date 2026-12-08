@@ -68,11 +68,3 @@ name: "Compliant Cross-Border Network Access"
 ## 一句话主线
 
 跨境网络访问没有免费通道：**合规的信道必须经批准、由有资质的一方提供并计费**；免费的只有镜像、缓存与 CDN 分发——先判断自己要的是"取内容"还是"建连接"，再决定花不花这笔钱。
-
-## 参考资料
-
-- 《中华人民共和国计算机信息网络国际联网管理暂行规定》（国际出入口信道与处罚条款）：https://www.gov.cn/gongbao/content/2000/content_60531.htm
-- 《中华人民共和国电信条例》（国际通信设施与业务经营许可）：https://www.gov.cn/gongbao/content/2000/content_60531.htm
-- 阿里云全球加速产品文档（计费方式与接入形态）：https://help.aliyun.com/zh/ga
-- 腾讯云全球应用加速 GAAP 产品文档：https://cloud.tencent.com/document/product/608
-- Cloudflare 免费套餐说明（CDN、DNS 与节点覆盖范围）：https://www.cloudflare.com/plans/

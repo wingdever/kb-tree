@@ -59,8 +59,3 @@ name: "Intent Recognition and Slot Filling"
 - **八大准确率策略**：清晰互斥的意图定义（消边界歧义）、few-shot 样本、强约束 JSON 输出、负面约束、意图互斥拆分、统一实体 schema、模型分级选型、置信度阈值+实体黑白名单校验、规则前置、多轮上下文联动、数据迭代闭环。
 - **别用 Agent 循环做意图识别**——它是前置路由，不是开放推理任务。
 - **测试集**：意图识别测试集 + 意图生成（生成式扩展用户意图）。
-
-## 参考资料
-
-- Speech and Language Processing（Jurafsky & Martin, 3rd ed.）：https://web.stanford.edu/~jurafsky/slp3/
-- BERT for Joint Intent Classification and Slot Filling：https://arxiv.org/abs/1902.10909

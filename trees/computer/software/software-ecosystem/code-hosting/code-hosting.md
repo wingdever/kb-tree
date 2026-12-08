@@ -66,7 +66,3 @@ CI/CD 的部署侧归云原生与 DevOps 子生态（尚未展开）。
 ## 一句话主线
 
 **代码托管生态是「Git 工作树 + Forge 治理面 + 两层 MCP」的组合；Agent 能操作仓库，但真正保证安全的是分支规则、必需检查与最小权限，而不是接口有多顺。**
-
-## 参考资料
-
-- GitHub MCP Server 仓库：https://github.com/github/github-mcp-server

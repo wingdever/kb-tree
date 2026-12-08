@@ -175,13 +175,3 @@ Agent 想在界面上渲染组件时，有两种分工：
 ## 什么时候不必用
 
 纯单轮问答、没有共享状态也没有工具展示需求时，直接一次 HTTP 返回更快；自建私有协议只在"永远只有一个前端"时才划算——一旦要接第二个客户端（移动端、Slack、终端），重写接线的成本会超过一开始就用协议。
-
-## 参考资料
-
-- AG-UI 事件参考（8 族事件与字段）：https://docs.ag-ui.com/concepts/events
-- AG-UI 工具概念（前端工具 vs 后端工具、工具调用生命周期、`error` 语义）：https://docs.ag-ui.com/concepts/tools
-- AG-UI 核心架构（设计原则、`HttpAgent`、传输、状态）：https://docs.ag-ui.com/concepts/architecture
-- 协议仓库与 1.0 变更说明（MIT）：https://github.com/ag-ui-protocol/ag-ui
-- AG-UI 1.0 发布说明：https://www.copilotkit.ai/blog/ag-ui-1.0
-- 微软 Agent Framework 的 AG-UI 接入（`MapAGUIServer`、SSE 保活、会话延续）：https://learn.microsoft.com/agent-framework/integrations/ag-ui/getting-started
-- 阿里云 AgentCore 的 AG-UI 实践细节（事件 id、`afterSequence` 重连、stop 语义）：https://help.aliyun.com/zh/agentcore/ag-ui-protocol-reference

@@ -66,9 +66,3 @@ RAG 索引可以重建，知识库不能只靠索引存在；索引坏了可以�
 - 只做检索，不做评估，无法判断新增内容是否真的提升了可用性。
 - 把模型记忆当知识库，无法溯源，也无法纠正。
 - 过度建模，本体和关系设计得很漂亮，但查询用不上。
-
-## 参考资料
-
-- Retrieval-Augmented Generation for Large Language Models: A Survey：https://arxiv.org/abs/2312.10997
-- W3C SKOS 参考（知识组织体系）：https://www.w3.org/TR/skos-reference/
-- W3C OWL 2 概览（本体语言）：https://www.w3.org/TR/owl2-overview/

@@ -14,8 +14,3 @@ name: "Vector Databases and ANN Indexes"
 - **该上**：需要毫秒级相似查询，且数据规模已超出内存暴力扫描。
 - **别上**：数据量很小，或查询本质是精确键匹配与事务操作。
 - 2026 模式：前 90 天用嵌入式（LanceDB、Chroma、FAISS），毕业到生产再迁专用库。
-
-## 参考资料
-
-- Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs：https://arxiv.org/abs/1603.09320
-- Billion-scale similarity search with GPUs（FAISS）：https://arxiv.org/abs/1702.08734

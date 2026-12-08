@@ -34,9 +34,3 @@ name: "Graph Structures"
 ## 边界
 
 图算法的复杂度依赖 V 与 E 的定义；稠密图用邻接矩阵，稀疏图用邻接表。最短路不等于最快路：边权要按实际代价设计。拓扑排序不唯一；最小生成树不保证任意两点路径最短。
-
-## 参考资料
-
-- NIST Dictionary, graph：https://xlinux.nist.gov/dads/HTML/graph.html
-- CP-Algorithms, graph traversal：https://cp-algorithms.com/graph/breadth-first-search.html
-- CP-Algorithms, Dijkstra：https://cp-algorithms.com/graph/dijkstra.html

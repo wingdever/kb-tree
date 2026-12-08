@@ -58,11 +58,3 @@ name: "Scientific Research"
 评价科研不能只看论文数量、期刊名称或引用数。要看问题价值、方法质量、证据强度、开放程度、实际影响和伦理合规。不同学科的评价标准不同，不能用一套指标跨领域排序。
 
 科学研究不能替代产品开发、工程交付、媒体传播或政策执行。它提供的是可检验的知识基础，不是所有问题的即时答案。结论有适用条件，超出条件就是外推，不是发现。
-
-## 参考资料
-
-- ICMJE, Recommendations：https://www.icmje.org/recommendations/
-- UNESCO, Open Science：https://www.unesco.org/en/open-science
-- PRISMA, Reporting Guidelines：http://www.prisma-statement.org/
-- EQUATOR Network, Reporting Guidelines：https://www.equator-network.org/
-- OpenAlex, 开放学术图谱：https://openalex.org/

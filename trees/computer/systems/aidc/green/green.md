@@ -38,8 +38,3 @@ AIDC 的“绿色”不是一句口号，而是可计量的效率、可核对的
 ## 一句话主线
 
 绿色要看 PUE、WUE、CUE 三个口径一起；只降一个指标，常把成本转移到另一个指标。
-
-## 参考资料
-
-- IEA Data Centres and Data Transmission Networks（2026）：https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks
-- ASHRAE Thermal Guidelines for Data Processing Environments（2026）：https://www.ashrae.org/technical-resources/bookstore/thermal-guidelines-for-data-processing-environments

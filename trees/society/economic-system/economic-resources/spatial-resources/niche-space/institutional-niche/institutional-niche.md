@@ -52,10 +52,3 @@ name: "Institutional Niche Space"
 常用指标包括准入覆盖率、许可数量、互操作程度、网络集中度、信任度、流动性、抵押折扣与排他成本。制度生态位的承载力不是自然承载力，而是规则执行、信任与资产负债表能支撑的接入量。
 
 制度生态位不能替代自然生态位、物理空间、信息资料与劳动。它决定谁能接入、谁被排除，却不生产水、土、内容或产品；把制度位置当成真实资源本身，会忽略背后的物质条件与劳动。
-
-## 参考资料
-
-- BIS, Statistics：https://www.bis.org/statistics/
-- ITU, Statistics：https://www.itu.int/en/ITU-D/Statistics/
-- OECD, Digital Economy：https://www.oecd.org/en/topics/digital-economy.html
-- World Bank, Financial Inclusion：https://www.worldbank.org/en/topic/financialinclusion

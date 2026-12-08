@@ -20,8 +20,3 @@ Shell 是用户与操作系统之间的命令解释器：它读取命令行，�
 ## 边界
 
 Shell 适合编排命令、文件操作与短脚本，不适合复杂数据结构、精细错误处理与高性能计算。解析用户输入、拼接命令、处理文件名中的空格与换行时，引号与数组比字符串拼接更安全；把不可信输入直接交给 `eval` 或未加引号的变量，等于制造命令注入。
-
-## 参考资料
-
-- GNU Bash 官方手册：https://www.gnu.org/software/bash/manual/
-- Linux man-pages, sh：https://man7.org/linux/man-pages/man1/sh.1.html

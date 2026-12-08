@@ -1,0 +1,9 @@
+name,url,note
+NVIDIA CUDA C++ Programming Guide,https://docs.nvidia.com/cuda/cuda-c-programming-guide/,
+CUTLASS: CUDA Templates for Linear Algebra Subroutines,https://github.com/NVIDIA/cutlass,
+Triton: Open-source GPU programming,https://triton-lang.org/,
+FlashAttention,https://arxiv.org/abs/2205.14135,
+Roofline: An Insightful Visual Performance Model,https://dl.acm.org/doi/10.1145/1498765.1498785,
+PyTorch torch.compile 文档,https://docs.pytorch.org/docs/stable/torch.compiler.html,
+DeepGEMM,https://github.com/deepseek-ai/DeepGEMM,
+FlashInfer,https://github.com/flashinfer-ai/flashinfer,

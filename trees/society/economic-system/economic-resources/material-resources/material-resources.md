@@ -46,10 +46,3 @@ name: "Material Resources"
 常用指标包括储量、产量、库存、资本存量、设备利用率、能源强度、材料强度、回收率与折旧。物质资料的数量要看质量、品位、位置与可用性；吨位相同，价值与难度可能差很多。
 
 物质资料不能单独解释产出。同样的设备与原料，在不同技能、组织与制度下产出差异很大；把增长全部归因于物质投入，会忽略信息、空间、劳动与制度。
-
-## 参考资料
-
-- World Bank, Data：https://databank.worldbank.org/
-- IEA, Energy Statistics：https://www.iea.org/data-and-statistics
-- FAO, Natural Resources：https://www.fao.org/natural-resources/en/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

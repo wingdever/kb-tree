@@ -1,0 +1,4 @@
+name,url,note
+Anthropic《Building effective agents》（2024-12-19；工程流程与常见误区）,https://www.anthropic.com/engineering/building-effective-agents,
+HumanLayer《12-Factor Agents》（生产级 Agent 的十二条工程约束）,https://github.com/humanlayer/12-factor-agents,
+Anthropic《Writing effective tools for agents》（2025-09-11）,https://www.anthropic.com/engineering/writing-tools-for-agents,

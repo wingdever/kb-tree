@@ -54,9 +54,3 @@ name: "Neural Signal Acquisition"
 ## 一句话主线
 
 采集是 BCI 的信息上限：EEG/ MEG/ fNIRS 无创但信息量与便携性受限，ECoG/皮层内阵列信号好但手术与长期稳定性代价高；电极界面、噪声伪迹、采样同步与延迟共同决定后续解码能做到什么。
-
-## 参考资料
-
-- Zhang et al., Brain–computer interfaces: the innovative key to unlocking neurological conditions（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC11392146/
-- Invasive Brain-Computer Interfaces: A Critical Assessment of Current Developments and Future Prospects（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC12671281/
-- NIH BRAIN Initiative：https://braininitiative.nih.gov/

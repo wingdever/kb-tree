@@ -27,8 +27,3 @@ MQTT 是面向低带宽、不稳定网络与资源受限设备的发布/订阅�
 ## 边界
 
 MQTT 适合遥测、状态同步与命令下发，不适合大文件、强顺序事务与复杂查询。QoS 2 也不等于业务幂等：重复发布、重连、会话恢复都可能造成重复处理。topic 设计要避免过深与过度通配，否则 broker 路由与权限管理会变复杂。
-
-## 参考资料
-
-- MQTT 官方：https://mqtt.org/
-- OASIS, MQTT Version 5.0 规范：https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html

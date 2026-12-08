@@ -401,11 +401,3 @@ AGENTS.md 会进 Git，绝对不能放 token、密码、连接串、客户数据
 ## 一句话主线
 
 AGENTS.md 的价值不在“写得多全”，而在**把项目里那些只能靠口口相传的操作事实，变成 Agent 每次会话都能读到的稳定上下文**；它管默认行为，不管强制权限，所以要和测试、CI、沙箱一起用。
-
-## 参考资料
-
-- AGENTS.md 官方站（开放格式、示例、FAQ 与支持工具列表）：https://agents.md/
-- AgentProtocol：AGENTS.md 的约定性质、嵌套优先级与内容边界：https://agentprotocol.ai/agents-md/
-- LocalSkills：AGENTS.md 完整指南与 monorepo 优先级：https://localskills.sh/blog/agents-md-complete-guide
-- 腾讯新闻《一个文件让 AI Coding 效率翻倍：AGENTS.md 实践指南》：https://view.inews.qq.com/a/20260506A0271500
-- GitHub awesome-copilot 的 create-agentsmd 技能说明：https://github.com/github/awesome-copilot

@@ -38,9 +38,3 @@ name: "Multi-Agent Systems"
 ## 一句话主线
 
 先用单 Agent + 工具做基线并证明它不够，再按上下文、权限、并行度三个理由拆分；形态决定控制权归属，交接决定信息是否丢失，共识机制决定结论是否稳定，而失效模式清单决定这套系统能不能上线。
-
-## 参考资料
-
-- Anthropic 工程博客《How we built our multi-agent research system》（2025-06-13）：https://www.anthropic.com/engineering/multi-agent-research-system
-- 《Why Do Multi-Agent LLM Systems Fail?》（arXiv:2503.13657；MAST 失败分类）：https://arxiv.org/abs/2503.13657
-- AutoGen 论文（arXiv:2308.08155；多 Agent 对话框架）：https://arxiv.org/abs/2308.08155

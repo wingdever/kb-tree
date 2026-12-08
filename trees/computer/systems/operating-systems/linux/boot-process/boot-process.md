@@ -34,9 +34,3 @@ Linux 启动不是“按下电源就直接进桌面”，而是一条控制权�
 ## 边界
 
 BIOS 与 UEFI 不是“新旧两个开关”，而是两套固件接口；UEFI 支持 GPT、Secure Boot 与 EFI 可执行文件，传统 BIOS 依赖 MBR 与引导扇区。发行版的 init 系统也可能不同；不要把某个发行版的 `/etc/rc.local` 当成所有 Linux 的通用启动机制。
-
-## 参考资料
-
-- systemd bootup 流程：https://www.freedesktop.org/software/systemd/man/latest/bootup.html
-- Linux 内核文档：https://www.kernel.org/doc/html/latest/
-- Linux man-pages, boot：https://man7.org/linux/man-pages/man7/boot.7.html

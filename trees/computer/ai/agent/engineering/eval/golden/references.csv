@@ -1,0 +1,4 @@
+name,url,note
+Datasheets for Datasets（数据集该记录哪些信息、为什么记录）,https://arxiv.org/abs/1803.09010,
+OpenAI Evals（可复跑的评估与样本组织方式）,https://github.com/openai/evals,
+SWE-bench（执行式验证：判终态而非判文本）,https://www.swebench.com/,

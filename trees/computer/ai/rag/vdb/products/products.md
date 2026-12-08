@@ -48,9 +48,3 @@ name: "Vector Database Selection"
 典型路径：阶段 1 pgvector（快速实现）→ 阶段 2 专用向量库（数据/查询复杂度增长）→ 阶段 3 检索平台（混合排序 + 重排 + 可观测）。
 
 从第一天为迁移设计：保持 chunk ID 稳定、元数据版本化嵌入模型、解耦摄入与检索服务、抽象查询层避免 Provider 切换变成全应用重写。
-
-## 参考资料
-
-- Milvus 文档：https://milvus.io/docs
-- Qdrant 文档：https://qdrant.tech/documentation/
-- pgvector：https://github.com/pgvector/pgvector

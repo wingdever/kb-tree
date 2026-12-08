@@ -1,0 +1,4 @@
+name,url,note
+Linux 内核 Driver API,https://www.kernel.org/doc/html/latest/driver-api/,
+Linux 内核设备模型,https://www.kernel.org/doc/html/latest/driver-api/driver-model/,
+Linux man-pages,https://man7.org/linux/man-pages/,

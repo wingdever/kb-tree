@@ -57,8 +57,3 @@ LLM 不直接写 SQL 查原始表，而是把用户问题映射到一个**封闭
 | 知识图谱 | 实体与类型化关系 | "为什么/关系路径" |
 
 经验法则：**向量找文档、语义层算数字、知识图谱解释关系**。本体让三者说同一种语言。像"为什么 West 区利润率下降？"这样的 Agent 问题，需要语义层的利润率指标 + 图谱的供应商/工厂关系 + 向量检索到的合同条款，三者组合。
-
-## 参考资料
-
-- dbt Semantic Layer 文档：https://docs.getdbt.com/docs/build/semantic-models
-- Text-to-SQL 语义层：BIRD：https://bird-bench.github.io/

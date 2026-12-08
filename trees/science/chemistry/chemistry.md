@@ -23,9 +23,3 @@ name: "Chemistry"
 ## 边界
 
 化学式不等于真实结构；同分异构体性质不同。实验室安全基于 SDS、通风、防护与废弃物处理。热力学告诉你“能不能”，动力学告诉你“多快”；催化剂不改变平衡，只改变路径。计算化学结果是模型，需实验验证。
-
-## 参考资料
-
-- IUPAC, 化学术语：https://iupac.org/
-- OpenStax, Chemistry：https://openstax.org/details/books/chemistry-2e
-- PubChem：https://pubchem.ncbi.nlm.nih.gov/

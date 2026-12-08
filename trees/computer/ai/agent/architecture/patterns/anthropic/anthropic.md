@@ -85,7 +85,3 @@ Anthropic 的《Building Effective Agents》命名了六个模式，已成为全
 ## 一句话主线
 
 这六个模式不是菜单，而是**自主性刻度**：从固定链到自主循环，每加一格都要用"有没有证据表明结果变好"来付账。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（六种模式的原文）：https://www.anthropic.com/engineering/building-effective-agents

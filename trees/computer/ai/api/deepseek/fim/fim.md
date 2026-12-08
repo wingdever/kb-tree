@@ -68,7 +68,3 @@ print(response.choices[0].message.content)
 ## 一句话主线
 
 **FIM 用 `prompt` + `suffix` 补中间，Chat Prefix 用 `prefix: true` 续写开头；两者都要 `/beta`，别再把 FIM 写成 chat 消息角色。**
-
-## 参考资料
-
-- DeepSeek FIM / Chat Prefix Completion 指南：https://api-docs.deepseek.com

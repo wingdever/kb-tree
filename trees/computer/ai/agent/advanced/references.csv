@@ -1,0 +1,4 @@
+name,url,note
+SWE-bench 基准论文（arXiv:2310.06770；可验证任务如何驱动 Agent 迭代）,https://arxiv.org/abs/2310.06770,
+SWE-agent 与 ACI 论文（arXiv:2405.15793；脚手架差距的来源）,https://arxiv.org/abs/2405.15793,
+Anthropic 官方文档《Claude Code 最佳实践》,https://www.anthropic.com/engineering/claude-code-best-practices,

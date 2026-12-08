@@ -121,12 +121,3 @@ name: "Uncertainty and Abstention"
 3. 对高风险动作强制走**建议不执行**，把决策权交回人。
 4. 建**应弃权样本集**，测该弃权时是否弃权。
 5. 最后才谈阈值调优与校准指标；没有第 4 步，阈值只是拍脑袋。
-
-## 参考资料
-
-- Guo et al., On Calibration of Modern Neural Networks（ICML 2017）：ECE、温度缩放与过度自信的系统分析，arXiv:1706.04599，https://arxiv.org/abs/1706.04599
-- Kadavath et al., Language Models (Mostly) Know What They Know（2022）：模型自评置信度的能力与边界，arXiv:2207.05221，https://arxiv.org/abs/2207.05221
-- Lin, Hilton & Evans, Teaching Models to Express Their Uncertainty in Words（2022）：用自然语言表达置信度的训练方式，arXiv:2205.14334，https://arxiv.org/abs/2205.14334
-- Kuhn et al., Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation（ICLR 2023）：语义熵——按语义聚类而非字面比对，arXiv:2302.09664，https://arxiv.org/abs/2302.09664
-- Geifman & El-Yaniv, Selective Classification for Deep Neural Networks（NeurIPS 2017）：风险—覆盖权衡的理论框架，arXiv:1705.08500，https://arxiv.org/abs/1705.08500
-- Angelopoulos & Bates, A Gentle Introduction to Conformal Prediction（2021）：给出有统计保证的预测区间，可作为阈值设定的依据，arXiv:2107.07511，https://arxiv.org/abs/2107.07511

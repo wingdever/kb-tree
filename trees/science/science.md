@@ -22,9 +22,3 @@ name: "Natural Sciences"
 ## 边界
 
 科学不回答价值判断，也不保证“当前共识永远正确”。范式会变，但改变需要证据。科普与论文之间有压缩与简化，读二手结论要回到原始来源、样本与限制。
-
-## 参考资料
-
-- OpenStax, 科学教材：https://www.openstax.org/
-- Nature, 科研方法：https://www.nature.com/
-- UNESCO, 科学伦理：https://www.unesco.org/

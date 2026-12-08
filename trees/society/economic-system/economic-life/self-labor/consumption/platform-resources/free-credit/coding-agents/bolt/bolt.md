@@ -30,8 +30,3 @@ Bolt.new 是浏览器里的 Vibe Coding Agent；免费档按 token 计量，额�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://bolt.new/pricing
-- https://support.bolt.new/account/tokens

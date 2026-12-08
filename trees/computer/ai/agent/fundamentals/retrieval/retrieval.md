@@ -101,12 +101,3 @@ name: "Retrieval Implementation"
 ## 一句话主线
 
 检索工程的重心不在"用哪个向量库"，而在**查询怎么构造、候选怎么融合、留下的证据能不能被核对**：把这三步做对，换模型与换库的收益才显现。
-
-## 参考资料
-
-- Retrieval-Augmented Generation 原始论文（Lewis et al., 2020）：https://arxiv.org/abs/2005.11401
-- Lost in the Middle（长上下文中段信息利用率下降）：https://arxiv.org/abs/2307.03172
-- Precise Zero-Shot Dense Retrieval without Relevance Labels（HyDE）：https://arxiv.org/abs/2212.10496
-- Self-RAG（让模型自己判断是否需要检索与是否采信）：https://arxiv.org/abs/2310.11511
-- ColBERT（延迟交互式检索与重排）：https://arxiv.org/abs/2004.12832
-- Anthropic《Introducing Contextual Retrieval》（给片段补上下文再索引）：https://www.anthropic.com/news/contextual-retrieval

@@ -32,8 +32,3 @@ name: "S08 Context Compact"
 ## 一句话
 
 先整理可恢复的，再总结不可恢复的。
-
-## 参考资料
-
-- 课程 README（第 08 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s08_context_compact/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s08_context_compact/code.py

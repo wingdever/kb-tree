@@ -1,0 +1,5 @@
+name,url,note
+A2A 协议规范,https://a2a-protocol.org/latest/specification/,
+AutoGen 论文（消息传递与交接）,https://arxiv.org/abs/2308.08155,
+Anthropic 工程博客《How we built our multi-agent research system》,https://www.anthropic.com/engineering/multi-agent-research-system,
+OpenAI Agents SDK 文档（handoffs）,https://openai.github.io/openai-agents-python/,

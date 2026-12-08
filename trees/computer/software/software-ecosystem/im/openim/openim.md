@@ -26,9 +26,3 @@ OpenIM 是即时通信领域的开源 IM 服务端项目，通常由接入网关
 ## 边界
 
 OpenIM 不是“部署完就有微信级体验”：弱网重连、多端同步、群扩容、消息漫游、反垃圾与合规都要按业务补。不同版本 API 可能变化，升级要读迁移说明。端到端加密、服务端搜索与机器人审核之间存在取舍，不能假设默认全支持。
-
-## 参考资料
-
-- OpenIM 官方文档：https://docs.openim.io/
-- OpenIM GitHub：https://github.com/openimsdk/open-im-server
-- OpenIM SDK：https://docs.openim.io/sdks/

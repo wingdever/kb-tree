@@ -102,9 +102,3 @@ name: "Chunking and Index Granularity"
 ## 一句话主线
 
 切分的判断标准只有一句：**这一段被单独拿出来，能不能既说得清、又能被引用、还能单独更新**；三者都成立时，粒度就对了。
-
-## 参考资料
-
-- Anthropic《Introducing Contextual Retrieval》（片段补上下文后索引）：https://www.anthropic.com/news/contextual-retrieval
-- Lost in the Middle（片段数量与位置对利用率的影响）：https://arxiv.org/abs/2307.03172
-- Retrieval-Augmented Generation 原始论文（检索片段如何进入生成）：https://arxiv.org/abs/2005.11401

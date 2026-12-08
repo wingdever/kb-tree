@@ -50,9 +50,3 @@ name: "Kingsoft Office"
 ## 一句话主线
 
 金山办公是境内上市的办公软件公司：**个人看订阅条款，机构看部署模式，AI 功能看数据授权**。
-
-## 参考资料
-
-- 上海证券交易所科创板：北京金山办公软件股份有限公司公司概况（代码 688111、2019 年 11 月 18 日上市、注册地址）：https://star.sse.com.cn/star/market/stocklist/info/company/index.shtml?COMPANY_CODE=688111
-- 金山办公投资者关系：上市时间与代码常见问题：http://ir.wps.cn/faq.html
-- 金山软件集团：董事与关联公司资料（金山办公 688111、金山云 3896 与 KC）：https://www.kingsoft.com/iksnet/InvestorRelations

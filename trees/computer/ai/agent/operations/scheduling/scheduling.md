@@ -138,11 +138,3 @@ name: "Agent Scheduling and Concurrency"
 5. 多 worker 时再上租约与 fencing，不要一开始就做分布式锁。
 
 前三步完成，多数系统的并发事故就消失了；第四、五步是在规模与弹性上的投资。
-
-## 参考资料
-
-- Google SRE Book, Handling Overload：过载时的拒绝、降级与自适应限流，https://sre.google/sre-book/handling-overload/
-- Amazon Builders' Library, Timeouts, retries and backoff with jitter：重试与抖动的工程口径，https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
-- Martin Kleppmann, How to do distributed locking：租约、fencing token 与「锁解决不了的问题」，https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
-- Stripe API 文档, Idempotent requests：幂等键的实际语义与重放行为，https://docs.stripe.com/api/idempotent_requests
-- Google SRE Book, Addressing Cascading Failures：背压缺失如何演变成雪崩，https://sre.google/sre-book/addressing-cascading-failures/

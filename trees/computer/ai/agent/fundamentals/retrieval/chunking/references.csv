@@ -1,0 +1,4 @@
+name,url,note
+Anthropic《Introducing Contextual Retrieval》（片段补上下文后索引）,https://www.anthropic.com/news/contextual-retrieval,
+Lost in the Middle（片段数量与位置对利用率的影响）,https://arxiv.org/abs/2307.03172,
+Retrieval-Augmented Generation 原始论文（检索片段如何进入生成）,https://arxiv.org/abs/2005.11401,

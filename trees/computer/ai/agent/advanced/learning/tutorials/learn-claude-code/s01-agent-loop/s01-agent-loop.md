@@ -32,8 +32,3 @@ Bash 没有任何权限边界，也没有沙箱；这是教学用的最小闭环
 ## 一句话
 
 一个循环把模型从“会说”变成“会做”。
-
-## 参考资料
-
-- 课程 README（第 01 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/code.py

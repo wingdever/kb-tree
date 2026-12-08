@@ -41,9 +41,3 @@ name: "Intrusion Detection Signals"
 - **异常按天比较而不是按秒**：入侵行为通常持续数天，秒级抖动会淹没信号。
 - **给误报留出口**：备份、镜像、批量同步都会造成短时出站高峰，白名单要写明业务来源，避免长期静音。
 - **发现异常先固定现场**：抓取当时的连接表与进程信息，再决定是否处置；顺序反了，后续判断只能靠推断。
-
-## 参考资料
-
-- Linux btmp 手册：https://man7.org/linux/man-pages/man5/btmp.5.html
-- Linux utmp 手册：https://man7.org/linux/man-pages/man5/utmp.5.html
-- ss 手册：https://man7.org/linux/man-pages/man8/ss.8.html

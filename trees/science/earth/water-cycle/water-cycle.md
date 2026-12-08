@@ -33,8 +33,3 @@ name: "Water Cycle"
 ## 一句话主线
 
 **水循环把能量与物质连在一起；真正要管的是“水在哪个库、停留多久、怎么被人类改变”。**
-
-## 参考资料
-
-- USGS, The Water Cycle：https://www.usgs.gov/special-topics/water-science-school/science/water-cycle
-- IPCC AR6 Working Group I, Chapter 8：https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/

@@ -70,9 +70,3 @@ name: "Consensus and Decision Making"
 ## 一句话主线
 
 共识机制的价值来源只有一个：**成员之间真的不同**；没有异质性（不同模型、不同提示、不同证据），投票只是把同一个错误重复几遍并给它更高的置信度。
-
-## 参考资料
-
-- MAST：多 Agent 系统失败模式与方差：https://arxiv.org/abs/2503.13657
-- ChatDev 论文（多角色评审与讨论）：https://arxiv.org/abs/2307.07924
-- AutoGen 论文：https://arxiv.org/abs/2308.08155

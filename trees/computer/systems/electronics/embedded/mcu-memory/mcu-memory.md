@@ -32,9 +32,3 @@ Flash 擦除次数有限；频繁写参数要做 wear leveling、日志结构或
 ## 边界
 
 MCU 存储器不是“容量越大越好”：SRAM 影响成本与功耗，Flash 影响启动与缓存。缓存（I-Cache/D-Cache）与 Flash 等待周期会让时序不确定；DMA 与 CPU 共享 SRAM 有争用。存储器映射与芯片型号强绑定，换型号要改链接脚本与启动文件。
-
-## 参考资料
-
-- ARM Cortex-M 编程手册：https://developer.arm.com/documentation/
-- FreeRTOS 内存管理：https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Memory-management
-- STM32 参考手册：https://www.st.com/resource/en/reference_manual/

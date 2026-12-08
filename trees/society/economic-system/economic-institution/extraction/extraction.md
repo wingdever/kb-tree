@@ -54,10 +54,3 @@ name: "Extraction"
 提取规模可以用要素收入份额、租金占产出比、利润份额、利息负担、税收占GDP比、资源特许权使用费与无酬劳动时间等指标观察。只看GDP会漏掉分配：总产出增加，提取份额可能更集中，家庭与劳动者实际可得部分可能下降。
 
 提取不是道德标签。没有某种提取，资源无法被组织，公共品无法筹资，投资者无法承担风险；但提取也可能垄断、阻碍进入、消耗资源与转嫁成本。判断标准是具体的：权利是否可争议，执行是否透明，成本是否内部化，弱者是否有救济，资源基础是否被维护。
-
-## 参考资料
-
-- FAO, Voluntary Guidelines on the Responsible Governance of Tenure：https://www.fao.org/tenure/voluntary-guidelines/en/
-- ILO, Decent Work：https://www.ilo.org/topics/decent-work
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC
-- World Bank, Land：https://www.worldbank.org/en/topic/land

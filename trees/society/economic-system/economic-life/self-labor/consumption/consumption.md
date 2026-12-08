@@ -58,10 +58,3 @@ name: "Consumption"
 消费不是越多越好，也不是越少越道德。基本需要、公共服务与可及性优先于符号消费；减少浪费与过度包装有价值，但压缩基本消费会伤害健康与尊严。消费选择受基础设施、收入与时间约束，不能只用个人意志解释。
 
 消费不能替代生产、分配与制度分析。价格、信贷、广告、平台与公共供给共同塑造消费；只看“消费者行为”，会把结构性问题归到个人。消费也不等于福利：GDP中的消费支出可以伴随污染、债务与健康损失。
-
-## 参考资料
-
-- UN, Sustainable Development Goal 12：https://sdgs.un.org/goals/goal12
-- OECD, Household Consumption：https://www.oecd.org/en/topics/household-consumption.html
-- World Bank, Data：https://databank.worldbank.org/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

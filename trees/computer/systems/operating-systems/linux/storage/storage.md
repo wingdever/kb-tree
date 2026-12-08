@@ -39,9 +39,3 @@ mount | column -t
 - 对已挂载读写文件系统跑 `fsck`，造成进一步损坏。
 - 只看 `df` 不看 inode；小文件耗尽 inode 时仍有空闲字节。
 - 把 RAID/LVM/文件系统快照当成备份；它们防不了误删与勒索加密。
-
-## 参考资料
-
-- Linux man-pages, mount：https://man7.org/linux/man-pages/man8/mount.8.html
-- Linux man-pages, lsblk：https://man7.org/linux/man-pages/man8/lsblk.8.html
-- Linux 内核文件系统文档：https://www.kernel.org/doc/html/latest/filesystems/

@@ -30,9 +30,3 @@ Antigravity 是 Google 在 2026 年整合 Gemini Code Assist 与 Gemini CLI 后�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://antigravity.google/pricing/
-- https://antigravity.google/docs/plans
-- https://antigravity.google/docs/overview

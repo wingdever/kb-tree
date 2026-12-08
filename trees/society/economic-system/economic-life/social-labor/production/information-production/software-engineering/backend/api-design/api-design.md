@@ -23,8 +23,3 @@ name: "API Design"
 ## 边界
 
 API 契约不是数据库表结构的直接暴露。内部字段、联表关系与实现细节一旦进入公共契约，后续迁移会被调用方锁死；反过来，契约也不能承诺实现保证不了的一致性、顺序与延迟。
-
-## 参考资料
-
-- RFC 9110, HTTP Semantics：https://www.rfc-editor.org/rfc/rfc9110
-- Google API Design Guide：https://cloud.google.com/apis/design

@@ -62,8 +62,3 @@ ColPali 多向量：1024 patch/页 × 128 维 × 4 字节 ≈ 512 KB/页 ≈ 128
 ## 评估
 
 ViDoRe（视觉文档检索基准，含 DocVQA/InfoVQA 及能源、政府、医疗、AI 领域任务）；指标 NDCG@5、召回、bbox 引用准确性、生成答案的 groundedness。注意多数安全基准本身是机器生成的，存在循环评估问题。
-
-## 参考资料
-
-- CLIP: Learning Transferable Visual Models From Natural Language Supervision：https://arxiv.org/abs/2103.00020
-- ColPali: Efficient Document Retrieval with Vision Language Models：https://arxiv.org/abs/2407.01449

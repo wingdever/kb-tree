@@ -1,0 +1,4 @@
+name,url,note
+Anthropic：Prompt caching 文档（缓存前缀与计价规则）,https://docs.anthropic.com,
+OpenAI：Prompt caching 指南,https://platform.openai.com/docs/guides/prompt-caching,
+vLLM 文档（吞吐与批处理对延迟的影响）,https://docs.vllm.ai,

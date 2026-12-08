@@ -78,8 +78,3 @@ INP 于 2024 年取代 FID 成为稳定指标。指标会被更好的替代者�
 ## 一句话主线
 
 **前端是「状态到界面」的映射层：浏览器模型定边界，状态与构建定结构，性能与安全定底线；在 AI 工程里还要把流式轨迹、工具调用与审批门变成可审计的界面。**
-
-## 参考资料
-
-- web.dev Core Web Vitals：https://web.dev/articles/vitals
-- MDN：https://developer.mozilla.org

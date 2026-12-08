@@ -22,9 +22,3 @@ name: "Keil MDK-ARM"
 ## 许可与边界
 
 MDK 是商业软件，社区版/评估版有代码大小或功能限制；商业项目要购买许可证。ArmCLANG 与 GCC 的链接脚本、启动文件、内联汇编与优化行为不同，不能直接互换。Pack 版本、芯片型号、调试器驱动不匹配会导致下载失败或外设寄存器定义错误。生成 Hex/Bin 后仍要验证向量表、校验与选项字节。
-
-## 参考资料
-
-- Keil MDK 官方：https://www.keil.com/
-- Arm Keil MDK 文档：https://developer.arm.com/Tools%20and%20Software/Keil%20MDK
-- CMSIS-Pack：https://www.keil.com/pack/

@@ -49,9 +49,3 @@ name: "Kunlun Tech"
 ## 一句话主线
 
 昆仑万维是境内上市的全球化公司：**母公司看 A 股公告，海外资产看子公司披露，合同按法人签**。
-
-## 参考资料
-
-- 上海证券报：昆仑万维 2026 年半年度报告摘要（天工 AI、SkyReels 与业务结构）：https://paper.cnstock.com/html/2026-08/20/content_2256690.htm
-- 昆仑万维集团官网：公司战略与 AIGC 布局：https://www1.kunlun.com/
-- 深圳证券交易所：昆仑万维（300418）公告与定期报告入口：https://www.szse.cn

@@ -26,7 +26,3 @@ Trae 官网：`https://www.trae.ai/`。
 ## 一句话主线
 
 **Trae 是免费层 AI 原生 IDE 的代表性玩家；本文只记生态定位，具体规格以官网为准。**
-
-## 参考资料
-
-- Trae 官网：https://www.trae.ai

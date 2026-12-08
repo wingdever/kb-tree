@@ -50,10 +50,3 @@ AI 服务商经营主体把品牌、上市主体与境内运营主体分层；�
 常用指标包括货币供应量、信贷规模、信贷占 GDP 比重、银行准备金、货币流通速度、资本充足率、利差与抵押折扣。余额大不等于可动员；流动性、期限、币种与抵押资格决定实际可用性。
 
 货币资本是符号性索取权，不能替代物质资料、信息资料、空间资料与劳动。它把资源调动起来，也可能把风险放大；把货币资本当成真实财富本身，会忽略它背后的资源、生产与制度条件。
-
-## 参考资料
-
-- BIS, Statistics：https://www.bis.org/statistics/
-- IMF, Data：https://data.imf.org/
-- World Bank, Financial Inclusion：https://www.worldbank.org/en/topic/financialinclusion
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

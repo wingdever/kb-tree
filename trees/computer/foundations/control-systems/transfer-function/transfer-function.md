@@ -34,9 +34,3 @@ T = (Σ P_k Δ_k) / Δ
 ## 边界
 
 传递函数只对 LTI、零初始条件成立；非线性、时变、初始状态非零要用状态空间或仿真。极点分析是“输入输出”意义下的稳定性，内部隐藏模态可能因零极点对消而不可见；闭环实现还要考虑可观测性与可控制性。
-
-## 参考资料
-
-- MIT OCW, Feedback Systems：https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/
-- Wikipedia, Transfer function：https://en.wikipedia.org/wiki/Transfer_function
-- Wikipedia, Mason's gain formula：https://en.wikipedia.org/wiki/Mason%27s_gain_formula

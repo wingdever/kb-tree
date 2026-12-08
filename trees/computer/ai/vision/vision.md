@@ -25,9 +25,3 @@ AI 领域的计算机视觉研究如何让机器从像素中获取结构化信�
 ## 边界
 
 视觉模型对光照、视角、遮挡、域偏移与对抗扰动敏感；训练集分布不等于部署分布。标注成本高，评估指标（mAP、IoU、PSNR）各有偏好。几何方法依赖标定与同步；深度学习不自动给出物理可解释性。算力、延迟与内存约束决定模型能否上线。
-
-## 参考资料
-
-- Stanford CS231n：https://cs231n.stanford.edu/
-- OpenCV 官方文档：https://docs.opencv.org/
-- PyTorch Vision：https://pytorch.org/vision/stable/

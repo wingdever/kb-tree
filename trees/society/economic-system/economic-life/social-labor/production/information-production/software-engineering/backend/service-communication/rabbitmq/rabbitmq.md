@@ -30,8 +30,3 @@ RabbitMQ 是基于 AMQP 的消息代理，在 NestJS 中以 RMQ transporter 接�
 - exchange 与 binding 设计混乱，路由不可预测。
 - 队列无界增长，积压最终压垮 broker。
 - 把 RabbitMQ 当 RPC 用，忽略请求响应超时与关联 ID。
-
-## 参考资料
-
-- RabbitMQ 文档：https://www.rabbitmq.com/docs
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

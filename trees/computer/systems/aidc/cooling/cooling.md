@@ -37,8 +37,3 @@ AIDC 的散热问题不是“空调够不够冷”，而是“能不能把机柜
 ## 一句话主线
 
 先看功率密度选冷却方式，再设计管路、漏液检测与运维；液冷不是配件，是设施级改造。
-
-## 参考资料
-
-- ASHRAE Thermal Guidelines for Data Processing Environments（2026）：https://www.ashrae.org/technical-resources/bookstore/thermal-guidelines-for-data-processing-environments
-- Open Compute Project（2026）：https://www.opencompute.org/

@@ -36,8 +36,3 @@ name: "Search Structures"
 - 忽略哈希冲突与最坏情况，把平均 O(1) 当保证。
 - 二分边界不统一，`low <= high` 与 `high = mid - 1` 混用出错。
 - 只比较平均复杂度，不看缓存局部性与常数。
-
-## 参考资料
-
-- NIST Dictionary, binary search：https://xlinux.nist.gov/dads/HTML/binarySearch.html
-- NIST Dictionary, hash table：https://xlinux.nist.gov/dads/HTML/hashtab.html

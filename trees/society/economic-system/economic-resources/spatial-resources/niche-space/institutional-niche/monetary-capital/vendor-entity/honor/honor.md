@@ -72,13 +72,3 @@ name: "Honor"
 ## 一句话主线
 
 荣耀是"独立四年、股份化、正在辅导"的终端公司：**看股东名单与辅导进度，看系统助手的权限条款，看境内外主体的分工**。
-
-## 参考资料
-
-- 天眼查：荣耀终端股份有限公司（曾用名、注册资本、成立日期、股东信息）：https://m.tianyancha.com/sholder/3418237105-e906
-- 企查查：荣耀终端股份有限公司（上市辅导状态、注册资本、经营范围）：https://m.qcc.com/firm/f1d278b2078467cf32cb1055d0b2acaf.html
-- 荣耀：MagicOS 8.0 与自研端侧大模型 MagicLM 发布（70 亿参数、模型生态计划）：https://www.honor.com/global/news/magicos-launch-2024/
-- 中国科技网：荣耀 MagicOS 9.0 发布（魔法大模型家族参数与端云调度）：http://www.stdaily.com/web/gdxw/2024-10/24/content_247872.html
-- 华为：关于整体出售荣耀业务的声明（2020 年 11 月 17 日、收购方、不持有股份与不参与经营）：https://www.huawei.com/cn/news/2020/11/huawei-honor-statement/
-- 人民网：华为宣布出售荣耀，不再持有任何股份（收购方股东构成与深圳市国资委背景）：http://it.people.com.cn/n1/2020/1117/c1009-31933624.html
-- 荣耀官网（产品与生态入口）：https://www.honor.com/cn/

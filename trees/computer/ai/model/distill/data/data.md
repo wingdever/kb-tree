@@ -49,10 +49,3 @@ name: "Distillation Data Construction"
 ## 一句话主线
 
 蒸馏数据的质量不取决于教师有多强，而取决于你从教师那里筛出了多少可学、可验证、可授权的行为。
-
-## 参考资料
-
-- Distilling the Knowledge in a Neural Network（Hinton et al., 2015）：https://arxiv.org/abs/1503.02531
-- DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning（arXiv:2501.12948）：https://arxiv.org/abs/2501.12948
-- Self-Instruct: Aligning Language Models with Self-Generated Instructions（arXiv:2212.10560）：https://arxiv.org/abs/2212.10560
-- LIMA: Less Is More for Alignment（arXiv:2305.11206）：https://arxiv.org/abs/2305.11206

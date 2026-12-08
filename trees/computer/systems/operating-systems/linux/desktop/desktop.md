@@ -27,9 +27,3 @@ Linux 桌面环境是图形用户界面的整套组件：显示服务器或合�
 ## 边界
 
 桌面环境不是“装个主题”那么简单：驱动、GPU、输入法、字体、缩放、屏幕共享、剪贴板与快捷键都依赖协议与工具包。Wayland 下全局快捷键、屏幕录制、远程控制受安全限制，需要 portal 授权；X11 应用通过 XWayland 兼容，但可能有缩放与输入问题。混装多个桌面环境可能带来会话文件、主题与默认应用冲突。
-
-## 参考资料
-
-- GNOME 文档：https://docs.gnome.org/
-- freedesktop.org 规范：https://www.freedesktop.org/standards/
-- Wayland 文档：https://wayland.freedesktop.org/docs/html/

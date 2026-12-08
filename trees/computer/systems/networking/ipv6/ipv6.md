@@ -30,9 +30,3 @@ IPv6 是网络中用来替代 IPv4 的 128 位地址协议，解决地址耗尽�
 双栈（IPv4 + IPv6）是最常见过渡方式；隧道把一种协议封装在另一种里；NAT64/DNS64 让纯 IPv6 客户端访问 IPv4 服务，但只适用于特定场景。IPv6 设计上不依赖 NAT，不等于没有防火墙；安全策略仍要显式配置。
 
 常见误解：`fec0::/10` 站点本地地址已被废弃，不要再用；IPv6 地址不是“更长所以更慢”，路由查找与首部处理另有一套优化。只配 IPv6 但 DNS 不返回 AAAA，应用仍可能走 IPv4。
-
-## 参考资料
-
-- RFC 8200, IPv6 Specification：https://www.rfc-editor.org/rfc/rfc8200
-- RFC 4291, IPv6 Addressing Architecture：https://www.rfc-editor.org/rfc/rfc4291
-- RFC 4861, Neighbor Discovery for IPv6：https://www.rfc-editor.org/rfc/rfc4861

@@ -38,8 +38,3 @@ name: "Agent Architecture and Orchestration"
 ## 一句话主线
 
 用少数几种循环与编排模式搭起推理骨架，单 Agent 不够时再按协作模式扩成多 Agent，关键控制流交给状态图，横切关注点用 hooks 拦截；形态的选择依据是失败代价，不是任务大小。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（2024-12-19；工作流与自主 Agent 的分界）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic 多 Agent 研究系统（2025-06-13；拆多 Agent 的成本与收益实测）：https://www.anthropic.com/engineering/multi-agent-research-system

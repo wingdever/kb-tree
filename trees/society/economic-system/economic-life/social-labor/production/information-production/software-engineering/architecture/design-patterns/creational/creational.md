@@ -54,8 +54,3 @@ name: "Creational Patterns"
 ## 一句话主线
 
 创建型模式把“创建”从“使用”里拆开：单例管唯一实例但代价高，工厂方法管产品扩展，抽象工厂管产品族一致，建造者管复杂装配，原型管低成本复制；先看是否真的需要抽象，再决定用哪个。
-
-## 参考资料
-
-- Refactoring.Guru, Creational Patterns：https://refactoring.guru/design-patterns/creational-patterns
-- Erich Gamma et al., Design Patterns（Addison-Wesley，1994）

@@ -1,0 +1,6 @@
+name,url,note
+OSWorld 基准论文（真实桌面任务）,https://arxiv.org/abs/2404.07972,
+WebArena 基准论文（真实网页任务）,https://arxiv.org/abs/2307.13854,
+AgentBench 基准论文,https://arxiv.org/abs/2308.03688,
+browser-use 仓库,https://github.com/browser-use/browser-use,
+Anthropic《Computer Use》工具文档（docs.claude.com）,,

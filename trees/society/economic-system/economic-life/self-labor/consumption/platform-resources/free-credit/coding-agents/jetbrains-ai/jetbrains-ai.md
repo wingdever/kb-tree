@@ -30,8 +30,3 @@ JetBrains AI 的 Free 档给少量 AI credits 与无限行内补全；它更像�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://www.jetbrains.com/store/ai/
-- https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html

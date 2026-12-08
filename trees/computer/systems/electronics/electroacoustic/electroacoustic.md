@@ -34,9 +34,3 @@ name: "Electroacoustic Devices"
 ## 边界
 
 参数表是在特定条件（距离、电压、负载、腔体）下测的，换到整机结构会变。扬声器需要腔体与阻尼，裸单元直接听往往低频差、失真大。麦克风靠近噪声源时，指向性与近场效应比灵敏度更重要。
-
-## 参考资料
-
-- Wikipedia, Loudspeaker：https://en.wikipedia.org/wiki/Loudspeaker
-- Wikipedia, Microphone：https://en.wikipedia.org/wiki/Microphone
-- Wikipedia, Buzzer：https://en.wikipedia.org/wiki/Buzzer

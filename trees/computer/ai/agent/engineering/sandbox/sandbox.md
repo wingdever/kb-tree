@@ -92,9 +92,3 @@ CPU、内存、进程数、磁盘、墙钟时间五项都要设上限，超限�
 ## 一句话主线
 
 沙箱的本质是把**"不可信代码"的失败半径限制在一个可丢弃的盒子里**：隔离层级按威胁模型选、密钥与网络从设计上就不给它、资源上限不是建议而是硬杀；能只调 API 就不该给代码执行权。
-
-## 参考资料
-
-- Firecracker 微虚拟机：https://firecracker-microvm.github.io/
-- gVisor 用户态内核：https://gvisor.dev
-- Docker 安全与运行时约束：https://docs.docker.com

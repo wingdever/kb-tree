@@ -32,9 +32,3 @@ Google Cloud 专属，按 TPU 小时/订阅计费；不在公有云之外零售�
 ## 适合谁
 
 适合已在 GCP/JAX 体系、需要大规模训练或低成本推理的团队。
-
-## 参考资料
-
-- https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/
-- https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/training-performance-benchmarks-tpus/
-- https://cloud.google.com/tpu/docs

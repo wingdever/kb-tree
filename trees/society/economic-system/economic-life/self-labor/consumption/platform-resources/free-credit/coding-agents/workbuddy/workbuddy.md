@@ -30,9 +30,3 @@ WorkBuddy 开放平台提供 OAuth 2.1 的 Open API，第三方应用可在用�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://www.workbuddy.cn/pricing/
-- https://www.workbuddy.ai/docs/workbuddy/pricing
-- https://open.workbuddy.cn/docs/openapi

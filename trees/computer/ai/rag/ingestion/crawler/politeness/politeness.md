@@ -42,9 +42,3 @@ name: "Crawl Politeness and Compliance"
 ## 一句话主线
 
 先读 robots 与条款，再按 host 限速、缓存与错峰；遇到拒绝走授权或 API，不绕过访问控制；抓取行为要能审计、能停止、能删除。
-
-## 参考资料
-
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html
-- RFC 9110（HTTP Semantics，2022-06）：https://www.rfc-editor.org/rfc/rfc9110.html
-- W3C HTML 规范（页面结构与内容边界）：https://html.spec.whatwg.org/

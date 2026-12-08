@@ -51,8 +51,3 @@ name: "Behavioral Patterns"
 ## 一句话主线
 
 行为型模式把请求、状态、通知、算法与遍历分工命名：责任链管传递，命令管可排队请求，状态管内部迁移，策略管可替换算法，观察者管一对多通知，中介者管多对多解耦，模板方法管固定骨架，访问者管外置操作，迭代器管遍历，备忘录管恢复；先看变化点，再看该不该加这一层。
-
-## 参考资料
-
-- Refactoring.Guru, Behavioral Patterns：https://refactoring.guru/design-patterns/behavioral-patterns
-- Erich Gamma et al., Design Patterns（Addison-Wesley，1994）

@@ -36,10 +36,3 @@ name: "Spatial Resources"
 常用指标包括面积、容积率、密度、可达性、地租、拥堵指数、泊位与吞吐能力、频谱占用与生态承载力。面积不能单独代表价值；可达性、容量与条件才是核心。
 
 空间资料不能替代物质资料、信息资料与劳动。信息可以降低部分空间需求，但不能消除物流、居住、实验与生态占用；把空间当成免费背景，会低估位置、容量与长期条件。
-
-## 参考资料
-
-- UN-Habitat, Urban Planning：https://unhabitat.org/topic/urban-planning
-- World Bank, Urban Development：https://www.worldbank.org/en/topic/urbandevelopment
-- IPBES, Global Assessment：https://www.ipbes.net/global-assessment
-- OECD, Land Use：https://www.oecd.org/en/topics/land-use.html

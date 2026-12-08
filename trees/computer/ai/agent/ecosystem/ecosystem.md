@@ -101,10 +101,3 @@ MCP、A2A、ACP 一类协议把“接入”从定制开发变成公共契约，�
 ## 一句话主线
 
 **Agent 生态是「模型—运行时—工具—协议—客户端—分发」六层构成的价值网；竞争围绕入口、上下文与执行权展开，开放协议降低接入成本，却把真正的差异推到运行时质量、治理与信任上。**
-
-## 参考资料
-
-- Agent Client Protocol 客户端与生态清单：https://agentclientprotocol.com/get-started/clients
-- ACP Registry（Agent 与客户端注册表）：https://agentclientprotocol.com/get-started/registry
-- Zed：Agent Client Protocol 开源说明：https://zed.dev/acp
-- JetBrains：ACP 的多编辑器、多 Agent 与本地/远程支持：https://www.jetbrains.com/acp/

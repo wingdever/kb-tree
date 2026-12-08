@@ -46,9 +46,3 @@ name: "Judicial Document Collection"
 ## 一句话主线
 
 裁判文书采集以授权浏览器会话为前提：先确认登录态，再从搜索结果进详情页取全文，版式复杂时用 PDF 兜底；元数据接口只能做抽样框，不能冒充全文。
-
-## 参考资料
-
-- 中国裁判文书网：https://wenshu.court.gov.cn/
-- 工劳搜索判决元数据接口：https://search.laborinfocn.com/api/v1/openapi.json
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

@@ -30,9 +30,3 @@ name: "Huawei CodeArts Free"
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://codearts.huaweicloud.com/pricing.html
-- https://developer.huaweicloud.com/codeartsco.html
-- https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html

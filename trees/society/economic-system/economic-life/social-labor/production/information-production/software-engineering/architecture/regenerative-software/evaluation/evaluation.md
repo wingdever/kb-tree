@@ -65,8 +65,3 @@ name: "Durable Evaluations"
 ## 一句话主线
 
 真正的代码库不是源码，而是那组让代码可以被扔掉的东西：定义正确性的不变量、规定边界的契约、覆盖普遍性质的测试，以及在生产中持续判定现实是否仍符合意图的监控。
-
-## 参考资料
-
-- Chad Fowler, Evaluations Are the Real Codebase（2025-12-29）：https://chadfowler.com/regenerative-software/3mb526js42k26/
-- Chad Fowler, The Deletion Test（2026-01-24）：https://chadfowler.com/regenerative-software/3md5ftetaes2e/

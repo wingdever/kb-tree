@@ -30,9 +30,3 @@ XMPP 是可扩展的 XML 协议，适合联邦与 Presence；Matrix 用事件图
 ## 边界
 
 IM 不是“消息一发就到”：网络切换、弱网、推送延迟、服务端故障都会造成延迟或重复。端到端加密与多端同步、服务端搜索、机器人审核存在天然冲突，要明确产品取舍。群成员规模、媒体存储与合规留存决定架构成本。
-
-## 参考资料
-
-- XMPP 标准：https://xmpp.org/
-- Matrix 规范：https://spec.matrix.org/
-- MQTT 规范：https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html

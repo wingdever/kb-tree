@@ -44,10 +44,3 @@ name: "Economic Life"
 常用观察包括就业、工时、消费、家务时间、债务、储蓄、自给率与非正式就业比例。GDP与正式就业统计覆盖不全：无酬照护、自给生产、社区互助与现金交易容易漏掉。把正式部门当成全部经济生活，会系统性低估家庭与低收入群体。
 
 经济生活不能替代制度分析，也不能把所有行为都归为个人选择。制度提供资源与约束，生活产生实际结果；两者要一起看。
-
-## 参考资料
-
-- ILO, Decent Work：https://www.ilo.org/topics/decent-work
-- OECD, Employment：https://www.oecd.org/employment/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC

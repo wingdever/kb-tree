@@ -1,0 +1,8 @@
+name,url,note
+ACP v2 协议总览（通信模型、双向方法、方法基线）,https://agentclientprotocol.com/protocol/v2/overview,
+ACP v2 提示生命周期（accepted 语义、`session/update` 事件族、实体 id）,https://agentclientprotocol.com/protocol/v2/prompt-lifecycle,
+ACP v2 会话建立与恢复（活跃会话、重放、`-32002`）,https://agentclientprotocol.com/protocol/v2/session-setup,
+ACP v2 传输（stdio 细则、日志与关闭、HTTP 传输仍在 RFD）,https://agentclientprotocol.com/protocol/v2/transports,
+ACP v2 安全考量（信任模型、渲染与 URI 规则、提示注入）,https://agentclientprotocol.com/protocol/v2/security,
+ACP 文档总索引（v1/v2 全部分页与迁移指南）,https://agentclientprotocol.com/llms.txt,
+协议实现仓库（Apache 许可）,https://github.com/agentclientprotocol/agent-client-protocol,

@@ -31,9 +31,3 @@ Wine 用内置实现替代许多 Windows DLL，也可以让应用使用原生 Wi
 - 兼容不是“能启动”就算成功：字体、输入法、音频、打印、剪贴板、拖放与多显示器都要逐项验证。
 - 原生 DLL 覆盖会引入许可与安全风险；从不可信来源下载 DLL 等于把 Windows 恶意软件带进前缀。
 - Wine 不是安全沙箱。应用仍能访问用户目录与网络；运行不可信程序要用独立用户、容器或更强隔离。
-
-## 参考资料
-
-- WineHQ Wiki：https://wiki.winehq.org/
-- Wine 官方文档：https://www.winehq.org/documentation
-- Wine Mono：https://wiki.winehq.org/Mono

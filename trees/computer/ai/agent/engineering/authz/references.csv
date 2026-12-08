@@ -1,0 +1,4 @@
+name,url,note
+OAuth 2.0 授权框架（RFC 6749）,https://www.rfc-editor.org/rfc/rfc6749,
+OAuth 2.0 令牌交换（RFC 8693）,https://www.rfc-editor.org/rfc/rfc8693,
+OWASP Authorization Cheat Sheet,https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html,

@@ -92,8 +92,3 @@ Codex 不用 VM 或容器做默认隔离，而是用各平台原生沙箱约束�
 - 把 IDE 扩展当代码补全工具，期待 inline 建议落空。
 - 把云端任务当本地任务的等价替代：额度消耗口径不同，且依赖队列与可用性。
 - 沙箱策略未集中配置就全员铺开，放开网络与 MCP 带来失控风险。
-
-## 参考资料
-
-- OpenAI Codex 文档：https://platform.openai.com/docs
-- openai/codex 仓库：https://github.com/openai/codex

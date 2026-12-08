@@ -57,8 +57,3 @@ name: "Reranking"
 - **Recall > 0.85 但精度低**：正确块在 top-100 却没浮到 top-5——这正是重排的目标。
 
 降低重排延迟的技巧：候选池减半（召回损失很小、时间明显下降）、候选截断、按 (query, 候选集 hash) 缓存重排分（成熟系统命中率可观）。
-
-## 参考资料
-
-- ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT：https://arxiv.org/abs/2004.12832
-- Cohere Rerank 文档：https://docs.cohere.com/docs/rerank

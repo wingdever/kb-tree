@@ -26,7 +26,3 @@ OpenAI Responses API 格式，**无状态**：服务和对话不存服务端，�
 ## 一句话主线
 
 **每轮带全量历史、用 `call_id` 配对工具结果与调用——无状态换来的好处是可以在历史中间插入工具调用。**
-
-## 参考资料
-
-- DeepSeek API 文档：https://api-docs.deepseek.com

@@ -32,10 +32,3 @@ Cerebras CS-4/WSE-3 Turbo（晶圆级）、Groq LPU、SambaNova SN40L/SN50（RDU
 ## 适合谁
 
 适合固定模型、追求极低延迟或极低 token 成本的推理服务；不适合通用训练与快速实验。
-
-## 参考资料
-
-- https://www.cerebras.ai/blog/introducing-cerebras-cs-4
-- https://groq.com/
-- https://sambanova.ai/
-- https://tenstorrent.com/

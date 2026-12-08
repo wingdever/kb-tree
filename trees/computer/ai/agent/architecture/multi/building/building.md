@@ -102,9 +102,3 @@ Hong et al. 2023（MetaGPT）把这件事做成流水线：需求、设计、接
 - 委派不带预算，单个子任务吃掉整轮额度。
 - 把 HITL 放在流程末端，前面已经产生了不可逆副作用。
 - 工具注册表按会话共享，一个被注入的 worker 拿到全部能力。
-
-## 参考资料
-
-- Anthropic 多 Agent 研究系统工程实录：https://www.anthropic.com/engineering/multi-agent-research-system
-- MAST：多 Agent 系统失败模式：https://arxiv.org/abs/2503.13657
-- AutoGen 论文（角色与群聊机制）：https://arxiv.org/abs/2308.08155

@@ -89,10 +89,3 @@ Agent 由不同团队、框架或公司构建时，跨边界那一跳必须落�
 ## 一句话主线
 
 交接的难点不在"怎么传"，而在**传得足够让下一个执行者独立负责**：目标、已完成、未完成、边界、预算、验收，这六件事写清楚，多智能体才可能比单 Agent 更强。
-
-## 参考资料
-
-- A2A 协议规范：https://a2a-protocol.org/latest/specification/
-- AutoGen 论文（消息传递与交接）：https://arxiv.org/abs/2308.08155
-- Anthropic 工程博客《How we built our multi-agent research system》：https://www.anthropic.com/engineering/multi-agent-research-system
-- OpenAI Agents SDK 文档（handoffs）：https://openai.github.io/openai-agents-python/

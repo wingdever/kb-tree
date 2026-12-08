@@ -55,9 +55,3 @@ name: "Labor Information API"
 ## 一句话主线
 
 公开检索 API 的采集要点是“分清数据单元、按实际数组判断分页、保留原始 JSON、控制频率”；文章全文和判决元数据必须分开标注，不能用总数和摘要制造完整性幻觉。
-
-## 参考资料
-
-- 工劳搜索 OpenAPI 描述：https://search.laborinfocn.com/api/v1/openapi.json
-- 工劳搜索 AI 使用指南：https://search.laborinfocn.com/llms.txt
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

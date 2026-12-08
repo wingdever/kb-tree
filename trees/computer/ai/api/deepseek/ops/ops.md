@@ -52,7 +52,3 @@ name: "DeepSeek Operations Reference"
 ## 一句话主线
 
 **错误码决定重试还是改参数，限流决定并发设计，`usage` 决定成本归因——把三者接进监控，才能稳定压住账单。**
-
-## 参考资料
-
-- DeepSeek 错误码、限流、用量与定价页面：https://api-docs.deepseek.com

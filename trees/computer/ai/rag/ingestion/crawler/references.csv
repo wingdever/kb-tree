@@ -1,0 +1,4 @@
+name,url,note
+RFC 9309（Robots Exclusion Protocol，2022-09）,https://www.rfc-editor.org/rfc/rfc9309.html,
+Scrapy 官方文档（调度器、下载器、去重与中间件）,https://docs.scrapy.org/,
+Common Crawl 官方文档（大规模网页抓取的组织方式）,https://commoncrawl.org/,

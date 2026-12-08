@@ -50,11 +50,3 @@ name: "Grain Crops"
 ## 一句话主线
 
 谷物种植的核心是把穗数、粒数与粒重协调起来：播期、密度、氮肥与水分决定群体，花期与灌浆期的环境决定最终收成；轮作与秸秆管理决定下一季的病虫与地力。
-
-## 参考资料
-
-- IRRI Rice Knowledge Bank, Water management：http://www.knowledgebank.irri.org/step-by-step-production/growth/water-management
-- University of Minnesota Extension, Spring wheat growth and development guide：https://extension.umn.edu/growing-small-grains/spring-wheat-growth-and-development-guide
-- University of Minnesota Extension, Corn growth and development：https://extension.umn.edu/growing-corn/growth-and-development
-- Iowa State University Extension, Corn Management Field Guide：https://crops.extension.iastate.edu/files/inline-files/corn-field-guide.pdf
-- FAO, Conservation Agriculture：https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/zh/

@@ -67,10 +67,3 @@ name: "Data Acquisition Pipeline"
 ## 一句话主线
 
 数据获取的顺序是“先定契约，再找现成，再授权，再自采与标注，最后合成”；真正的分水岭不是拿到文件，而是小样验证与来源登记。
-
-## 参考资料
-
-- Hugging Face Datasets 文档（2026）：https://huggingface.co/docs/datasets
-- Model Cards for Model Reporting（arXiv:1810.03993）：https://arxiv.org/abs/1810.03993
-- Datasheets for Datasets（arXiv:1803.09010）：https://arxiv.org/abs/1803.09010
-- SWE-bench：Can Language Models Resolve Real-World GitHub Issues?（arXiv:2310.06770）：https://arxiv.org/abs/2310.06770

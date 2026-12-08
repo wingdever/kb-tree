@@ -52,8 +52,3 @@ name: "Collection Failure Modes"
 ## 一句话主线
 
 采集排障先分层：CDP 层看目标页与异步，平台层看接口版本、登录、短效地址与频控，环境层看路径、venv、编码与代理；保留现场、小样本复现、失败分类，遇到访问控制就停止而不是绕过。
-
-## 参考资料
-
-- Chrome DevTools Protocol 官方文档：https://chromedevtools.github.io/devtools-protocol/
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

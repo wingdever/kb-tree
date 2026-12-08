@@ -50,10 +50,3 @@ TokenHub 的定位不是"又一个模型厂商"，而是**一个 OpenAI 兼容�
 ## 一句话主线
 
 TokenHub 的新人包是**同一把钥匙下的多模型试用装**：宽度来自模型数量，深度只有每款百万 token；它的真正价值是把选型成本压到零，而不是把推理成本压到零。
-
-## 参考资料
-
-- 腾讯云 TokenHub：新人免费体验包（每模型 100 万、有效期 1 年口径）：https://cloud.tencent.com/document/product/1823/130053
-- 腾讯云 TokenHub 活动页（新用户 100 万免费 token、90 天口径）：https://www.tencentcloud.com/act/pro/tokenhub?lang=zh
-- 腾讯云 TokenHub：新人免费体验包（英文站，逐模型 90 天列表）：https://www.tencentcloud.com/techpedia/144120?lang=en
-- 腾讯云 TokenHub 产品页（模型清单与领取入口）：https://cloud.tencent.com/product/tokenhub

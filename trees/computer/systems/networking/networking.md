@@ -20,7 +20,3 @@ name: "Computer Networking"
 ## 边界
 
 网络不保证应用语义。传输层可以重传，但不能替应用去重、排序业务事件或保证 exactly-once；应用层要自己定义幂等、确认与补偿。带宽也不是唯一指标：延迟、抖动、丢包率、连接建立成本与路径稳定性同样决定体验。
-
-## 参考资料
-
-- IETF RFC 1122, Requirements for Internet Hosts：https://www.rfc-editor.org/rfc/rfc1122

@@ -50,9 +50,3 @@ name: "Baichuan AI"
 ## 一句话主线
 
 百川智能是"未上市 + 战略转向"的公司：**看产品线是否还在，看医疗资质是否齐全，看合同里的退出条款**。
-
-## 参考资料
-
-- 企查查：百川智能科技有限公司（成立日期、法定代表人、注册资本、融资轮次）：https://www.qcc.com/creport/c4910b4c17614a91ef68ed7ef5205149.html
-- 证券时报：智谱冲刺科创板 IPO 与大模型公司分化（百川转向医疗 AI）：https://www.stcn.com/article/detail/3945111.html
-- 百川智能官网（产品与模型入口）：https://www.baichuan-ai.com

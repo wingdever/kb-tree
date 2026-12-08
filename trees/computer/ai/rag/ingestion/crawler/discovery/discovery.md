@@ -42,9 +42,3 @@ name: "Crawl Discovery and Frontier"
 ## 一句话主线
 
 先把 URL 来源分层、规范化并保守去重，再用价值、新鲜度与站点配额排优先级；发现与调度做对，抓取器才不会被无效 URL 淹没。
-
-## 参考资料
-
-- Sitemaps 协议（站点地图与 sitemap index）：https://www.sitemaps.org/protocol.html
-- RFC 3986（URI 通用语法，2005-01）：https://www.rfc-editor.org/rfc/rfc3986.html
-- Scrapy 官方文档（Scheduler 与 dupefilter）：https://docs.scrapy.org/

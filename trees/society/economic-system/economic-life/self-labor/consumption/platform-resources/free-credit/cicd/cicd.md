@@ -52,10 +52,3 @@ GitLab.com 免费档每月 **400 计算分钟**，每个项目 10 GiB 存储（G
 ## 一句话主线
 
 免费 CI/CD 的核心是**"公开换额度、小核换时长、自建换上限"**：能开源的仓库开源，开发环境选最小核数，长期跑重活就挂自己的 runner。
-
-## 参考资料
-
-- GitHub Actions 免费额度（私有仓库 2,000 分钟/月、公开仓库不计分钟）：http://raw.githubusercontent.com/api-evangelist/github-actions/refs/heads/main/plans/github-actions-plans-pricing.yml
-- GitHub Codespaces 免费额度（120 core-hours、15GB 存储、按核数折算）：http://pullreminders.com/features/codespaces
-- Codespaces 闲置 30 分钟自动暂停：https://learn.microsoft.com/en-in/copilot/employee-self-service/get-started-codespaces
-- GitLab 免费档（400 计算分钟/月、10 GiB 存储、私有群组 5 人）：http://www.shturl.cc/de56e50529789f51869c4c50cf08183b

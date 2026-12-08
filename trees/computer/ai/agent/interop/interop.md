@@ -38,9 +38,3 @@ name: "Agent Interoperability and Interfaces"
 ## 一句话主线
 
 工具定义能力与风险边界、协议定义对话对象、技能打包可复用的判断、渠道决定触达方式；一切都按「对面是谁」选，且接口选型要在第二个客户端出现之前想清楚。
-
-## 参考资料
-
-- MCP 规范（工具与资源的接口标准）：https://modelcontextprotocol.io
-- A2A 协议规范（跨组织 Agent 协作）：https://a2a-protocol.org/latest/specification/
-- Anthropic《Writing effective tools for agents》（2025-09-11）：https://www.anthropic.com/engineering/writing-tools-for-agents

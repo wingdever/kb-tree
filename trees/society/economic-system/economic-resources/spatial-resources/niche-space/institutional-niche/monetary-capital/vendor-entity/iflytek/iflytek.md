@@ -51,9 +51,3 @@ name: "iFLYTEK"
 ## 一句话主线
 
 讯飞的资本实体就在境内：**A 股主体做通用业务与开放平台，港股子公司做医疗，签合同看业务线落在哪一家**，不需要跨到境外去追责任主体。
-
-## 参考资料
-
-- 深圳证券交易所：科大讯飞向特定对象发行 A 股股票上市公告书（公司全称、成立时间、上市时间、注册地、法定代表人、注册资本）：https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-22/0d203c11-fe96-4aba-abab-264340e7c30a.PDF
-- 深圳证券交易所：科大讯飞首次公开发行股票上市公告书（2008 年 5 月 12 日深交所上市、代码 002230）：https://disc.static.szse.cn/download/disc/disk01/finalpage/2008-05-09/65aea9f5-3ad5-4e44-a324-f08f33641e44.PDF
-- 深圳证券交易所：关于控股子公司讯飞医疗 H 股挂牌并上市的公告（2024 年 12 月 30 日港交所上市、代码 2506、维持控制权）：https://disc.static.szse.cn/download/disc/disk03/finalpage/2024-12-31/39b2edbc-4e76-4740-a15c-b86d4f53d433.PDF

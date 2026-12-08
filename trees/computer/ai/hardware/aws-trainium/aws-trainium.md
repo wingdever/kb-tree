@@ -32,9 +32,3 @@ Amazon EC2 Trn/Inf 实例、SageMaker、EKS；只能在 AWS 内使用。
 ## 适合谁
 
 适合已经在 AWS 上跑训练/推理、追求单位 token 成本的团队。
-
-## 参考资料
-
-- https://aws.amazon.com/ai/machine-learning/trainium/
-- https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.0/about-neuron/whats-new.html
-- https://aws.amazon.com/ec2/instance-types/trn3/

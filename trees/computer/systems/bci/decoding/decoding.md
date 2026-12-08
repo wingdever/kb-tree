@@ -51,9 +51,3 @@ name: "Neural Decoding"
 ## 一句话主线
 
 解码按“预处理—特征—模型—校准—在线—闭环评估”推进；难点是跨会话漂移、延迟与错误代价，评价要看在线鲁棒性、ITR、延迟与用户负担，不能只看离线准确率。
-
-## 参考资料
-
-- Zhang et al., Brain–computer interfaces: the innovative key to unlocking neurological conditions（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC11392146/
-- Silva et al., The speech neuroprosthesis, Nature Reviews Neuroscience（2024）：https://doi.org/10.1038/s41583-024-00819-9
-- Invasive Brain-Computer Interfaces: A Critical Assessment of Current Developments and Future Prospects（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC12671281/

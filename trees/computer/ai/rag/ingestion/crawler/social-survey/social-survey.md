@@ -69,9 +69,3 @@ name: "Social Survey Collection"
 ## 一句话主线
 
 社调采集是把公开平台上的内容变成可追溯的证据单元：先定研究口径与信源边界，再按公开接口、静态页面、授权会话、下载工具逐级选择，最后用元数据、完整性与交叉验证守住证据链。
-
-## 参考资料
-
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）
-- Chrome DevTools Protocol 官方文档：https://chromedevtools.github.io/devtools-protocol/
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html

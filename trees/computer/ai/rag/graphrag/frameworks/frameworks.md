@@ -67,8 +67,3 @@ name: "GraphRAG Frameworks and Selection"
 ## 工程成本（常被忽略）
 
 三层成本：① **Schema 设计**——最难的不是框架而是本体， Goldman Sachs/Deloitte 等成功部署在写检索代码前投入数周做本体。② **图维护**——文档变化后要重抽实体、与现有节点对账（"Microsoft Corp" 与 "Microsoft" 同一吗？），增量更新是核心难题。③ **无界遍历**——设跳数与结果上限，否则组合爆炸。
-
-## 参考资料
-
-- LightRAG: Simple and Fast Retrieval-Augmented Generation：https://arxiv.org/abs/2410.05779
-- From Local to Global: A Graph RAG Approach to Query-Focused Summarization：https://arxiv.org/abs/2404.16130

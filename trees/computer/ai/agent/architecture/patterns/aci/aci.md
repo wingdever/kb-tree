@@ -101,9 +101,3 @@ Anthropic 提出的实现 Agent 的三条核心原则：保持简单、优先透
 2. 单独测「工具选择」：给一组相邻工具，看模型是否选对。
 3. 两个版本盲测同一批任务，只看成功率与错误类型，不看描述写得多漂亮。
 4. 把每次失败转成一条可复现用例，改完再跑——否则同一个坑会踩很多次。
-
-## 参考资料
-
-- SWE-agent：Agent-Computer Interface 原始论文：https://arxiv.org/abs/2405.15793
-- Anthropic《Building effective agents》（ACI 与工具设计立场）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic《Writing effective tools for agents》：从真实失败 trace 迭代工具描述与返回结构的做法，https://www.anthropic.com/engineering/writing-tools-for-agents

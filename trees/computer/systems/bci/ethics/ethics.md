@@ -50,9 +50,3 @@ name: "BCI Ethics and Governance"
 ## 一句话主线
 
 BCI 治理要同时管神经数据、知情同意、使用者自主、设备安全、试验后访问与公平可及；核心问题是“当设备进入人的认知与行动回路，谁控制、谁负责、谁能退出”，不能只用一份通用隐私政策覆盖。
-
-## 参考资料
-
-- Invasive Brain-Computer Interfaces: A Critical Assessment of Current Developments and Future Prospects（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC12671281/
-- Zhang et al., Brain–computer interfaces: the innovative key to unlocking neurological conditions（2024）：https://pmc.ncbi.nlm.nih.gov/articles/PMC11392146/
-- NIH BRAIN Initiative：https://braininitiative.nih.gov/

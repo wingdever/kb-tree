@@ -38,8 +38,3 @@ name: "Materials Classification"
 ## 一句话主线
 
 **分类是为了看清性能取舍；先问键合与结构，再问用途与服役条件。**
-
-## 参考资料
-
-- OpenStax, Chemistry 2e：https://openstax.org/details/books/chemistry-2e
-- NIST, Materials Science and Engineering Division：https://www.nist.gov/mml/materials-science-and-engineering-division

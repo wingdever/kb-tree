@@ -26,9 +26,3 @@ name: "Embedded Systems"
 ## 边界
 
 嵌入式不是“小号 Linux”：没有虚拟内存、进程隔离与完整文件系统，一个空指针就可能复位或静默错误。RTOS 不保证硬实时，优先级反转、中断风暴与关中断会破坏期限。仿真器不能完全替代真实硬件，时序、电源与射频问题要在板上测。
-
-## 参考资料
-
-- FreeRTOS 官方文档：https://www.freertos.org/Documentation/RTOS_book.html
-- ARM Cortex-M 文档：https://developer.arm.com/documentation/
-- MicroPython 文档：https://docs.micropython.org/

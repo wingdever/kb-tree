@@ -96,9 +96,3 @@ name: "Session Lifecycle"
 ## 一句话主线
 
 会话模型的核心是**把状态与连接解耦**：状态活在事件日志里，连接只是临时观察通道；做到这一点，断网、换设备、多端同时打开都只是重放问题，而不是数据丢失问题。
-
-## 参考资料
-
-- WebSocket 协议（RFC 6455）：https://www.rfc-editor.org/rfc/rfc6455
-- Server-Sent Events（HTML 标准中的事件流定义）：https://html.spec.whatwg.org/multipage/server-sent-events.html
-- Temporal 文档（长任务的状态与恢复语义参照）：https://docs.temporal.io

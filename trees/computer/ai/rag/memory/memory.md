@@ -46,8 +46,3 @@ name: "Agent Memory Systems"
 ## 与上下文工程的关系
 
 记忆系统与上下文工程是同一问题的两面：前者管跨会话持久化，后者管单会话内窗口管理。
-
-## 参考资料
-
-- MemGPT: Towards LLMs as Operating Systems：https://arxiv.org/abs/2310.08560
-- Generative Agents: Interactive Simulacra of Human Behavior：https://arxiv.org/abs/2304.03442

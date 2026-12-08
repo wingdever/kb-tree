@@ -31,9 +31,3 @@ name: "Agriculture and Soil"
 ## 边界
 
 土壤形成慢、恢复慢；表土流失不可快速逆转。气候与市场风险使农业决策多目标；有机农业不是“不施肥”，而是限制合成投入并依赖生态过程。产量高不等于可持续，要看土壤健康、水耗、排放与生物多样性。
-
-## 参考资料
-
-- FAO, 土壤门户：https://www.fao.org/soils-portal/
-- FAO, 可持续农业：https://www.fao.org/sustainability/
-- OpenStax, Biology：https://openstax.org/details/books/biology-2e

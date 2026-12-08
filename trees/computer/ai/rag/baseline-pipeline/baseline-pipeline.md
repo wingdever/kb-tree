@@ -121,11 +121,3 @@ Cross-Encoder 把查询与候选拼接后一起过 Transformer，让每个 token
 ## 一句话主线
 
 **结构切块保住语义，向量库保住可召回，BM25 保住精确词，Cross-Encoder 保住最终排序；四步各守一段，失败才能被定位。**
-
-## 参考资料
-
-- Anthropic: Introducing Contextual Retrieval：https://www.anthropic.com/news/contextual-retrieval
-- Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods：https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
-- LlamaIndex Node Parser Modules：https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/modules/
-- Qdrant Hybrid Queries：https://qdrant.tech/documentation/concepts/hybrid-queries/
-- Cohere Rerank 文档：https://docs.cohere.com/docs/rerank

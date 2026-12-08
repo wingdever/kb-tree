@@ -68,16 +68,3 @@ ntfy 的公共实例按 IP 计额，同一出口 IP 下的所有设备共享那 
 ## 一句话主线
 
 免费通知的成本结构是**"入站几乎无限、出站按天掐、推送按条掐"**：收信可以敞开用，发信要按"能发多少封关键邮件"规划，推送要按"一天真正需要叫醒人几次"规划，其余的都该合并成摘要。
-
-## 参考资料
-
-- Cloudflare Email Routing 概览（所有套餐免费、不存储邮件、需 Cloudflare DNS）：https://developers.cloudflare.com/email-routing/
-- Cloudflare Email Service 限额（200 规则/域、200 目标/账号、25 MiB、Free 档仅发已验证地址）：https://developers.cloudflare.com/email-service/platform/limits/
-- Resend 定价（免费 3,000 封/月、100 封/天）：https://resend.com/pricing
-- Resend 配额说明（收信也计数、UTC 自然日、多收件人分别计数）：https://resend.com/docs/knowledge-base/account-quotas-and-limits
-- Brevo 免费计划限制（300 封/天、超限重试队列 1,000 封）：https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan
-- Server酱 额度与频率（免费 5 条/天、50 条/分钟、会员 1,000 条/天）：https://sct.ftqq.com/docs/getting-started/faq/
-- Server酱 通道对比（微信/企微/群机器人/Bark/PushDeer）：https://sct.ftqq.com/docs/getting-started/channels/
-- 飞书自定义机器人频控（100 次/分钟、5 次/秒、请求体 20 KB）：https://open.feishu.cn/document/server-docs/api-call-guide/frequency-control?lang=zh-CN
-- ntfy 官网（开源、公共实例与自建、Pro 档位）：https://ntfy.sh/
-- ntfy 公共实例限额实测（250 条/天/访客、IPv6 /64 共享计额）：https://deallocatedobjects.com/posts/self-hosted-ntfy-and-the-shared-ipv6-quota-behind-my-429s

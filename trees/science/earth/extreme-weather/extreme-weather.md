@@ -34,8 +34,3 @@ name: "Extreme Weather"
 ## 一句话主线
 
 **极端天气的风险 = 气象事件的概率与强度 × 暴露 × 脆弱性；单次事件不是气候趋势的证明。**
-
-## 参考资料
-
-- IPCC AR6 Working Group I, Chapter 11：https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-11/
-- NOAA, Extreme Weather：https://www.noaa.gov/education/resource-collections/weather-atmosphere/extreme-weather

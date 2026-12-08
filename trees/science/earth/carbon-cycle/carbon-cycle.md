@@ -34,8 +34,3 @@ name: "Carbon Cycle"
 ## 一句话主线
 
 **碳在大气、海洋、陆地与岩石之间走不同的速度；化石碳是把慢库搬到快库。**
-
-## 参考资料
-
-- NOAA, Carbon Cycle：https://www.noaa.gov/education/resource-collections/climate/carbon-cycle
-- IPCC AR6 Working Group I, Chapter 5：https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/

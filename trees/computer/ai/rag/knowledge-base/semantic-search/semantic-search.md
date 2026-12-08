@@ -76,10 +76,3 @@ name: "Knowledge Base Semantic Search"
 ## 判断
 
 > 判断：语义检索是知识库的可选增强层，不是新的真相来源。先把词法、结构和来源做稳，再用语义补词汇不匹配；没有硬评测增益，就不要为它增加依赖。
-
-## 参考资料
-
-- Retrieval-Augmented Generation for Large Language Models: A Survey：https://arxiv.org/abs/2312.10997
-- BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models：https://arxiv.org/abs/2104.08663
-- Reciprocal Rank Fusion（Cormack et al.）：https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
-- BGE M3-Embedding：https://arxiv.org/abs/2402.03216

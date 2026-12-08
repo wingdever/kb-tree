@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "tools/kb-index"))
 import kb_index as ki  # noqa: E402
 
 CARD_ROOT = ROOT / "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents"
-REQUIRED = ["免费额度", "接入方式", "限制与风险", "适合谁", "参考资料", "复查日期"]
+REQUIRED = ["免费额度", "接入方式", "限制与风险", "适合谁", "复查日期"]
 
 
 def audit(repo: Path, review_path: Path) -> list[dict]:
@@ -32,7 +32,7 @@ def audit(repo: Path, review_path: Path) -> list[dict]:
             "sections": headings,
             "schema_ok": all(h in headings for h in REQUIRED),
             "intro_ok": len(intro) >= 20,
-            "sources": bool(ki.extract_sources(body)),
+            "sources": bool(ki.extract_sources(body, node_dir)),
             "review_section": "复查日期" in headings,
             "object_ok": obj.get("volatility") in {"high", "medium", "low"} and bool(obj.get("verify")),
             "review_after": review.get(node_dir.relative_to(repo).as_posix()),

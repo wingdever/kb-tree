@@ -83,7 +83,3 @@ Function 工具：
 ## 一句话主线
 
 **六个必填/核心字段搭起请求骨架，DeepSeek 扩展字段（`thinking`、`safety_check`、`title`、`user_id`）走标准参数而非 `extra_body`（HTTP 直连场景）；SDK 不原生支持的才走 `extra_body`。**
-
-## 参考资料
-
-- DeepSeek Chat Completions API Reference：https://api-docs.deepseek.com

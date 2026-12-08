@@ -71,7 +71,3 @@ print(response.choices[0].message.content)
 ## 一句话主线
 
 **同一个 key、换 base_url 即可跨三种形态；扩展参数走 `extra_body`，思考模式决定 temperature 与工具回传方式。**
-
-## 参考资料
-
-- DeepSeek API 文档：https://api-docs.deepseek.com

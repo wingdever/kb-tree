@@ -61,11 +61,3 @@ name: "Qiniu Cloud (Qiniu Ltd)"
 ## 一句话主线
 
 七牛的品牌之下是"港股上市控股主体 + 上海境内运营公司 + 创始人主导持股"的结构：**谈合作看上海七牛，谈资本看 02567.HK，谈数据责任看实际处理者**——三者不能互相替代。
-
-## 参考资料
-
-- 七牛云官网「关于七牛」：https://www.qiniu.com/company
-- 七牛智能科技 02567.HK 证券变动月报表（港交所披露易）：http://www1.hkexnews.hk/listedco/listconews/sehk/2025/0402/2025040201804_c.pdf
-- 企查查：上海七牛信息技术有限公司（工商登记、赴港上市标注、员工规模）：https://www.qcc.com/cfinance/92292dea66373854262b4a6771471894.html
-- 36氪：七牛云赴港 IPO，经纬中国陪跑 12 年（创始人经历、融资轮次、营收结构）：https://m.36kr.com/p/2698087368702085
-- 北京商报：七牛云营收结构与 MPaaS/APaaS 口径（QCDN 与 Kodo 的收入占比）：http://m.toutiao.com/group/7350264930862580251/

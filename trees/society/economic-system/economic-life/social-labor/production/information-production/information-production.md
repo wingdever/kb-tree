@@ -50,10 +50,3 @@ name: "Information Production"
 ## 边界
 
 信息生产不等于“写文章”或“做软件”单个动作，也不等于所有服务业。它强调符号内容的创造与验证，而不是一般的人际服务。信息生产不能替代物质生产：软件要跑在硬件上，媒体要依赖设备和带宽，科学研究要依赖仪器和样本，科技研发要依赖试验与原型，工程设计要依赖计算、仿真与验证。把信息生产说成“零成本”或“无限可扩展”，会掩盖维护、验证和分发成本。
-
-## 参考资料
-
-- SWEBOK Guide V4.0：https://www.computer.org/education/bodies-of-knowledge/software-engineering
-- UNESCO, Media and Information Literacy：https://www.unesco.org/en/media-information-literacy
-- UNESCO, Open Science：https://www.unesco.org/en/open-science
-- ICMJE, Recommendations for the Conduct, Reporting, Editing and Publication of Scholarly Work：https://www.icmje.org/recommendations/

@@ -62,9 +62,3 @@ p = NULL;
 ## 对齐、填充与字节序
 
 结构体成员之间可能有填充字节，`sizeof(struct)` 不一定等于成员大小之和；用 `offsetof` 查偏移，不要手算。字节序决定多字节值在内存中的排列，跨主机传输要显式序列化，不能直接写结构体。
-
-## 参考资料
-
-- cppreference, C 对象与存储期：https://en.cppreference.com/w/c/language/object
-- cppreference, C 内存管理：https://en.cppreference.com/w/c/memory
-- ISO/IEC 9899:2018, C 语言标准：https://www.iso.org/standard/74528.html

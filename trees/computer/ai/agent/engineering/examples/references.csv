@@ -1,0 +1,5 @@
+name,url,note
+ReAct 论文（提示模板来源）,https://arxiv.org/abs/2210.03629,
+Anthropic《Tool Use》文档（Function Calling 示例）,https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview,
+LangChain 仓库,https://github.com/langchain-ai/langchain,
+CrewAI 文档,https://docs.crewai.com,

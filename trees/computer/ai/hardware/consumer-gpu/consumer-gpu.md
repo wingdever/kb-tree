@@ -32,9 +32,3 @@ CUDA（NVIDIA）、ROCm（AMD）、oneAPI/SYCL（Intel）、llama.cpp、Ollama�
 ## 适合谁
 
 适合个人开发者、小团队本地实验、隐私敏感与离线场景。
-
-## 参考资料
-
-- https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/
-- https://www.amd.com/en/products/graphics/desktops/radeon.html
-- https://www.intel.com/content/www/us/en/products/details/discrete-gpus/arc.html

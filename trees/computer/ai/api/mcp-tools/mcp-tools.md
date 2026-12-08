@@ -301,7 +301,3 @@ Client **应**把工具执行错误提供给语言模型以启用自我纠正；
 ## 安全
 
 Client **必须**把工具注解视为不可信，除非来自可信 server。
-
-## 参考资料
-
-- Model Context Protocol 规范（Server / Tools）：https://modelcontextprotocol.io/specification

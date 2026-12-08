@@ -89,9 +89,3 @@ name: "What a Harness Adds to a Model"
 ## 一句话主线
 
 模型提供判断，harness 提供行动、情景、确定性和经济性；四者必须一起设计，单独优化任何一项都会被另外三项拉回去。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（2024-12-19；工具、Agent-Computer Interface 与工作流边界）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic《Effective context engineering for AI agents》（2025-09-29；上下文是稀缺预算、按需注入与压缩）：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
-- ReAct 论文（arXiv:2210.03629；推理与行动交错，观察回填的原始动机）：https://arxiv.org/abs/2210.03629

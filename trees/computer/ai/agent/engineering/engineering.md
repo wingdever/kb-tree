@@ -29,9 +29,3 @@ name: "Agent Engineering and Validation"
 ## 一句话主线
 
 先写清成功标准，再用最小闭环跑通，然后建评估集与回归门禁，最后把权限、审批、沙箱嵌进工具与运行时；框架与模式只有在能证明质量提升时才值得引入。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（2024-12-19；工程流程与常见误区）：https://www.anthropic.com/engineering/building-effective-agents
-- HumanLayer《12-Factor Agents》（生产级 Agent 的十二条工程约束）：https://github.com/humanlayer/12-factor-agents
-- Anthropic《Writing effective tools for agents》（2025-09-11）：https://www.anthropic.com/engineering/writing-tools-for-agents

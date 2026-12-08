@@ -76,9 +76,3 @@ docker rmi <image>           # 删除指定镜像
 - 镜像烘焙密钥，或把明文凭据打进层。
 - 数据写进容器可写层而非 volume，容器替换时数据丢失。
 - 用 Compose 跑多容器本地环境，却把这套配置直接当生产编排方案。
-
-## 参考资料
-
-- Docker 文档：https://docs.docker.com
-- Docker Rootless 模式：https://docs.docker.com/engine/security/rootless/
-- Docker Compose 安装：https://docs.docker.com/compose/install/

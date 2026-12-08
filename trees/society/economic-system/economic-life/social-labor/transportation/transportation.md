@@ -54,10 +54,3 @@ name: "Transportation"
 常用指标包括吨公里、人公里、载运率、准点率、门到门时间、单位运输成本、事故率、能耗与排放。车辆数或货运量不能单独代表运输绩效：空驶、拥堵与低载运率会让更多车辆带来更少有效位移。
 
 运输不能替代生产、储存与制度。它连接空间，但不创造货物，也不能消除库存与分配问题。把运输成本压到最低，可能把成本转给安全、环境与长期可靠性。
-
-## 参考资料
-
-- World Bank, Transport：https://www.worldbank.org/en/topic/transport
-- ITF, International Transport Forum：https://www.itf-oecd.org/
-- UNECE, Transport：https://unece.org/transport
-- ILO, Transport：https://www.ilo.org/topics/transport

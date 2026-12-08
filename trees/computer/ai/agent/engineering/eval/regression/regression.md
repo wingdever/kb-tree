@@ -95,9 +95,3 @@ name: "Agent Regression Evaluation"
 ## 一句话主线
 
 回归评估的价值不在打分，而在**把"变坏了"变成一次能定位到具体用例的失败**；分数只会告诉你出事，用例才会告诉你是哪条能力坏了。
-
-## 参考资料
-
-- Anthropic：Building Effective Agents（评估驱动的迭代方式）：https://www.anthropic.com/research/building-effective-agents
-- Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（arXiv:2306.05685）：https://arxiv.org/abs/2306.05685
-- OpenAI Evals 仓库（评估集组织与判分实现参考）：https://github.com/openai/evals

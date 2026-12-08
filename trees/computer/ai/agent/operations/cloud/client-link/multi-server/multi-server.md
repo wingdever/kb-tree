@@ -144,12 +144,3 @@ agent node invite --expires 10m
 ## 一句话主线
 
 多服务器客户端的关键不是"支持多个地址"，而是**把节点做成带身份、凭据、证书策略与推送能力的配置对象**；用户只扫码，管理员承担复杂配置，App 负责隔离与切换。
-
-## 参考资料
-
-- Firebase Cloud Messaging 文档（Android 客户端与服务端推送）：https://firebase.google.com/docs/cloud-messaging
-- FCM HTTP v1 API（服务端发送与凭据）：https://firebase.google.com/docs/cloud-messaging/migrate-v1
-- UnifiedPush（Android 去中心化推送协议）：https://unifiedpush.org/
-- Android 前台服务（长连接与常驻通知的约束）：https://developer.android.com/develop/background-work/services/fgs
-- Android WorkManager（后台定期任务与延迟约束）：https://developer.android.com/topic/libraries/architecture/workmanager
-- Android Keystore（设备凭据的安全存储）：https://developer.android.com/privacy-and-security/keystore

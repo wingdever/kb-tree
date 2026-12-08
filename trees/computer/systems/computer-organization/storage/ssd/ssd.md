@@ -34,8 +34,3 @@ SATA SSD 走 AHCI，受单队列与协议开销限制；NVMe SSD 走 PCIe，使�
 寿命常用 TBW（总写入字节）或 DWPD（每日全盘写入次数）描述，测试条件与工作负载有关；不是所有“TBW 到期”都会立刻坏，但超过设计写入量后错误率与掉速风险上升。掉电保护、过配置（OP）与温度也影响可靠性。
 
 SSD 位于存储层级的持久层，适合随机读写与低延迟场景，不适合长期断电归档：NAND 长期不通电可能发生电荷流失，归档要按厂商的保持时间与断电周期评估。QLC 适合读多写少，不适合持续大写入。
-
-## 参考资料
-
-- NVM Express 规范：https://nvmexpress.org/specifications/
-- JEDEC JESD218B, SSD 耐久性测试：https://www.jedec.org/standards-documents/docs/jesd218b

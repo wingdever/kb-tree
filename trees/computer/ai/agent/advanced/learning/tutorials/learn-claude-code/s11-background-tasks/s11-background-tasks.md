@@ -32,8 +32,3 @@ name: "S11 Background Tasks"
 ## 一句话
 
 慢操作放后台，主循环继续思考。
-
-## 参考资料
-
-- 课程 README（第 11 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s11_background_tasks/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s11_background_tasks/code.py

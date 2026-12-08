@@ -69,10 +69,3 @@ C 端 Coding Agent 是免费额度里最容易被误判的一类：产品内积�
 ## 一句话主线
 
 免费额度的正确用法是**把它当预算而不是当能力**：先算清一次任务要多少 token、并发要多高、额度能撑多久，再决定哪些阶段用赠送、哪些阶段必须付费或自部署。
-
-## 参考资料
-
-- 讯飞开放平台：星火大模型套餐与免费包（个人/企业额度、QPS 与有效期）：https://www.xfyun.cn/activities/discount
-- 讯飞星火 API 定价页（各模型价格与限时免费模型）：https://xinghuo.xfyun.cn/sparkapi
-- 火山方舟：免费推理额度说明（适用范围与共享规则）：https://docs.volcengine.com/docs/ark/free-inference-quota
-- 火山方舟：协作奖励计划（每日返还与授权条件）：https://docs.volcengine.com/docs/82379/1391869

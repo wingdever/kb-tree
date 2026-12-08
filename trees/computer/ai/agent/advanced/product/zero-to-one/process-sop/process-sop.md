@@ -114,8 +114,3 @@ SOP（Standard Operating Procedure，标准作业流程）回答“在什么情�
 ## 一句话主线
 
 **先把场景收敛成一条有起点、终点和完成标准的 SOP，再拆成带输入输出与失败路径的节点，最后用业务流程图检查顺序、分支与人机交接。**
-
-## 参考资料
-
-- 知乎原文《从0到1开发一个商用 Agent（智能体），Agent零基础入门到精通》：https://zhuanlan.zhihu.com/p/1944072815566362307
-- 作者 CSDN 镜像：https://blog.csdn.net/m0_67612764/article/details/146060612

@@ -103,14 +103,3 @@ name: "Hardware Operators for Large Models"
 ## 一句话主线
 
 算子是大模型计算图落到硬件的翻译层：**先分清模型图算子、融合算子与硬件 kernel，再看数据复用、切分、布局、精度与并行度**；性能优化的核心不是“多写算子”，而是让正确的数据在正确的存储层级被复用。
-
-## 参考资料
-
-- NVIDIA CUDA C++ Programming Guide：https://docs.nvidia.com/cuda/cuda-c-programming-guide/
-- CUTLASS: CUDA Templates for Linear Algebra Subroutines：https://github.com/NVIDIA/cutlass
-- Triton: Open-source GPU programming：https://triton-lang.org/
-- FlashAttention：https://arxiv.org/abs/2205.14135
-- Roofline: An Insightful Visual Performance Model：https://dl.acm.org/doi/10.1145/1498765.1498785
-- PyTorch torch.compile 文档：https://docs.pytorch.org/docs/stable/torch.compiler.html
-- DeepGEMM：https://github.com/deepseek-ai/DeepGEMM
-- FlashInfer：https://github.com/flashinfer-ai/flashinfer

@@ -30,7 +30,7 @@ def audit(csv_path: Path, repo: Path) -> list[dict]:
             fields, body = ki.parse_front_matter(md.read_text(encoding="utf-8"))
             sections = ki.parse_sections(body)
             headings = [s["heading"] for s in sections]
-            refs = ki.extract_sources(body)
+            refs = ki.extract_sources(body, node_dir)
             rows.append({
                 "path": path,
                 "ok": True,

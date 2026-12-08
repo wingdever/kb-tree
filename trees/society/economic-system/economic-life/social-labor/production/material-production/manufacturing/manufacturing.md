@@ -60,15 +60,3 @@ name: "Manufacturing"
 ## 常见误区
 
 “自动化就能降本”不成立：工艺不稳、批量不足、维护跟不上时，自动化会放大停机与换型损失。“精益就是裁员”也不成立：精益先消除浪费、缩短交期，人员安排取决于产品组合与产能规划。“质量靠全检”不成立：全检只能拦截部分缺陷，不能替代过程能力。“数字孪生就是三维模型”不成立：没有实时数据、模型校验和决策闭环，孪生没有工程价值。
-
-## 参考资料
-
-- MIT, Introduction to Manufacturing Systems：http://web.mit.edu/2.810/www/files/lectures/lec11-intro-to-manf-systems-2016.pdf
-- MIT, Manufacturing Processes Overview：http://web.mit.edu/2.810/www/files/lectures/lec3-mfg-processes-2019.pdf
-- NIST, Digital Twins for Advanced Manufacturing：https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing
-- NIST, Advanced Manufacturing Data Infrastructure and Analytics：https://www.nist.gov/programs-projects/advanced-manufacturing-data-infrastructure-and-analytics-program
-- ISO 50001:2018, Energy management systems：https://www.iso.org/obp/ui/#!iso:std:69426:en
-- UNIDO, Efficiency and circularity for industrial decarbonization：https://decarbonization.unido.org/solutions/efficiency-and-circularity/
-- OSHA, Control of Hazardous Energy (Lockout/Tagout)：https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147
-- OSHA, Machine Guarding：https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.212
-- ISO 9001 Auditing Practices Group, Measurement Traceability：https://isotc176.org/

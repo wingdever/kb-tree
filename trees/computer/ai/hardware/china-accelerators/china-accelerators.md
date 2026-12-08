@@ -32,10 +32,3 @@ name: "Chinese GPUs and NPUs"
 ## 适合谁
 
 适合中国区信创、自主可控、特定模型已适配的团队；不适合要求开箱即用 CUDA 生态的场景。
-
-## 参考资料
-
-- https://www.cambricon.com/
-- https://www.birentech.com/
-- https://www.mthreads.com/
-- https://www.metax-tech.com/

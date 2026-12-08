@@ -49,9 +49,3 @@ name: "Alibaba Group"
 ## 一句话主线
 
 阿里的资本关系放在开曼与两个交易所，经营关系放在境内一串业务公司：**买什么就找那条业务线对应的法人，别拿集团名当合同主体**。
-
-## 参考资料
-
-- 阿里巴巴集团：双重主要上市自愿公告（开曼注册、BABA 存托股比例、9988/89988、2024 年 8 月 28 日生效）：https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0828/2024082800059.pdf
-- 阿里巴巴集团投资者常见问题（2014 年纽约上市、2019 年香港第二上市、2024 年转双重主要上市）：https://ali-home.alibaba.com/faqs-investor-information
-- 阿里巴巴集团：公司简介与股份代号说明：https://www.alibabagroup.com/zh-HK/document-1877798736688578560

@@ -32,9 +32,3 @@ llama.cpp、OpenVINO、oneDNN、PyTorch CPU、ONNX Runtime、ggml；ARM 上可�
 ## 适合谁
 
 适合边缘、离线、隐私敏感、低并发场景；也适合做 GPU 推理的 host 与预处理。
-
-## 参考资料
-
-- https://www.intel.com/content/www/us/en/products/docs/accelerators/ai-accelerators.html
-- https://github.com/ggml-org/llama.cpp
-- https://docs.openvino.ai/

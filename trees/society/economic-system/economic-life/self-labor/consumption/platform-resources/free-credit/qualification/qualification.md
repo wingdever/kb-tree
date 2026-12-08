@@ -79,15 +79,3 @@ name: "Qualification-Based Credits"
 ## 一句话主线
 
 资格型额度的本质是**用可验证的身份换更大的预算与更长的周期**：先确认自己符合哪一类，再按抵扣范围、有效期与合规约束决定用在哪一段，而不是把额度当免费产能。
-
-## 参考资料
-
-- GitHub Student Developer Pack：https://education.github.com/pack
-- JetBrains 教育许可：https://www.jetbrains.com/community/education/
-- Azure for Students：https://azure.microsoft.com/en-us/free/students/
-- AWS Activate：https://aws.amazon.com/activate/
-- Google for Startups Cloud Program：https://cloud.google.com/startup
-- Microsoft for Startups：https://www.microsoft.com/en-us/startups
-- NVIDIA Inception：https://www.nvidia.com/en-us/startups/
-- Google Cloud 科研信用：https://cloud.google.com/edu/researchers
-- AWS 科研与教育：https://aws.amazon.com/government-education/research-and-education/

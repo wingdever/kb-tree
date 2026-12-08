@@ -41,8 +41,3 @@ name: "Fine-Tuning Governance"
 ## 一句话主线
 
 微调治理是把“能不能做”变成“值不值得做、出了问题能不能收场”；没有版本与审计，微调就是一次性赌博。
-
-## 参考资料
-
-- Model Cards for Model Reporting（arXiv:1810.03993）：https://arxiv.org/abs/1810.03993
-- Datasheets for Datasets（arXiv:1803.09010）：https://arxiv.org/abs/1803.09010

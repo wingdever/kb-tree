@@ -85,8 +85,3 @@ name: "Task Decomposition"
 ## 一句话主线
 
 分解不是"把任务切小"，而是**把任务切成能被独立验收、能独立重做的块**；验收判据写不出来、依赖画不成图，说明切错了地方，而不是步数不够多。
-
-## 参考资料
-
-- ReWOO：Decoupling Reasoning from Observations（arXiv:2305.18323）：https://arxiv.org/abs/2305.18323
-- HuggingGPT：任务分解与模型编排（arXiv:2303.17580）：https://arxiv.org/abs/2303.17580

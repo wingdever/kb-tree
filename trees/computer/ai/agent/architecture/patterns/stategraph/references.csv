@@ -1,0 +1,5 @@
+name,url,note
+LangGraph 官方概览（状态图与节点）,https://docs.langchain.com/oss/python/langgraph/overview,
+LangGraph 持久化与 Checkpointer,https://docs.langchain.com/oss/python/langgraph/persistence,
+LangGraph 官方文档，Interrupts：暂停、恢复与 `Command(resume=...)` 的实际语义，,https://docs.langchain.com/oss/python/langgraph/interrupts,
+LangGraph 官方文档，Graph API 构建清单：状态 schema、reducer、条件边与递归上限的写法，,https://docs.langchain.com/oss/python/langgraph/use-graph-api,

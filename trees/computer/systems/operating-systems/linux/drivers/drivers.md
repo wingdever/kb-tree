@@ -26,9 +26,3 @@ Linux 驱动是内核代码，负责与硬件对话并把设备能力暴露给�
 ## 边界
 
 内核代码不能直接用用户态库；内存分配用 `kmalloc/vmalloc`，不能睡眠的上下文要用原子分配。并发来自中断、软中断、多核与用户态系统调用；共享数据要锁或原子操作。用户指针必须用 `copy_from_user/copy_to_user`，不能直接解引用。驱动错误可能 panic 整机，测试要在虚拟机或独立设备上做。
-
-## 参考资料
-
-- Linux 内核 Driver API：https://www.kernel.org/doc/html/latest/driver-api/
-- Linux 内核设备模型：https://www.kernel.org/doc/html/latest/driver-api/driver-model/
-- Linux man-pages：https://man7.org/linux/man-pages/

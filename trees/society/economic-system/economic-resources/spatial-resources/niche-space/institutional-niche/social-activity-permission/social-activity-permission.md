@@ -47,10 +47,3 @@ name: "Social Activity Permission"
 常用指标包括许可数量、申请费用、等待时间、通过率、持证集中度、价格溢价、合规成本与撤销率。许可多不等于活动自由；关键看取得成本、维持成本与排他程度。
 
 准许不等于法权，也不等于实际能力。它是经济制度中的法权体系的一类资格，决定能否合法进入；有准许不等于有资源、技能与需求。非正式许可、地方惯例与行业自律也会起作用，不能只统计正式证照。
-
-## 参考资料
-
-- World Bank, Business Ready：https://www.worldbank.org/en/businessready
-- OECD, Regulatory Policy：https://www.oecd.org/gov/regulatory-policy/
-- WTO, Services：https://www.wto.org/english/tratop_e/serv_e/serv_e.htm
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

@@ -58,16 +58,3 @@ TRL 的优势是生态与可组合性，不是唯一选择；DistillKit 的强�
 ## 一句话主线
 
 蒸馏工具的选择顺序是“先定教师信号，再定训练范式，最后选工具”；黑盒响应蒸馏已经很成熟，白盒 logit 与 Agent 轨迹蒸馏仍要承担基础设施成本。
-
-## 参考资料
-
-- How to Distill an LLM: Tools, Recipes and Costs（2026-09）：https://global-distillation.com/developer
-- Hugging Face TRL 文档（2026）：https://huggingface.co/docs/trl
-- Arcee AI DistillKit：https://arcee-ai-distillkit.my.canva.site/
-- torchtune 知识蒸馏教程（Llama3.1 8B → Llama3.2 1B）：https://pytorch.org/torchtune/stable/tutorials/llama_kd_tutorial.html
-- ms-swift 知识蒸馏文档（GKD / OPD-RL / OPSD）：https://swift.readthedocs.io/en/latest/Instruction/Distillation.html
-- EasyDistill（EMNLP 2025 Demo）：https://aclanthology.org/2025.emnlp-demos.60/
-- KDFlow：A User-Friendly and Efficient Knowledge Distillation Framework（2026）：https://arxiv.org/html/2603.01875
-- Amazon Bedrock Model Distillation 文档（2026）：https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/model-distillation.html
-- Distilabel 文档（2026）：http://distilabel.argilla.io/1.1.1/
-- NVIDIA：Pruning and Distilling LLMs Using TensorRT Model Optimizer（2025-10）：https://developer.nvidia.com/blog/pruning-and-distilling-llms-using-nvidia-tensorrt-model-optimizer

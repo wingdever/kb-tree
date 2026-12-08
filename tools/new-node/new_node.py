@@ -48,15 +48,15 @@ def main():
         "---\n\n"
         f"# {args.name}\n\n"
         "## 定义\n\n"
-        "## 边界\n\n"
-        "## 参考资料\n\n",
+        "## 边界\n\n",
         encoding="utf-8",
     )
+    (p / "references.csv").write_text("name,url,note\n", encoding="utf-8")
     (p / "links.csv").write_text("term,target\n", encoding="utf-8")
     (p / "questions.jsonl").write_text("", encoding="utf-8")
     print(f"已创建 {rel}/")
-    print("  同名 md / links.csv 表头 / questions.jsonl")
-    print("下一步：补正文与一手来源，再按正文用词登记 links.csv。")
+    print("  同名 md / references.csv / links.csv 表头 / questions.jsonl")
+    print("下一步：补正文与一手来源到 references.csv，再按正文用词登记 links.csv。")
 
 
 if __name__ == "__main__":

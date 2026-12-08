@@ -22,9 +22,3 @@ name: "Physics"
 ## 方法与边界
 
 物理模型有适用域：牛顿力学不是“错”，而是在低速宏观下有效；量子与相对论在极端条件下必要。量纲分析、对称性、守恒律、极限情形是常用检查。实验精度、误差与可重复性决定结论强度。
-
-## 参考资料
-
-- Feynman Lectures：https://www.feynmanlectures.caltech.edu/
-- OpenStax, College Physics：https://openstax.org/details/books/college-physics-2e
-- MIT OCW, Physics：https://ocw.mit.edu/

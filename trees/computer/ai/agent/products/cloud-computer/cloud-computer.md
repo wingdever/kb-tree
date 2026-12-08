@@ -73,13 +73,3 @@ name: "Cloud Computer Agents"
 ## 一句话主线
 
 云电脑 Agent 的价值不在"云"，而在**执行环境可常驻、可隔离、可回放**；判断它属于哪一类，看环境归属和关机后的连续性，不看宣传里有没有"云"字。
-
-## 参考资料
-
-- 豆包：工作任务功能须知（云电脑模式、数据与产物存放）：https://www.doubao.com/legal/DoubaoAgentModeNotice
-- 豆包：工作任务模式使用说明（云端沙箱闲置销毁、环境隔离）：https://www.doubao.com/work/docs/zh-cn/articles/047323472965-work-task-mode
-- 智谱 AutoGLM 2.0：Agent + 云手机 + 云电脑范式：https://developer.volcengine.com/articles/7540557887958057002
-- 智谱：AutoGLM 开源与研究说明（云手机隔离与审计设计）：https://www.zhipuai.cn/zh/research/145
-- 阿里云无影 Agentic Computer（企业云工位与远程接管）：https://www.alibabacloud.com/zh/product/jvs
-- 腾讯云：Computer Use Agent 云手机与云桌面（执行基座定位）：https://cloud.tencent.com/act/pro/cvp
-- 36 氪：Claude Duet 评测（云端虚拟机形态与通知机制）：https://36kr.com/p/4036677968057223

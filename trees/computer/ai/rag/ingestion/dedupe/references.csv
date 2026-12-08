@@ -1,0 +1,4 @@
+name,url,note
+RFC 3986（URI 通用语法，2005-01）,https://www.rfc-editor.org/rfc/rfc3986.html,
+RFC 9309（Robots Exclusion Protocol，2022-09）,https://www.rfc-editor.org/rfc/rfc9309.html,
+Scrapy 官方文档（dupefilter 与请求指纹）,https://docs.scrapy.org/,

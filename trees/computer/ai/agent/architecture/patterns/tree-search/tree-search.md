@@ -87,9 +87,3 @@ name: "Tree Search: ToT, GoT, MCTS, LATS"
 ## 一句话主线
 
 树搜索是**用预算换探索**的模式：评估器决定天花板，候选多样性决定收益，停止条件决定成本；三者缺一，树只会更贵而不会更准。
-
-## 参考资料
-
-- Tree of Thoughts（arXiv:2305.10601）：https://arxiv.org/abs/2305.10601
-- Graph of Thoughts（arXiv:2308.09687）：https://arxiv.org/abs/2308.09687
-- Language Agent Tree Search（LATS，arXiv:2310.04406）：https://arxiv.org/abs/2310.04406

@@ -32,8 +32,3 @@ name: "S02 Tool Use"
 ## 一句话
 
 工具不是新能力，是把模型意图变成结构化接口。
-
-## 参考资料
-
-- 课程 README（第 02 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s02_tool_use/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s02_tool_use/code.py

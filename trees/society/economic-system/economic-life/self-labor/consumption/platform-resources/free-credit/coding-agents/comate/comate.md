@@ -30,8 +30,3 @@ name: "Baidu Comate Free"
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://comate.baidu.com/zh/pricing
-- https://bce.bdstatic.com/p3m/pdf/bce-doc/online/COMATE/COMATE.pdf

@@ -24,7 +24,3 @@ name: "Algorithms and Data Structures"
 ## 边界
 
 复杂度不是性能承诺。真实运行时间还受内存层级、分支预测、并行度、输入分布与实现质量影响；渐近更优的算法在小规模或特定数据上可能更慢。
-
-## 参考资料
-
-- Introduction to Algorithms（第 4 版，MIT Press）：https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/

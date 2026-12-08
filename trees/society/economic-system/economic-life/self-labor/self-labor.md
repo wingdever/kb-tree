@@ -48,10 +48,3 @@ name: "Self Labor"
 自我劳动常用时间使用调查、家务时间、自给率、消费支出、健康与技能指标观察。GDP统计市场交易，不统计自己做饭、自己照护、自己维修；这些活动减少市场支出，却真实发生。把GDP当成全部经济生活，会低估自我劳动。
 
 自我劳动不是孤立行为，它依赖经济资料、经济制度与社会劳动。没有住房、工具、能源与数字接入，自我劳动难以进行；没有产权与公共服务，自我劳动的成本与风险会上升。自我劳动也不能替代社会劳动与公共品，三者需要一起看。
-
-## 参考资料
-
-- ILO, Unpaid Care Work：https://www.ilo.org/topics/care-economy
-- OECD, Time Use：https://www.oecd.org/en/topics/time-use.html
-- UN, Sustainable Development Goal 5：https://sdgs.un.org/goals/goal5
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

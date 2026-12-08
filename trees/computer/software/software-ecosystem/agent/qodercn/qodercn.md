@@ -41,7 +41,3 @@ QoderCN 是阿里旗下 Qoder 的国内 CLI 形态（国际版称 Qoder），面
 ## 一句话主线
 
 **QoderCN 的差异点是六种工作方式与调度能力，把 CLI Agent 从「一问一答」拉到「定时任务 + 目标驱动」的长运行场景。**
-
-## 参考资料
-
-- Qoder 官方文档：https://qoder.com

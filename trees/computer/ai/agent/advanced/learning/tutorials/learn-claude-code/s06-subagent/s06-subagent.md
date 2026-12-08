@@ -32,8 +32,3 @@ name: "S06 Subagent"
 ## 一句话
 
 委派隔离的是上下文，不是工作区。
-
-## 参考资料
-
-- 课程 README（第 06 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s06_subagent/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s06_subagent/code.py

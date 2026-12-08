@@ -46,9 +46,3 @@ SOLID 不是五条独立口号。SRP 让职责清晰，ISP 让接口聚焦，DIP
 ## 一句话主线
 
 设计原则提供判断方向：SOLID 约束职责、扩展、替换、接口与依赖，DRY/KISS/YAGNI 约束重复、复杂度与提前设计，组合优于继承约束结构；原则会冲突，落地要看具体变化点、契约与代价，不能把口号当验收标准。
-
-## 参考资料
-
-- Robert C. Martin, Clean Code（Prentice Hall，2008）
-- Robert C. Martin, SOLID Principles（2000 年前后的一系列文章）
-- Refactoring.Guru, Design Principles：https://refactoring.guru/design-patterns

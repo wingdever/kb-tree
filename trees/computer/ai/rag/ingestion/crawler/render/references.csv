@@ -1,0 +1,4 @@
+name,url,note
+Playwright 官方文档（浏览器自动化、等待与网络拦截）,https://playwright.dev/docs/,
+Chrome Headless 官方文档（无头模式与运行约束）,https://developer.chrome.com/docs/chromium/headless,
+W3C HTML 规范（DOM 与文档结构）,https://html.spec.whatwg.org/,

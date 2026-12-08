@@ -60,9 +60,3 @@ name: "Platform Collection Matrix"
 ## 一句话主线
 
 平台采集先画矩阵：数据单元是什么、哪条通道能拿到完整内容、需要什么授权、失败时怎么退；优先公开 API 与静态页面，登录态只给授权会话，完整性和合规优先于覆盖量。
-
-## 参考资料
-
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）
-- 工劳搜索公开接口文档：https://search.laborinfocn.com/api/v1/openapi.json
-- Chrome DevTools Protocol 官方文档：https://chromedevtools.github.io/devtools-protocol/

@@ -26,8 +26,3 @@ name: "Electronics"
 ## 边界
 
 原理图正确不等于板子能工作：布局、回流、去耦、寄生参数与连接器都会改变结果。仿真模型常简化寄生成分；高频、大电流、低噪声场景必须结合实际测量。电子设计不是“选型表拼接”，接口电平、时序、功耗与热设计要一起验证。
-
-## 参考资料
-
-- Wikipedia, Electronics：https://en.wikipedia.org/wiki/Electronics
-- All About Circuits, 教材：https://www.allaboutcircuits.com/textbook/

@@ -1,0 +1,4 @@
+name,url,note
+SWE-agent：Agent-Computer Interface 原始论文,https://arxiv.org/abs/2405.15793,
+Anthropic《Building effective agents》（ACI 与工具设计立场）,https://www.anthropic.com/engineering/building-effective-agents,
+Anthropic《Writing effective tools for agents》：从真实失败 trace 迭代工具描述与返回结构的做法，,https://www.anthropic.com/engineering/writing-tools-for-agents,

@@ -29,8 +29,3 @@ NATS 是轻量消息系统，在 NestJS 中是内置 transporter 之一。它用
 - 通配符订阅过宽，收到大量无关消息。
 - 把 metadata 放进 payload，污染业务消息。
 - 队列组名配置不一致，导致消息只被单一实例消费。
-
-## 参考资料
-
-- NATS 文档：https://docs.nats.io
-- NestJS 微服务文档：https://docs.nestjs.com/microservices/basics

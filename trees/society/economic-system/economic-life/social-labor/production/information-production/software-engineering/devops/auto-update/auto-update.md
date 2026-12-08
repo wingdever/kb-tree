@@ -127,14 +127,3 @@ name: "Software Auto-Update"
 ## 一句话主线
 
 软件自动更新 = **版本协商 + 签名制品分发 + 原子替换 + 健康检查与回滚 + 分批放量**。自动更新是控制面，增量更新只是数据面的一种优化；先把控制面做可靠，再决定要不要上差分。
-
-## 参考资料
-
-- The Update Framework（TUF）：https://theupdateframework.io/
-- Sparkle（macOS 自动更新）：https://sparkle-project.org/
-- electron-updater 文档：https://www.electron.build/auto-update
-- Squirrel.Windows：https://github.com/Squirrel/Squirrel.Windows
-- MSIX App Installer：https://learn.microsoft.com/windows/msix/app-installer/app-installer-file-overview
-- Android A/B 无缝更新：https://source.android.com/docs/core/ota/ab
-- rpm-ostree 原子系统：https://coreos.github.io/rpm-ostree/
-- Chrome Omaha 更新器：https://chromium.googlesource.com/chromium/src/+/main/components/omaha/

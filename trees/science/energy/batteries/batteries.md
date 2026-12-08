@@ -35,8 +35,3 @@ name: "Batteries"
 ## 一句话主线
 
 **电池是能量、功率、寿命与安全的四角权衡；先问用途，再问哪一角不能牺牲。**
-
-## 参考资料
-
-- U.S. Department of Energy, Batteries：https://www.energy.gov/eere/vehicles/batteries
-- U.S. Department of Energy, Office of Electricity：https://www.energy.gov/oe/office-electricity

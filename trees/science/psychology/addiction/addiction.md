@@ -26,9 +26,3 @@ name: "Behavioral Addiction"
 ## 干预
 
 环境设计（移除线索、限制可得性）、替代行为、认知行为疗法、动机访谈、家庭/社会支持；严重时找专业机构。不要把“戒断”等同于“彻底不碰”；目标是恢复控制与功能，而不是道德评判。
-
-## 参考资料
-
-- NIDA, 成瘾科学：https://nida.nih.gov/
-- APA, 行为成瘾：https://www.apa.org/
-- WHO, 游戏障碍：https://www.who.int/standards/classifications/classification-of-diseases

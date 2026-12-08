@@ -71,10 +71,3 @@ name: "Adopting Regenerative Software"
 ## 一句话主线
 
 落地再生式软件，先按节奏层决定什么该快、什么该慢，再用意图图做选择性再生，在稳定边界后局部替换；能不能做成，最终取决于评估与来源记录是否付得起，而不是生成速度。
-
-## 参考资料
-
-- Chad Fowler, Pace Layers and AI Integration（2025-12-23）：https://chadfowler.com/regenerative-software/3maob46kbz22v/
-- Chad Fowler, The Industrialization of Regenerative Software（2026-02-12）：https://chadfowler.com/regenerative-software/3men54inhes2d/
-- Chad Fowler, The Regenerative Grain（2026-02-19）：https://chadfowler.com/regenerative-software/3mfai4nqg6224/
-- Chad Fowler, The Deletion Test（2026-01-24）：https://chadfowler.com/regenerative-software/3md5ftetaes2e/

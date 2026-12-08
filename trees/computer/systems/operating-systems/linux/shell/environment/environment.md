@@ -30,8 +30,3 @@ Shell 变量是当前 Shell 进程内的名字值对；环境变量是导出给�
 ## 安全边界
 
 环境变量会传给子进程，也可能出现在进程列表、崩溃转储与日志里；不要把长期密钥、数据库密码直接 `export` 到公共环境。需要保密时用权限受限的配置文件、secret manager 或按进程注入，并限制 `/proc/<pid>/environ` 的访问。
-
-## 参考资料
-
-- GNU Bash 手册, 环境：https://www.gnu.org/software/bash/manual/html_node/Environment.html
-- GNU Bash 手册, Shell 变量：https://www.gnu.org/software/bash/manual/html_node/Shell-Variables.html

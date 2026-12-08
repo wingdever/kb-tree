@@ -65,13 +65,3 @@ name: "Consumer Coding Agent Integration"
 ## 一句话主线
 
 C 端 coding agent 可以作为“外部 Agent 工具”接入，但入口必须是官方的 SDK、非交互 CLI 或 OpenAPI；免费额度只能做实验，不能当生产后端。
-
-## 参考资料
-
-- CodeBuddy Agent SDK 文档（2026）：https://www.codebuddy.ai/docs/zh/cli/sdk
-- CodeBuddy CLI 参考（2026）：https://www.codebuddy.ai/docs/cli/reference
-- CodeBuddy MCP 文档（2026）：https://www.codebuddy.ai/docs/cli/mcp
-- WorkBuddy 开放平台 Open API（OAuth 2.1）：https://open.workbuddy.cn/docs/openapi
-- WorkBuddy 定价与体验版额度（2026）：https://www.workbuddy.cn/pricing/
-- CodeBuddy 定价与体验版额度（2026）：https://copilot.tencent.com/pricing
-- WorkBuddy 免费额度政策（2026）：https://www.workbuddy.cn/llms.txt

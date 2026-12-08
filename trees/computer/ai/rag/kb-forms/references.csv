@@ -1,0 +1,6 @@
+name,url,note
+Retrieval-Augmented Generation for Large Language Models: A Survey,https://arxiv.org/abs/2312.10997,
+Billion-scale similarity search with GPUs（FAISS）,https://arxiv.org/abs/1702.08734,
+Neo4j 官方文档（2026）,https://neo4j.com/docs/,
+Elasticsearch 官方文档（2026）,https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html,
+pgvector 官方文档（2026）,https://github.com/pgvector/pgvector,

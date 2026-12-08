@@ -95,9 +95,3 @@ Computer Use 的分数极度依赖设置，评估口径本身比分数重要：
 ## 一句话主线
 
 **Computer Use 是「没有 API 时的最后一招」：截图感知、坐标行动、逐步验证；用隔离 VM 与审批门兜住风险，能走 API 或稳定脚本就别走它。**
-
-## 参考资料
-
-- Anthropic 官方文档：https://docs.anthropic.com
-- OpenAI 官方文档：https://platform.openai.com/docs
-- Google AI 官方文档：https://ai.google.dev/gemini-api/docs

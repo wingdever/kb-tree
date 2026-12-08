@@ -1,0 +1,3 @@
+name,url,note
+ReWOO: Decoupling Reasoning from Observations（arXiv:2305.18323）,https://arxiv.org/abs/2305.18323,
+An LLM Compiler for Parallel Function Calling（arXiv:2312.04511）：把 plan-as-DAG 做成可并行调度的实际实现，,https://arxiv.org/abs/2312.04511,

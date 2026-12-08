@@ -32,9 +32,3 @@ ROCm 成熟度与算子覆盖不如 CUDA；部分框架/库要打补丁；多卡
 ## 适合谁
 
 适合希望避开 NVIDIA 单一供应、需要大显存与开放软件栈的团队。
-
-## 参考资料
-
-- https://www.amd.com/en/products/accelerators/instinct/mi350.html
-- https://www.amd.com/en/blogs/2026/amd-delivers-its-broadest-mlperf-inference-6-1-submission.html
-- https://www.amd.com/en/products/specifications/accelerators.html

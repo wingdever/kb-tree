@@ -50,10 +50,3 @@ name: "Information Circulation Media"
 常用指标包括覆盖率、渗透率、时延、吞吐、可用性、互操作性、市场集中度、审核透明度、纠错速度与信任度。流量大不等于质量高；到达不等于理解，曝光不等于相信。
 
 信息流通媒介不是内容，也不是注意力。它决定内容如何到达，却不保证被理解；媒体创作生产内容，媒介决定内容能否流通。媒介不能替代信息资料、注意力、法权与经济制度；自由媒介不自动产生真实信息。
-
-## 参考资料
-
-- ITU, Statistics：https://www.itu.int/en/ITU-D/Statistics/
-- UNESCO, Media Development：https://www.unesco.org/en/media-development
-- Internet Society, Standards：https://www.internetsociety.org/standards/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

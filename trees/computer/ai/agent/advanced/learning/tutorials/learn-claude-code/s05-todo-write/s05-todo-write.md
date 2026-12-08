@@ -32,8 +32,3 @@ name: "S05 TodoWrite"
 ## 一句话
 
 先列步骤再执行，长任务才有锚点。
-
-## 参考资料
-
-- 课程 README（第 05 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s05_todo_write/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s05_todo_write/code.py

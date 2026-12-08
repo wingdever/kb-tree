@@ -52,10 +52,3 @@ name: "Economic Institution"
 制度质量可以用产权保护、合同执行、登记覆盖、税收遵从、监管透明度、腐败感知与争议解决时间来观察。单一指标容易失真：登记快不等于产权稳，税率低不等于制度好。
 
 经济制度不能替代经济生活与经济资料。制度给边界，生活产生实际行为，资料提供劳动条件；三者互相约束。把经济问题全部归因于制度，会忽略资源、技能与技术；把制度当成万能，也会高估规则的力量。
-
-## 参考资料
-
-- World Bank, Worldwide Governance Indicators：https://www.worldbank.org/en/publication/worldwide-governance-indicators
-- FAO, Voluntary Guidelines on the Responsible Governance of Tenure：https://www.fao.org/tenure/voluntary-guidelines/en/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC

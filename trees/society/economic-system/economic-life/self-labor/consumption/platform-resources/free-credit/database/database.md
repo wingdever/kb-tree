@@ -65,16 +65,3 @@ name: "Free Databases & Cache"
 ## 一句话主线
 
 免费数据库的可用量由**计费模型**决定而不是由 GB 数决定：按存储计的适合放大文件，按计算计的适合低频应用，按请求计的适合小额高频缓存；选之前先问"我的负载是闲置多、查询多，还是写入多"。
-
-## 参考资料
-
-- Supabase 定价（500MB/项目、5GB 出网、1GB 存储、2 个活跃项目、1 周闲置暂停）：https://supabase.com/pricing?id=12
-- Supabase 计费文档（各档配额、按项目计数据库大小）：https://supabase.com/docs/guides/platform/billing-on-supabase
-- Supabase 带宽说明（免费档 5GB + 5GB 缓存出网）：https://supabase.com/docs/guides/storage/serving/bandwidth
-- Neon 免费档 FAQ（100 项目、1GB/项目、100 CU-hours、5 分钟缩零、5GB 传输）：https://neon.com/faqs/free-plan-limits-and-quotas
-- Turso 定价（100 库、5GB、5 亿行读、1,000 万行写、1 天 PITR）：https://turso.tech/pricing?frequency=monthly
-- Turso 对比页（另一处写免费档 500 库，口径冲突）：https://turso.tech/comparisons/neon
-- Firestore 配额（1 GiB、5 万读/2 万写/天、10 GiB 出网、太平洋时间重置）：https://firebase.google.cn/docs/firestore/quotas?hl=zh-cn
-- MongoDB Atlas 免费集群限制（512MB 存储、10GB 入/出、32MB 排序、每项目 1 个）：https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/
-- Upstash Redis 定价（250MB、50 万命令/月、10GB 带宽、1 个库）：https://upstash.com/pricing/redis
-- Upstash 旧版文档（“每天 1 万命令、256MB”的旧口径）：https://docs.upstash.com/redis/overall/pricing

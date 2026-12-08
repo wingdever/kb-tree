@@ -54,10 +54,3 @@ name: "Engineering Design"
 常用指标包括需求覆盖率、设计迭代次数、变更成本、试验通过率、缺陷密度、可制造性、可靠性与全生命周期成本。设计质量不能只看图纸是否完整；要看是否可造、可测、可修、可合规。
 
 工程设计不能替代科学研究、科技研发、制造与运维。它把约束变成方案，但不保证方案在真实世界长期有效；材料会老化，需求会变化，供应链会中断。设计要预留变更与退役的空间，而不是假设一次定型。
-
-## 参考资料
-
-- NASA, Systems Engineering Handbook：https://www.nasa.gov/reference/systems-engineering-handbook/
-- INCOSE, Systems Engineering Handbook：https://www.incose.org/products-and-publications/se-handbook
-- ISO/IEC/IEEE 15288:2023：https://www.iso.org/standard/81745.html
-- ISO 9001:2015 质量管理体系：https://www.iso.org/standard/62085.html

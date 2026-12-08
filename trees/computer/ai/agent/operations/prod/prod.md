@@ -98,9 +98,3 @@ Agent 线上行为的一半由非代码资产决定：系统提示、工具描�
 ## 一句话主线
 
 生产化的分水岭不在功能多少，而在**能不能停、能不能退、能不能查**：有开关、有回滚、有轨迹，才谈得上规模；评估与监控是一等公民，不是上线前的过场。
-
-## 参考资料
-
-- Anthropic《Building effective agents》：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic 多 Agent 研究系统工程实录：https://www.anthropic.com/engineering/multi-agent-research-system
-- HumanLayer《12-Factor Agents》：https://github.com/humanlayer/12-factor-agents

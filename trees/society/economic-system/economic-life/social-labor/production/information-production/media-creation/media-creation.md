@@ -46,10 +46,3 @@ name: "Media Creation"
 ## 边界
 
 媒体创作不等于新闻，也不等于营销。新闻强调核实与公共利益，营销强调转化与品牌目标，娱乐强调体验与情绪。三者可以共用制作技能，但评价标准和伦理约束不同。流量不是唯一质量指标，制作精良也不等于内容可信。
-
-## 参考资料
-
-- UNESCO, Media and Information Literacy：https://www.unesco.org/en/media-information-literacy
-- WIPO, Copyright：https://www.wipo.int/copyright/en/
-- Reuters Institute, Digital News Report：https://reutersinstitute.politics.ox.ac.uk/digital-news-report
-- Nielsen, Audience Measurement：https://www.nielsen.com/insights/

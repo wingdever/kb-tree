@@ -100,9 +100,3 @@ name: "Low-Code Workflow Nodes"
 ## 一句话主线
 
 **工作流用节点承载步骤，用变量承载数据，用连线承载顺序，用分支承载失败；每个节点都要有输入、输出和失败去向，整条链才可执行、可定位、可重试。**
-
-## 参考资料
-
-- 知乎原文《从0到1开发一个商用 Agent（智能体），Agent零基础入门到精通》：https://zhuanlan.zhihu.com/p/1944072815566362307
-- 作者 CSDN 镜像：https://blog.csdn.net/m0_67612764/article/details/146060612
-- 知识树《AI 工作流》节点：trees/computer/ai/agent/fundamentals/workflow

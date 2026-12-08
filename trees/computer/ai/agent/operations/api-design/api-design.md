@@ -133,11 +133,3 @@ queued → running → succeeded
 7. 版本化、弃用流程、配额头。
 
 前三步完成后，接口已经能被后端稳定集成；流式是体验层，不是正确性层。
-
-## 参考资料
-
-- RFC 9457, Problem Details for HTTP APIs：结构化错误的标准形态，含 `type/title/detail` 与扩展字段，https://www.rfc-editor.org/rfc/rfc9457.html
-- Zalando RESTful API Guidelines：命名、幂等、版本化与兼容性的工程共识，https://opensource.zalando.com/restful-api-guidelines/
-- MDN, Using server-sent events：SSE 的 `id`、`Last-Event-ID` 与重连机制，https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
-- Anthropic API 文档, Streaming Messages：事件类型与增量拼接的实际约定，https://docs.claude.com/en/api/messages-streaming
-- Stripe API 文档, Idempotent requests：幂等键语义与重放返回的参考实现，https://docs.stripe.com/api/idempotent_requests

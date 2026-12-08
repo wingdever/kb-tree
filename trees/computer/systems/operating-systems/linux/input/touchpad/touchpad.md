@@ -35,9 +35,3 @@ ACPI 设备（常见 `TPD0`、CID `PNP0C50`）挂在 I2C 控制器上；`i2c_hid
 ## 边界
 
 触摸板不是鼠标：绝对坐标、压力、触点数量与手掌检测都由 HID 描述符决定；不同厂商报告格式差异大。改内核参数或 `libinput` 配置前先确认设备能力，不能把某个型号的 quirk 套到所有触摸板。硬件排线、地线或 I2C 控制器故障，软件层看不出，需要硬件检测。
-
-## 参考资料
-
-- libinput 触摸板文档：https://wayland.freedesktop.org/libinput/doc/latest/touchpads.html
-- Linux 内核 HID：https://www.kernel.org/doc/html/latest/hid/
-- Linux 内核 Input：https://www.kernel.org/doc/html/latest/input/

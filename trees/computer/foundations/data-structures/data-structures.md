@@ -26,8 +26,3 @@ name: "Data Structures"
 ## 边界
 
 数据结构的理论复杂度假设基本操作是常数时间；真实机器上缓存局部性、分配器、指针追逐与分支预测会显著改变结果。小规模数据下，数组线性扫描常比复杂结构更快。并发场景还要考虑锁粒度、无锁算法与内存回收，不能只看单线程复杂度。
-
-## 参考资料
-
-- NIST Dictionary of Algorithms and Data Structures：https://xlinux.nist.gov/dads/
-- CLRS, Introduction to Algorithms, 4th Edition：https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/

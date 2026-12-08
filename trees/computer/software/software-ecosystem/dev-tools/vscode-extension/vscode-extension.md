@@ -37,9 +37,3 @@ VS Code 扩展是运行在独立扩展宿主进程中的 Node.js 程序，通过
 - Webview 直接加载远程任意内容，未做 CSP 与消息校验。
 - 把令牌写进 `package.json`、命令参数或日志。
 - 声明过宽的激活事件，导致每个窗口都加载扩展。
-
-## 参考资料
-
-- VS Code 扩展 API：https://code.visualstudio.com/api
-- Extension Manifest：https://code.visualstudio.com/api/references/extension-manifest
-- Workspace Trust：https://code.visualstudio.com/docs/editing/workspaces/workspace-trust

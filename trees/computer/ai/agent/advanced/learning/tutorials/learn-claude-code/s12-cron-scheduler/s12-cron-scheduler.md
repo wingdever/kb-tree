@@ -32,8 +32,3 @@ name: "S12 Cron Scheduler"
 ## 一句话
 
 定时不是闹钟，是把 prompt 在正确时间放进队列。
-
-## 参考资料
-
-- 课程 README（第 12 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s12_cron_scheduler/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s12_cron_scheduler/code.py

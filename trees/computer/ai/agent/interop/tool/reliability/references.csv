@@ -1,0 +1,8 @@
+name,url,note
+Anthropic《Tool Use》文档（强制工具调用与 `input_schema`）,https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview,
+OpenAI《Structured Outputs》文档（`json_schema` 与 `strict`）,https://platform.openai.com/docs/guides/structured-outputs,
+Anthropic《Writing effective tools for agents》（工具设计侧的经验）,https://www.anthropic.com/engineering/writing-tools-for-agents,
+MCP 规范（工具原语与 schema）,https://modelcontextprotocol.io,
+json_repair（容错解析，仅用于非严格路径）,https://github.com/mangiucugna/json_repair,
+Outlines（约束解码实现）,https://github.com/dottxt-ai/outlines,
+XGrammar（约束解码引擎）,https://github.com/mlc-ai/xgrammar,

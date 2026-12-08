@@ -56,9 +56,3 @@ name: "ByteDance"
 ## 一句话主线
 
 字节跳动的资本实体在境外且不上市，经营实体在境内且已改名：**没有股票代码可查，就把工商登记、曾用名与合同抬头这三件事核清楚**，比追估值数字有用。
-
-## 参考资料
-
-- 启信宝：北京抖音信息服务有限公司（曾用名北京字节跳动科技有限公司、成立日期、注册资本、法定代表人）：https://www.qixin.com/company/9c80a8cb-9772-443a-b94f-abb15528e915?section=group
-- 抖音用户服务协议（抖音运营主体与关联产品范围）：https://aweme.snssdk.com/draft/douyin_agreement/agreements.html
-- 火山引擎官网：品牌归属与业务定位（字节跳动旗下云服务平台）：https://www.volcengine.com/about

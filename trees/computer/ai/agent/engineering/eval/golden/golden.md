@@ -98,9 +98,3 @@ name: "Golden Set from Production Traces"
 ## 一句话主线
 
 线上轨迹造集的难点不在"收集"，而在**把不可复现的经历变成可判定、可最小化、可冻结的样本**：复现不了的不进集，判不了的不进冻结集，没分层的集读不出结论。
-
-## 参考资料
-
-- Datasheets for Datasets（数据集该记录哪些信息、为什么记录）：https://arxiv.org/abs/1803.09010
-- OpenAI Evals（可复跑的评估与样本组织方式）：https://github.com/openai/evals
-- SWE-bench（执行式验证：判终态而非判文本）：https://www.swebench.com/

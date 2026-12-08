@@ -1,0 +1,5 @@
+name,url,note
+OpenSSH sshd_config 手册,https://man.openbsd.org/sshd_config,
+fail2ban 文档,https://fail2ban.readthedocs.io/,
+systemd.unit 手册,https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html,
+dpkg 手册,https://manpages.debian.org/dpkg,

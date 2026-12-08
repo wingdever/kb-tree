@@ -29,9 +29,3 @@ name: "Agent Production Operations"
 ## 一句话主线
 
 上线后靠 trace 定位、靠三线信号预警、靠检查点恢复、靠配额与隔离限损；成本先查轮次与上下文，质量先看长尾，恢复先做幂等。
-
-## 参考资料
-
-- OpenTelemetry GenAI 语义约定（追踪字段标准）：https://opentelemetry.io/docs/specs/semconv/gen-ai/
-- Langfuse 文档（trace 与成本分析）：https://langfuse.com/docs
-- HumanLayer《12-Factor Agents》（生产约束清单）：https://github.com/humanlayer/12-factor-agents

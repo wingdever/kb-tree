@@ -32,8 +32,3 @@ name: "S09 Memory"
 ## 一句话
 
 记忆是索引加按需召回，不是把历史全塞进 prompt。
-
-## 参考资料
-
-- 课程 README（第 09 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s09_memory/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s09_memory/code.py

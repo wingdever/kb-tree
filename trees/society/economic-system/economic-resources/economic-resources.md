@@ -50,10 +50,3 @@ name: "Economic Resources"
 常用指标包括资本存量、投资率、基础设施覆盖率、设备利用率、资源强度、能源效率、数据接入率、信息质量、地租、拥堵指数、空间使用份额与生态承载力。资本存量要扣除折旧与维护欠账；基础设施要看可用性、可靠性与可及性，不只看建成数量。
 
 经济资料不能单独解释产出。同样的资料，在不同技能、组织与制度下产出差异很大；把增长全部归因于投资，会忽略劳动、技术与制度。资料也不是越多越好：过剩产能、重复建设与闲置资产会拖累回报。
-
-## 参考资料
-
-- World Bank, Data：https://databank.worldbank.org/
-- OECD, Productivity：https://www.oecd.org/economy/growth/
-- FAO, Natural Resources：https://www.fao.org/natural-resources/en/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

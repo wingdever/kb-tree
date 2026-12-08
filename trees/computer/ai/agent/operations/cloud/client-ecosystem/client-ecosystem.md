@@ -103,14 +103,3 @@ ACP 是 Apache 许可的开放标准，定位是「任意 agent 接入任意编�
 ## 什么时候不必复用
 
 需要独特的交互形态（定制可视化、多 agent 协同面板、复杂审批流）时，现成客户端的抽象会成为天花板；此时自研前端 + 复用协议（而不是复用客户端）更划算。协议是公共的，界面不是。
-
-## 参考资料
-
-- ACP 文件系统方法（fs/read_text_file、fs/write_text_file 与能力协商）：https://agentclientprotocol.com/protocol/file-system
-- ACP 客户端生态清单：https://agentclientprotocol.com/get-started/clients
-- Zed：Agent Client Protocol（Apache 许可）：https://zed.dev/acp
-- AG-UI 1.0 规范发布说明：https://www.copilotkit.ai/blog/ag-ui-1.0
-- AG-UI 协议仓库（MIT）：https://github.com/ag-ui-protocol/ag-ui
-- CopilotKit 前端栈（MIT）：https://github.com/CopilotKit/CopilotKit
-- LibreChat（MCP、Agents、Code Interpreter）：https://www.librechat.ai/
-- 自托管聊天 UI 对比（LibreChat / Open WebUI / LobeChat 的 MCP 支持）：https://www.cloudhostreview.com/article/librechat-vs-openwebui-vs-lobechat-self-hosted-ai-chat-vps-2026

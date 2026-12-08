@@ -1,0 +1,4 @@
+name,url,note
+LangGraph 官方概览,https://docs.langchain.com/oss/python/langgraph/overview,
+LangGraph 持久化与 Checkpointer,https://docs.langchain.com/oss/python/langgraph/persistence,
+langchain-ai/langgraph 仓库,https://github.com/langchain-ai/langgraph,

@@ -25,8 +25,3 @@ HART 命令分通用、常用与厂商专用命令；主站可以读过程变量
 ## 边界
 
 HART 不是现场总线替代品：带宽低、实时性弱，适合组态与诊断，不适合高速联锁。它依赖 4-20mA 环路与合适的最小环路阻抗/通信阻抗；本安防爆场景要选本安型设备与隔离栅。多点模式下模拟信号的含义要重新设计，不能按单台 4-20mA 直接读。
-
-## 参考资料
-
-- FieldComm Group, HART Technology：https://www.fieldcommgroup.org/technologies/hart
-- HART Communication Foundation, HART 协议规范：https://www.fieldcommgroup.org/

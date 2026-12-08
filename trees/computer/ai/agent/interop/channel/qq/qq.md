@@ -87,8 +87,3 @@ QQ 渠道的第一处分叉不是插件选型，而是 **Agent 以什么身份�
 ## 一句话主线
 
 **QQ 接入先选身份：官方 Bot 稳定但受平台频控约束，协议端能力强但合规风险自担；官方 Bot 的按钮消息只适合审批与选择，复杂交互仍要 Web 兜底。**
-
-## 参考资料
-
-- QQ 开放平台机器人文档：https://q.qq.com/wiki/
-- QQ 机器人官方文档：消息收发概述（被动回复窗口与频控）：https://bot.qq.com/wiki/develop/api-v2/server-inter/message/overview.html

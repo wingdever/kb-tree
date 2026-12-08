@@ -77,17 +77,3 @@ name: "AI Agent Development Tutorials"
 ## 一句话主线
 
 **先跟一个官方 Quickstart 跑通完整循环，再用一门系统课补判断，然后选一个框架深入并把评估、权限与部署补齐；教程负责带你入门，不负责替你定义生产边界。**
-
-## 参考资料
-
-- OpenAI Agents SDK 文档：https://openai.github.io/openai-agents-python/
-- Claude Agent SDK 文档：https://code.claude.com/docs/en/agent-sdk/overview
-- Google ADK 文档：https://google.github.io/adk-docs/get-started/
-- Microsoft AI Agents for Beginners：https://github.com/microsoft/ai-agents-for-beginners
-- Hugging Face AI Agents Course：https://huggingface.co/learn/agents-course/en/unit0/introduction
-- LangChain Academy：https://academy.langchain.com/
-- DeepLearning.AI 课程目录：https://www.deeplearning.ai/courses/
-- Microsoft MCP for Beginners：https://github.com/microsoft/mcp-for-beginners
-- Hugging Face MCP Course：https://huggingface.co/learn/mcp-course/unit0/introduction
-- Vercel AI SDK Agents：https://vercel.com/docs/agents
-- shareAI-lab/learn-claude-code：https://github.com/shareAI-lab/learn-claude-code

@@ -33,9 +33,3 @@ RAG 的质量上限，首先由“进来的数据”决定。检索与生成只�
 ## 一句话主线
 
 先把数据源、抓取、解析、去重、增量与质量串成一条可观测的链，再谈切块与检索；摄取层的噪声会一路传到答案。
-
-## 参考资料
-
-- Common Crawl 官方文档（开放网页语料与抓取范围说明）：https://commoncrawl.org/
-- Scrapy 官方文档（抓取、调度与去重组件）：https://docs.scrapy.org/
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html

@@ -73,14 +73,3 @@ Free 档：**0.1 CPU / 512MB RAM / 1 实例**，**每个 workspace 每月 750 �
 ## 一句话主线
 
 免费 Python 托管的本质是**"用闲置回收换零成本"**：给得起的额度都假设你不会 24 小时常驻，一旦要常驻（尤其 Render 的 750 小时），免费档就会立刻见底。
-
-## 参考资料
-
-- PythonAnywhere 定价（Beginner 免费档：1 个应用、512MiB、100 CPU-秒/天、2 控制台）：https://www.pythonanywhere.com/pricing/
-- PythonAnywhere 磁盘配额（免费账号 512MiB）：https://help.pythonanywhere.com/pages/DiskQuota
-- PythonAnywhere 免费档细节（CPU-秒只算控制台/定时任务、出网白名单、1 个月过期）：https://agentdeals.dev/vendor/pythonanywhere
-- Render Deploy for Free（750 实例小时、0.1 CPU/512MB、15 分钟休眠）：https://render.com/docs/free
-- Render 免费档实测（750 小时≈一台常驻、临时文件系统、数据库 30 天到期）：https://justinmckelvey.com/blog/is-render-free
-- Streamlit Community Cloud 资源上限（2 核/2.7GB/50GB、7 天休眠）：https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app
-- Hugging Face Spaces 硬件（CPU Basic 免费 2 vCPU/16GB/50GB、GPU 按小时）：https://huggingface.com/docs/hub/spaces-overview
-- 免费托管横向对比（各家的休眠与额度口径汇总）：https://snapdeploy.dev/state-of-free-hosting

@@ -24,8 +24,3 @@ name: "Control Systems"
 ## 边界
 
 线性模型是工作点附近的近似；大范围、强非线性、饱和、死区、滞环、摩擦与采样延迟会让线性结论失效。控制器不是越复杂越好：执行器限幅、传感器噪声、采样周期与通信延迟都会限制可实现性能。安全关键系统还要独立联锁与失效安全，不能只靠反馈环。
-
-## 参考资料
-
-- MIT OCW, Feedback Systems：https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/
-- Wikipedia, Control system：https://en.wikipedia.org/wiki/Control_system

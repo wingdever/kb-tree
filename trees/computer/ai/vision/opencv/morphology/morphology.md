@@ -30,8 +30,3 @@ OpenCV 函数：`cv2.erode`、`cv2.dilate`、`cv2.morphologyEx`，操作枚举�
 ## 边界
 
 形态学对噪声敏感：核太大可能把目标一起腐蚀掉；开运算去噪也会去掉细小目标。二值图阈值选择直接影响结果；灰度形态学的“最小/最大”不是边缘检测。彩色图应逐通道处理或先转灰度/HSV，不能把三通道当单通道。结构元素形状与方向要按目标几何选择，不能照搬固定核。
-
-## 参考资料
-
-- OpenCV 形态学：https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html
-- OpenCV `morphologyEx`：https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html

@@ -1,0 +1,4 @@
+name,url,note
+Scrapy 官方文档（分布式抓取与队列组件）,https://docs.scrapy.org/,
+RFC 9309（Robots Exclusion Protocol，2022-09）,https://www.rfc-editor.org/rfc/rfc9309.html,
+Common Crawl 官方文档（大规模抓取的队列与分区实践）,https://commoncrawl.org/,

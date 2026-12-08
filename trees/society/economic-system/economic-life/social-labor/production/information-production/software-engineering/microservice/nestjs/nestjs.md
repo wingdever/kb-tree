@@ -59,7 +59,3 @@ NestJS 的强项是代码结构、TypeScript 工具链、生态集成（REST / G
 - fallback 回调原依赖，故障沿备用路径继续传播。
 - 用可变 tag 或未固定 transporter 配置，导致环境间行为不一致。
 - 把 NestJS 当成自带服务发现的框架，容器化环境下重复搭建注册中心。
-
-## 参考资料
-
-- NestJS 微服务与韧性文档：https://docs.nestjs.com/microservices/basics

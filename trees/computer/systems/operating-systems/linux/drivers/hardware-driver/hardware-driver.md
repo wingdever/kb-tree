@@ -34,9 +34,3 @@ DMA 让设备直接读写内存，CPU 不参与搬运。驱动要分配 DMA 一�
 ## 边界
 
 驱动不能假设硬件永远按规范响应；超时、掉线、固件崩溃、热插拔都要处理。用户态驱动（UIO/VFIO）能绕过内核，但失去内核抽象与部分安全隔离。闭源驱动与内核版本强绑定，升级内核可能直接无法加载。
-
-## 参考资料
-
-- Linux 内核 Driver API：https://www.kernel.org/doc/html/latest/driver-api/
-- Linux 内核中断：https://www.kernel.org/doc/html/latest/core-api/genericirq.html
-- Linux 内核 DMA API：https://www.kernel.org/doc/html/latest/core-api/dma-api.html

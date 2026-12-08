@@ -71,9 +71,3 @@ name: "Knowledge Base Lifecycle"
 > 判断：知识库的成熟度不看节点数量，而看“新增、修订、退役、审计”四个动作是否都有主、有记录、有验收。
 
 生命周期是闭环，不是线性项目。小库可以先用清单和脚本维持，大库才需要角色、流程和工单；但无论大小，退役和版本都不能缺席。
-
-## 参考资料
-
-- Retrieval-Augmented Generation for Large Language Models: A Survey：https://arxiv.org/abs/2312.10997
-- ISO 30401 Knowledge management systems：https://www.iso.org/standard/68683.html
-- W3C Data on the Web Best Practices：https://www.w3.org/TR/dwbp/

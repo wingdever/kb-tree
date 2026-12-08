@@ -60,16 +60,3 @@ Cloudflare 的免费不是"试用一个月"，而是**长期存在的 Free 计�
 ## 一句话主线
 
 Cloudflare 免费档的定位是**"一个人的全栈底座"**：够跑通从域名到数据库到推理再到内网穿透的整条链路，瓶颈集中在写入频次、CPU 时间和队列可靠性这三处，而不是总量。
-
-## 参考资料
-
-- Cloudflare 定价页（Workers AI 10,000 Neurons/天、KV、R2、TURN 免费额度）：https://www.cloudflare.com/plans/
-- Workers 限额（10 万请求/天、CPU 10ms、子请求 50、Cron 5 个）：https://developers.cloudflare.com/workers/platform/limits/#worker-size
-- Workers 与 D1 计价（D1 每日行读写与 5GB 存储）：https://developers.cloudflare.com/workers/platform/pricing/
-- D1 限额（单库 500MB、10 个库、Time Travel 7 天）：https://developers.cloudflare.com/d1/platform/limits/
-- R2 计价与免费档（10GB/月、A 类 100 万、B 类 1,000 万、出网免费）：https://developers.cloudflare.com/r2/pricing/
-- Queues 计价（免费 1 万操作/天、保留 24 小时）：https://developers.cloudflare.com/workers/platform/pricing/
-- Quick Tunnel 文档（免账号、200 在途请求、不支持 SSE、无可用性承诺）：https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
-- Quick Tunnel 限制说明与错误码 429：https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/
-- Tunnels for Platforms（每账号 1,000 条隧道免费、超出 4.50 美元/条/月）：https://developers.cloudflare.com/tunnel/features/tunnels-for-platforms/
-- Cloudflare 博客：Quick Tunnel 的邮箱保护（--allowed-mail 免费）：https://blog.cloudflare.com/protected-quick-tunnels/

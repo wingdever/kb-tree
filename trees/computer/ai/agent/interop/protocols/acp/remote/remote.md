@@ -113,12 +113,3 @@ ACP 官方客户端清单里已经有一批手机端工具：
 ## 一句话主线
 
 **ACP 远程传输不是新协议，而是把 stdio 的 ACP 会话搬到网络上：SSH 最省事、WebSocket 最适合手机、HTTP/SSE 最适合服务端；桥承担会话与权限，也因此成为最大的安全边界。**
-
-## 参考资料
-
-- Agent Client Protocol：Transports（stdio 为当前唯一正式传输，远程 Streamable HTTP 在 RFD）：https://agentclientprotocol.com/protocol/v2/transports
-- ACP RFD：Streamable HTTP & WebSocket Transport（远程传输提案）：https://agentclientprotocol.com/rfds/streamable-http-websocket-transport
-- ACP 客户端清单（含 Android 移动客户端与桥接器）：https://agentclientprotocol.com/get-started/clients
-- acpremote：通用 ACP 远程 WebSocket 传输：https://pypi.org/project/acpremote/
-- ACP UI：跨平台 ACP 客户端（Android APK、WebSocket 远程）：https://github.com/formulahendry/acp-ui
-- CodeBuddy Code HTTP API（`/api/v1/acp` 的 JSON-RPC over SSE，Beta）：https://www.codebuddy.ai/docs/cli/http-api

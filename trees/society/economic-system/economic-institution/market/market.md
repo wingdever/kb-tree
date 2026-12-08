@@ -54,10 +54,3 @@ name: "Market"
 市场可以用交易量、价格指数、集中度、进入退出率、利润率、价差与匹配时间观察。单一指标容易失真：交易量大不等于竞争充分，价格低不等于福利高。
 
 市场不能替代经济制度中的产权、提取、法权与再分配，也不能替代经济生活与经济资料。市场是交换的组织方式，不是全部经济；把市场当成万能，会忽略家庭、公共品与制度前提。
-
-## 参考资料
-
-- OECD, Competition：https://www.oecd.org/en/topics/competition.html
-- World Bank, Markets and Competition：https://www.worldbank.org/en/topic/competition
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC

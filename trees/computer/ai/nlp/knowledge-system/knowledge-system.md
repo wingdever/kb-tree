@@ -30,9 +30,3 @@ NLP 知识体系不是一堆模型名，而是从语言单位到任务的层次�
 ## 边界
 
 NLP 任务没有统一“理解”：大模型能生成流畅文本，不等于事实正确或推理可靠。中文分词、低资源语言、领域术语、长文档与多轮对话仍是难点。评价指标不能完全代表用户体验；上线要关注延迟、成本、安全与可解释性。
-
-## 参考资料
-
-- Jurafsky & Martin, Speech and Language Processing：https://web.stanford.edu/~jurafsky/slp3/
-- Stanford CS224n：https://web.stanford.edu/class/cs224n/
-- ACL Anthology：https://aclanthology.org/

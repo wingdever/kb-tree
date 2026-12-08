@@ -62,11 +62,3 @@ Starter 档 $0 月费，**每月 $30 算力额度**，可跑 CPU 与 GPU，3 个
 ## 一句话主线
 
 免费沙箱的额度本质是**"一段时间 + 一个并发上限"**：E2B 适合短会话的代码执行，Modal 适合按月小额试 GPU；真要长期跑，成本会落在"小时 × 并发 × 单价"上，而不是某个固定的免费额度。
-
-## 参考资料
-
-- E2B 定价（Hobby：一次性 $100、10 并发、1 小时会话、10GiB 磁盘）：https://e2b.dev/pricing.md
-- E2B 计费与限额文档（按秒计费、暂停无限保留、会话时长含义）：https://docs.e2b.dev/billing
-- E2B 定价页（另一处写 20 并发，口径冲突）：https://www.e2b.dev/pricing
-- Modal 免费额度（Starter：每月 $30、3 席位、100 容器、10 GPU 并发）：https://agentdeals.dev/vendor/modal
-- Modal 单价与计费变更（GPU 每秒单价、Shared Endpoints 按 token、出网超 1TiB 计费）：https://aitrendtool.com/tools/modal

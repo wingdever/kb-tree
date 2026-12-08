@@ -30,9 +30,3 @@ name: "Industry Classification"
 ## 边界
 
 分类不是价值排序：第三产业占比高不等于“更先进”，农业也不是“低端”。同一企业可能跨多个行业，统计按主要活动归类，会掩盖内部结构。政策目标若按错误分类设计，会漏掉真实对象。
-
-## 参考资料
-
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC
-- 中国国家统计局, 三次产业划分规定：http://www.stats.gov.cn/
-- OECD, 产业统计：https://www.oecd.org/statistics/

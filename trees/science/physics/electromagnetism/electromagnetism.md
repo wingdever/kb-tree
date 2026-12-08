@@ -27,9 +27,3 @@ name: "Electromagnetism"
 ## 边界
 
 集总电路模型在波长与电路尺寸可比时失效；天线不是“导线加长”，而是阻抗匹配与辐射结构。电磁兼容（EMC）要看辐射、传导、抗扰与接地，不能只靠加滤波电容。量子尺度下经典电磁学让位于量子电动力学。
-
-## 参考资料
-
-- Feynman Lectures, Volume II：https://www.feynmanlectures.caltech.edu/II_toc.html
-- OpenStax, College Physics：https://openstax.org/details/books/college-physics-2e
-- MIT OCW, 电磁学：https://ocw.mit.edu/

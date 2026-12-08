@@ -22,9 +22,3 @@ MicroPython 是嵌入式开发中精简的 Python 3 实现，跑在微控制器�
 ## 边界
 
 MicroPython 不是 CPython：标准库不全、异常与内存行为不同、没有完整线程与进程。垃圾回收与堆碎片会影响长时间运行；大列表、字符串拼接与浮点运算要节制。REPL 方便但会暴露设备；生产固件要关调试、加看门狗与恢复机制。硬实时中断处理仍应放到 C/固件层，MicroPython 回调不适合微秒级时序。
-
-## 参考资料
-
-- MicroPython 官方文档：https://docs.micropython.org/
-- MicroPython `machine`：https://docs.micropython.org/en/latest/library/machine.html
-- Raspberry Pi Pico, MicroPython：https://www.raspberrypi.com/documentation/microcontrollers/micropython.html

@@ -54,10 +54,3 @@ name: "Labor Market"
 常用指标包括就业率、失业率、劳动参与率、工资水平、工时、空缺岗位、匹配时间、离职率、非正式就业比例与劳动收入份额。失业率下降不等于就业质量提高：工时不足、低薪、无保障与技能错配都可能被漏掉。
 
 就业市场不能替代商品市场、经济制度与经济生活。它连接劳动与岗位，但工资、保障与匹配质量由制度、技能、需求与地理共同决定。把就业问题全部归因于个人努力，会忽略结构与制度。
-
-## 参考资料
-
-- ILO, Employment Promotion：https://www.ilo.org/topics/employment-promotion
-- ILOSTAT, Labour Statistics：https://ilostat.ilo.org/
-- OECD, Employment：https://www.oecd.org/employment/
-- OpenStax, Principles of Economics 3e：https://openstax.org/details/books/principles-economics-3e

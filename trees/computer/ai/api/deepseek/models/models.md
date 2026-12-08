@@ -27,7 +27,3 @@ name: "DeepSeek Models API"
 ## 一句话主线
 
 **`/models` 是模型能力的机器可读真相源：ID、上下文、输出上限、思考档位、按协议差异都从这里取。**
-
-## 参考资料
-
-- DeepSeek 模型列表 API：https://api-docs.deepseek.com

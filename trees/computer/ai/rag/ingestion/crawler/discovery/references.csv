@@ -1,0 +1,4 @@
+name,url,note
+Sitemaps 协议（站点地图与 sitemap index）,https://www.sitemaps.org/protocol.html,
+RFC 3986（URI 通用语法，2005-01）,https://www.rfc-editor.org/rfc/rfc3986.html,
+Scrapy 官方文档（Scheduler 与 dupefilter）,https://docs.scrapy.org/,

@@ -45,9 +45,3 @@ name: "Agent Product Forms"
 ## 一句话主线
 
 形态不是包装，而是**执行位置 + 权限范围 + 计费方式**的组合；先确定任务要在哪台机器上跑，再决定买哪种产品。
-
-## 参考资料
-
-- 豆包：工作任务功能须知（本地电脑与云电脑两种执行环境）：https://www.doubao.com/legal/DoubaoAgentModeNotice
-- 智谱 AutoGLM：产品与开发者说明（云端执行能力）：https://autoglm.zhipuai.cn/misc/developer-apply
-- 腾讯云：Computer Use Agent 云手机与云桌面（执行基座定位）：https://cloud.tencent.com/act/pro/cvp

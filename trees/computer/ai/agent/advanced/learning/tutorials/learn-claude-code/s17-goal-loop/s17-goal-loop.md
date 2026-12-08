@@ -32,8 +32,3 @@ name: "S17 Goal Loop"
 ## 一句话
 
 停止由模型提出，完成由独立判断器决定。
-
-## 参考资料
-
-- 课程 README（第 17 节）：https://github.com/shareAI-lab/learn-claude-code/blob/main/s17_goal_loop/README.zh.md
-- 本节代码：https://github.com/shareAI-lab/learn-claude-code/blob/main/s17_goal_loop/code.py

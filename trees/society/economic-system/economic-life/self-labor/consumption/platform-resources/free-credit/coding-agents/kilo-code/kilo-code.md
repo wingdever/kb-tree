@@ -30,8 +30,3 @@ VS Code、JetBrains 与 CLI 都有入口；CLI 可被自有 Agent 调用；免�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://kilo.ai/docs/getting-started/rate-limits-and-costs
-- https://kilo.ai/pricing/

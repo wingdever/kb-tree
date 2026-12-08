@@ -30,8 +30,3 @@ Lovable 是自然语言应用生成 Agent；免费档给每日 credits，但按�
 ## 复查日期
 
 2026-12-29（高波动，30 天复查）。
-
-## 参考资料
-
-- https://lovable.dev/pricing
-- https://lovablecoding.com/lovable-free-credits

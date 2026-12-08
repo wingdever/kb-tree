@@ -35,10 +35,3 @@ B+ 树索引适合范围查询与排序；哈希索引适合等值查询；全�
 ## 边界
 
 数据库不保证业务正确：约束、事务边界、幂等与重试仍要设计。备份不等于高可用，主从复制有延迟，故障切换可能丢数据。NoSQL 不是“不需要 schema”，而是 schema 在应用层；没有约束就要自己保证一致性。
-
-## 参考资料
-
-- PostgreSQL 官方文档：https://www.postgresql.org/docs/
-- SQLite 官方文档：https://sqlite.org/docs.html
-- MySQL 官方文档：https://dev.mysql.com/doc/
-- Redis 官方文档：https://redis.io/docs/latest/

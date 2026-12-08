@@ -116,12 +116,3 @@ QQ 的消息按钮必须挂在消息上，所以它继承消息的主动/被动�
 ## 一句话主线
 
 **QQ 消息按钮是 Markdown 底部的内联键盘，适合审批与选择；真正的难点不是画按钮，而是回调只回应一次、群聊 5 分钟窗口和点击者校验。**
-
-## 参考资料
-
-- QQ 机器人开放平台《消息按钮》（2026-07-21）：https://bot.q.qq.com/wiki/develop/api-v2/server-inter/message/trans/msg-btn.html
-- QQ 机器人开放平台《互动事件》（2026-07-23）：https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/interaction_create.html
-- QQ 机器人开放平台《发送消息》（2026-06-23）：https://bot.qq.com/wiki/develop/api-v2/server-inter/message/send-receive/send.html
-- QQ 机器人开放平台《发送单聊消息》（2026-11-17）：https://bot.qq.com/wiki/develop/api-v2/autogen/api/v2_users_user_openid_messages.post.html
-- QQ 机器人开放平台《QQ Bot 常见问题答疑》（2026-11-11）：https://bot.q.qq.com/wiki/bot_FAQ/
-- QQ 机器人开放平台《基础消息对话》（2026-05-20）：https://bot.qq.com/wiki/develop/api-v2/client-func/intro/baseinfo.html

@@ -85,8 +85,3 @@ Solver 只需要四样东西：任务、每步的工具名与参数、证据摘�
 4. 证据按步截断，保留失败标记。
 5. 单步失败策略预先声明（重试 / 降级 / 中止）。
 6. 记录「计划是否被中途改写」——被改写就说明该换模式了。
-
-## 参考资料
-
-- ReWOO: Decoupling Reasoning from Observations（arXiv:2305.18323）：https://arxiv.org/abs/2305.18323
-- An LLM Compiler for Parallel Function Calling（arXiv:2312.04511）：把 plan-as-DAG 做成可并行调度的实际实现，https://arxiv.org/abs/2312.04511

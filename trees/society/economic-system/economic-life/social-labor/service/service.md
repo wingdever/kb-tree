@@ -66,10 +66,3 @@ name: "Service"
 服务产出难量化，因为结果常与客户状态、时间与关系交织。常用指标包括服务量、等待时间、一次解决率、复发率、客户留存、投诉率、结果改善与单位成本。只统计呼叫量、工单量或接待人数，会把“处理得快”误当成“解决得好”。
 
 产业分类把服务业拆成流通、住宿餐饮、金融、信息传输、教育、卫生、公共管理等门类，便于统计比较；但同一门类内的服务模式差异很大，分类口径不能替代服务质量与劳动条件分析。评估服务要先确定对象、结果与责任边界，再选指标。
-
-## 参考资料
-
-- WTO, General Agreement on Trade in Services：https://www.wto.org/english/docs_e/legal_e/26-gats.pdf
-- UN Statistics, ISIC：https://unstats.un.org/unsd/classifications/Econ/ISIC
-- ISO 9001:2015, Quality management systems：https://www.iso.org/standard/62085.html
-- ILO, Decent Work：https://www.ilo.org/topics/decent-work

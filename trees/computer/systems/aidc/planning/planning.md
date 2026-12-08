@@ -34,8 +34,3 @@ Tier I–IV 描述的是冗余与可用性，不是算力密度或 AI 能力。�
 ## 一句话主线
 
 先算电与水，再选地；先定负载与冷却，再定建筑；顺序错了，后面都是补救。
-
-## 参考资料
-
-- Uptime Institute Tier Standard（2026）：https://uptimeinstitute.com/tiers
-- IEA Data Centres and Data Transmission Networks（2026）：https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks

@@ -43,9 +43,3 @@ name: "Crawl Rendering"
 ## 一句话主线
 
 渲染是抓取里最贵的一层：先用原始 HTML 与公开接口，确认必要才上无头浏览器，并用明确的等待条件、资源裁剪与失败回退控制成本。
-
-## 参考资料
-
-- Playwright 官方文档（浏览器自动化、等待与网络拦截）：https://playwright.dev/docs/
-- Chrome Headless 官方文档（无头模式与运行约束）：https://developer.chrome.com/docs/chromium/headless
-- W3C HTML 规范（DOM 与文档结构）：https://html.spec.whatwg.org/

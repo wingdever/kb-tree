@@ -1,0 +1,4 @@
+name,url,note
+ARM Cortex-M 编程手册,https://developer.arm.com/documentation/,
+FreeRTOS 内存管理,https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Memory-management,
+STM32 参考手册,https://www.st.com/resource/en/reference_manual/,

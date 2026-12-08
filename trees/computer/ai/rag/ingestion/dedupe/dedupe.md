@@ -49,9 +49,3 @@ name: "Crawl Deduplication"
 ## 一句话主线
 
 先在请求前做保守的 URL 规范化，再在解析后做精确哈希与近重复指纹；去重必须保留来源与版本，宁可少量重复，也不要错误合并。
-
-## 参考资料
-
-- RFC 3986（URI 通用语法，2005-01）：https://www.rfc-editor.org/rfc/rfc3986.html
-- RFC 9309（Robots Exclusion Protocol，2022-09）：https://www.rfc-editor.org/rfc/rfc9309.html
-- Scrapy 官方文档（dupefilter 与请求指纹）：https://docs.scrapy.org/

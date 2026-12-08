@@ -15,7 +15,11 @@ def write_node(root: Path, rel: str, name: str, body: str, links: str = "", ques
     d = root / rel
     d.mkdir(parents=True)
     (d / f"{d.name}.md").write_text(
-        f'---\ndescription: "d"\n描述: "d"\nname: "{name}"\n名称: "{name}"\n---\n\n{body}\n\n## 参考资料\n\n- https://example.com/{name.lower()}\n',
+        f'---\ndescription: "d"\n描述: "d"\nname: "{name}"\n名称: "{name}"\n---\n\n{body}\n',
+        encoding="utf-8",
+    )
+    (d / "references.csv").write_text(
+        f"name,url,note\n{name} 来源,https://example.com/{name.lower()},\n",
         encoding="utf-8",
     )
     (d / "links.csv").write_text("term,target\n" + links, encoding="utf-8")

@@ -52,7 +52,6 @@ name: "Security and Privacy Engineering"
 - 权限过大且长期不回收，账号成为持久攻击面。
 - 合规要求（留存、删除、审计）只写在文档里，没有自动化执行路径。
 
-
 ## 落地清单
 
 1. **先画资产与信任边界**：列出数据存哪、跨哪几个边界、谁能读。边界不清，威胁建模会变成泛泛而谈。
@@ -74,9 +73,3 @@ name: "Security and Privacy Engineering"
 - 系统有没有被改动：看完整性基线与无法解释的差异。
 
 四件事对应四组证据。只做加固不做这些核对，攻击者进来后仍可能长期不可见；这些核对要固化成可重复的主机自我巡检，并变成运行期护栏。
-
-## 参考资料
-
-- OWASP Top 10：https://owasp.org/Top10/
-- Microsoft 威胁建模：STRIDE 六类威胁：https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
-- NIST Cybersecurity Framework：https://www.nist.gov/cyberframework

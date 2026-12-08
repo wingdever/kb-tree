@@ -29,8 +29,3 @@ name: "Root Locus"
 ## 边界
 
 根轨迹只适用于线性时不变、负反馈、参数线性进入特征方程的场景；延迟、饱和、采样与非线性会破坏轨迹假设。手绘规则给的是形状，精确临界增益仍要计算或仿真。增益不是唯一参数时，根轨迹不能替代多参数设计。
-
-## 参考资料
-
-- MIT OCW, Root Locus：https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/pages/lecture-notes/
-- Wikipedia, Root locus：https://en.wikipedia.org/wiki/Root_locus

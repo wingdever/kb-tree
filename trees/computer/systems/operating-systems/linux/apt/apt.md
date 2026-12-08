@@ -42,9 +42,3 @@ sudo apt autoremove
 - 只做 `apt upgrade` 的一部分包，形成部分升级；需要完整升级时用 `full-upgrade` 并先读计划。
 - 用 `apt-key` 或全局信任第三方密钥；应使用 keyring + `signed-by`。
 - 不锁定版本、不读变更日志，直接在生产上自动升级内核与关键服务。
-
-## 参考资料
-
-- Debian apt manpage：https://manpages.debian.org/bookworm/apt/apt.8.en.html
-- Debian apt-get manpage：https://manpages.debian.org/bookworm/apt-get/apt-get.8.en.html
-- Ubuntu APT 指南：https://help.ubuntu.com/community/AptGet/Howto

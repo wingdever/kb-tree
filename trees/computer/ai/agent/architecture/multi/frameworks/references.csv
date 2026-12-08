@@ -1,0 +1,8 @@
+name,url,note
+LangGraph 官方文档,https://docs.langchain.com/oss/python/langgraph/overview,
+LangGraph 持久化与检查点,https://docs.langchain.com/oss/python/langgraph/persistence,
+CrewAI 仓库,https://github.com/crewAIInc/crewAI,
+AutoGen 仓库与文档,https://github.com/microsoft/autogen,
+OpenAI Agents SDK 文档,https://openai.github.io/openai-agents-python/,
+Google ADK 文档,https://google.github.io/adk-docs/,
+Microsoft Agent Framework 文档,https://learn.microsoft.com/en-us/agent-framework/,

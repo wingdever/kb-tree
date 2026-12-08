@@ -66,9 +66,3 @@ name: "Multi-Agent Design Judgment"
 ## 一句话主线
 
 多智能体设计的核心不是"拆不拆"，而是**拆出来的每一块能不能独立验收**：能验收的拆分换来上下文隔离与并行，不能验收的拆分只是把一次失败复制成五次。
-
-## 参考资料
-
-- Anthropic《Building effective agents》（何时拆多 Agent）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic 多 Agent 研究系统（成本与收益实测）：https://www.anthropic.com/engineering/multi-agent-research-system
-- MAST：多 Agent 系统失败模式：https://arxiv.org/abs/2503.13657

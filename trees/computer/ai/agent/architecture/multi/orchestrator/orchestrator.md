@@ -106,9 +106,3 @@ Anthropic 的研究系统是典范："主导 Agent 协调流程，同时把任�
 | 上下文泄漏 | worker 看到了不该看的其他任务数据 | 按子任务裁剪输入 |
 | 预算失控 | 总成本是单 Agent 的数倍 | 扇出与深度双上限 |
 | 编排器无重试 | 一次委派失败整轮报废 | 幂等重试 + 降级路径 |
-
-## 参考资料
-
-- Anthropic《Building effective agents》（Orchestrator-Workers）：https://www.anthropic.com/engineering/building-effective-agents
-- Anthropic 多 Agent 研究系统（编排器实测）：https://www.anthropic.com/engineering/multi-agent-research-system
-- AutoGen 论文：https://arxiv.org/abs/2308.08155

@@ -58,14 +58,3 @@ name: "Livestock"
 ## 常见误区
 
 “放牧一定比舍饲环保”不成立：放牧可能造成草地退化，舍饲可能造成粪污集中，关键在承载力和管理。“不用抗生素就是健康”也不成立：动物生病需要治疗，问题在滥用和缺乏兽医指导。“高产就等于高效”同样不成立，要把饲料、健康、环境和产品价值一起算。
-
-## 参考资料
-
-- FAO, Livestock production systems：https://openknowledge.fao.org/server/api/core/bitstreams/403256db-65e3-4886-99fa-736f8f1702ff/content/x5303e04.htm
-- FAO, Crop-livestock interactions：https://openknowledge.fao.org/server/api/core/bitstreams/e8ac4127-7dd2-43a4-8113-f24914d95803/content/x5305e04.htm
-- FAO, Alternative feed practices to promote responsible use of antimicrobials：https://openknowledge.fao.org/3/ni009en/ni009en.pdf
-- FAO, Antimicrobial resistance in food and agriculture：https://medbox.org/index.php/dl/5e404c8c77793819c0544d03
-- Codex, Code of Practice to Minimize and Contain Foodborne AMR：https://amrnet.crie.ru/upload/iblock/64b/ir9uqyrzicx39q9y186guct379duw18e/CXC_061e.pdf
-- Sustainable Livestock Guide, Sustainability issues：https://www.sustainablelivestockguide.org/sites/default/files/2021-03/Sustainability%20Issues_Feb%2013.pdf
-- European Commission, EU livestock sector outlook：https://agriculture.ec.europa.eu/document/download/02f765cc-d1ef-4512-b07b-01340144a5a8_lt
-- Agriculture and Agri-Food Canada, GHG reduction in livestock production：https://agriculture.canada.ca/en/international-trade/market-intelligence/europe-and-eu/canada-eu-ceta-agriculture-dialogue-sustainability-workshops/eu-canada-ceta-agriculture-dialogue-workshop-ghg-reduction-livestock-production-outcomes-report?wbdisable=true

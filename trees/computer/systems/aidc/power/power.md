@@ -41,7 +41,3 @@ Tier 等级描述的是可用性与冗余，不等于 AI 算力密度；高 Tier
 ## 一句话主线
 
 供电要按“峰值 + 冗余 + 切换”设计；只算平均功率的机房，会在 GPU 启动那一刻暴露问题。
-
-## 参考资料
-
-- Uptime Institute Tier Standard（2026）：https://uptimeinstitute.com/tiers

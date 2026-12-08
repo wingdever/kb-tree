@@ -81,7 +81,3 @@ string 示例：
 ## 一句话主线
 
 **Beta 通道 + 全部工具 strict + 受限 Schema 子集：转换前先把 schema 按支持的类型与约束改写，否则请求直接报错。**
-
-## 参考资料
-
-- DeepSeek API 文档：https://api-docs.deepseek.com

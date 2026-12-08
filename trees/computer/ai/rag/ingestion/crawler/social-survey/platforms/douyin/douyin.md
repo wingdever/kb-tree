@@ -45,8 +45,3 @@ name: "Douyin Video Collection"
 ## 一句话主线
 
 抖音采集是短链路：授权会话打开页面，拿到短效媒体地址立即下载，ffprobe 校验音视频轨，元数据与检查点同步落盘；地址过期就重开页面，不用旧地址硬重试。
-
-## 参考资料
-
-- ffmpeg 官方文档：https://ffmpeg.org/documentation.html
-- 本项目采集记录《scrawler 技能包》（2026-07，内部资料）

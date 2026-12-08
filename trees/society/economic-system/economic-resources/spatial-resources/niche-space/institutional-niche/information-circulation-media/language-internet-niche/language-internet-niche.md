@@ -57,12 +57,3 @@ name: "Chinese-Language and International Internet Niches"
 常用指标包括 MAU/DAU、使用时长、创作者收入、广告 CPM、内容供给密度、审核透明度、跨境可达性与迁移成本。规模大不等于商业化强；功能相似不等于用户重叠。
 
 边界有三条：功能对应不表示价值等同；国际互联网不是无审查市场；简中互联网也不是单一人群。把平台数据当成整体市场，或把两个平台当成同一产品，都会误判。
-
-## 参考资料
-
-- 知乎，关于：https://www.zhihu.com/about
-- Quora，About：https://www.quora.com/about
-- CNNIC，中国互联网统计报告：https://www.cnnic.net.cn/
-- ITU，Statistics：https://www.itu.int/en/ITU-D/Statistics/
-- TikTok Newsroom：https://newsroom.tiktok.com/
-- YouTube，About：https://about.youtube.com/

@@ -90,10 +90,3 @@ name: "State Machines and DAGs"
 图能保证「不会走到不存在的路径」，但不能保证节点内的判断是对的。开放任务（路径无法事先枚举）硬套图会僵化，图真正适合的是**路径可枚举、但需要可靠性**的场景。
 
 还有一层常被忽略：图和提示、模型一样是版本化对象。改一条边、换一个节点的默认分支，都是行为变更，应当和提示版本一起记录，否则线上出问题时无法回答「当时用的是哪版图」。
-
-## 参考资料
-
-- LangGraph 官方概览（状态图与节点）：https://docs.langchain.com/oss/python/langgraph/overview
-- LangGraph 持久化与 Checkpointer：https://docs.langchain.com/oss/python/langgraph/persistence
-- LangGraph 官方文档，Interrupts：暂停、恢复与 `Command(resume=...)` 的实际语义，https://docs.langchain.com/oss/python/langgraph/interrupts
-- LangGraph 官方文档，Graph API 构建清单：状态 schema、reducer、条件边与递归上限的写法，https://docs.langchain.com/oss/python/langgraph/use-graph-api

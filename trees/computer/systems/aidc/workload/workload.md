@@ -44,8 +44,3 @@ AIDC 的形态由负载决定。训练与推理不是同一种机房：训练要
 ## 一句话主线
 
 先分清训练还是推理，再定机柜功率、冷却与网络；负载判断错了，后面所有基础设施都会过度或不足。
-
-## 参考资料
-
-- NVIDIA GB200 NVL72 官方产品页（2026）：https://www.nvidia.com/en-us/data-center/gb200-nvl72/
-- MLPerf Benchmarks 官方页（2026）：https://mlcommons.org/benchmarks/

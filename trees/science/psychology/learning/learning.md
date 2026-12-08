@@ -27,9 +27,3 @@ name: "Learning Mechanisms"
 ## 边界
 
 这些是经验规律，不是万能公式；效果受领域、先验知识、目标与测量方式影响。技能学习需要刻意练习与真实反馈；知识学习需要结构化的先验框架。把“间隔”“交错”机械套到所有任务，可能增加无关难度。
-
-## 参考资料
-
-- Dunlosky et al., Improving Students' Learning：https://doi.org/10.1177/1529100612453266
-- OpenStax, 记忆与学习：https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions
-- APA, 学习与记忆：https://www.apa.org/
