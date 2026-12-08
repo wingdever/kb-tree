@@ -49,7 +49,7 @@ stdio 传输。MCP 客户端配置示例：
 
 ## 路径约定
 
-节点路径用目录，如 `trees/society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume`；也接受节点 md 路径，服务会自动归一到目录。
+节点路径用目录，如 `trees/human-society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume`；也接受节点 md 路径，服务会自动归一到目录。
 
 `search_nodes` 的场景参数：`{"query":"RAG 怎么做","scenario":"agent-dev","strict":false}`。`strict=false` 是场景内加权、场景外仍可召回；`strict=true` 只返回场景内节点。场景口径见 `scenarios/README.md`。
 

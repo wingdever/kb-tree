@@ -1,0 +1,7 @@
+term,target
+平台,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/social-survey/platforms
+浏览器会话,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/social-survey/browser-session
+批量,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/social-survey/batch
+质量,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/social-survey/quality
+分析,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/social-survey/analysis
+爬虫,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler

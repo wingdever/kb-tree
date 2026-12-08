@@ -1,0 +1,4 @@
+term,target
+爬虫,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler
+解析,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/parse
+去重,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/dedupe

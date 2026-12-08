@@ -1,0 +1,3 @@
+term,target
+蒸馏,trees/agentive-perceptual-systems/artificial-intelligence/model/distill
+SFT,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/sft

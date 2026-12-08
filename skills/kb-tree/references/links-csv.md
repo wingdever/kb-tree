@@ -13,7 +13,7 @@
 | 字段 | 必填 | 说明 |
 |---|---|---|
 | `term` | 是 | 本页正文中出现的词形；单个词直接写，多个等价词形用 `{词形1|词形2}` 包住 |
-| `target` | 是 | 被引用对象所在节点的目录路径，相对**仓库根**，用 `/` 分隔，如 `trees/computer/ai/rag` |
+| `target` | 是 | 被引用对象所在节点的目录路径，相对**仓库根**，用 `/` 分隔，如 `trees/agentive-perceptual-systems/artificial-intelligence/rag` |
 
 `target` 指向目录而不是 md 文件：目录才是对象，md 只是对该对象的一份描述。校验时要求该目录下存在同名 md。
 
@@ -29,9 +29,9 @@
 
 ```csv
 term,target
-{RAG|检索增强生成|检索增强},trees/computer/ai/rag
-{向量库|向量数据库},trees/computer/ai/rag/vdb
-Seedance,trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/gen-apis
+{RAG|检索增强生成|检索增强},trees/agentive-perceptual-systems/artificial-intelligence/rag
+{向量库|向量数据库},trees/agentive-perceptual-systems/artificial-intelligence/rag/vdb
+Seedance,trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/gen-apis
 ```
 
 前三行表示：本页正文出现了 `RAG` 或它的中文等价词形、`向量库` 或 `向量数据库`，以及 `Seedance`，它们分别指向三个节点所描述的对象；不表示本页与这些节点存在上下位、因果或推荐关系。

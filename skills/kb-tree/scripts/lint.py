@@ -2,8 +2,8 @@
 """知识树一致性巡检：结构、front matter、跨节点引用、来源痕迹、数字出处、重复断言、questions.jsonl。
 
 用法：
-    python3 skills/kb-tree/scripts/lint.py trees/computer/ai/agent
-    python3 skills/kb-tree/scripts/lint.py trees/computer/ai/agent --strict   # 警告也算失败
+    python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent
+    python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent --strict   # 警告也算失败
 
 退出码：0 无错误；1 有错误（或 --strict 下有警告）。
 """

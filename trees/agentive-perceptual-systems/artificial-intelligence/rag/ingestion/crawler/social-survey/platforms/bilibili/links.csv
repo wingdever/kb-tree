@@ -1,0 +1,4 @@
+term,target
+转录,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/social-survey/pipeline/transcription
+去重,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/dedupe
+限速,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/politeness

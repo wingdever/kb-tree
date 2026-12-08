@@ -15,7 +15,7 @@ def quote(s):
 
 def main():
     ap = argparse.ArgumentParser(description="创建知识树节点骨架")
-    ap.add_argument("path", help="节点目录，如 trees/computer/ai/new-node")
+    ap.add_argument("path", help="节点目录，如 trees/agentive-perceptual-systems/artificial-intelligence/new-node")
     ap.add_argument("--name", required=True, help="中文名称")
     ap.add_argument("--name-en", help="英文 name，默认取目录名")
     ap.add_argument("--desc", help="中文描述，默认由名称生成")

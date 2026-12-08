@@ -12,10 +12,10 @@
 
 | 节点 | 数据行 | 类型 | 处理 |
 |---|---:|---|---|
-| `trees/computer/ai/free-credit/coding-agents` | 20 | 产品额度对比 | 保留正文，已由产品卡与清单索引分担 |
-| `trees/computer/ai/api/deepseek/chat-completions-ref/request` | 20 | API 请求字段 | 保留正文 |
-| `trees/computer/ai/agent/fundamentals/knowledge-strategy` | 19 | 策略对比 | 保留正文 |
-| `trees/computer/ai/hardware` | 14 | 硬件类别 | 保留正文 |
-| `trees/computer/ai/agent/advanced/learning` | 13 | 学习路线 | 保留正文，已有清单文件 |
+| `trees/agentive-perceptual-systems/artificial-intelligence/free-credit/coding-agents` | 20 | 产品额度对比 | 保留正文，已由产品卡与清单索引分担 |
+| `trees/agentive-perceptual-systems/artificial-intelligence/api/deepseek/chat-completions-ref/request` | 20 | API 请求字段 | 保留正文 |
+| `trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/knowledge-strategy` | 19 | 策略对比 | 保留正文 |
+| `trees/agentive-perceptual-systems/artificial-intelligence/hardware` | 14 | 硬件类别 | 保留正文 |
+| `trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/learning` | 13 | 学习路线 | 保留正文，已有清单文件 |
 
 巡检入口：`python3 tools/kb-content/table_audit.py --strict`。回归测试会在任何正文表超过 30 行时失败，提示改为 `.list.csv`。

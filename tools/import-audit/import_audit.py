@@ -60,24 +60,24 @@ PATTERNS = (
 )
 
 TARGET_HINTS = (
-    ("1.3-scholar/0.5-computer", "trees/computer/ai"),
-    ("1.3-scholar/0.6-AI", "trees/computer/ai"),
-    ("2.1-electron", "trees/computer"),
-    ("3.4-hardware", "trees/computer"),
-    ("2.2-program", "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
-    ("2.3-algorithm", "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
-    ("2.5-Network", "trees/computer"),
-    ("3.5-website", "trees/computer"),
-    ("3.9-OpenWRT", "trees/computer"),
-    ("3.1-linux", "trees/computer/software/software-ecosystem"),
-    ("3.2-software", "trees/computer/software/software-ecosystem"),
-    ("3.3-android", "trees/computer/software/software-ecosystem"),
-    ("0.9-Reference", "trees/computer"),
-    ("1.2-industry", "trees/society/economic-system"),
-    ("1.0-lifesystem", "trees/science"),
-    ("1.1-society", "trees/society"),
-    ("1.3-scholar", "trees/science"),
-    ("1.9-manifest", "trees/society"),
+    ("1.3-scholar/0.5-computer", "trees/agentive-perceptual-systems/artificial-intelligence"),
+    ("1.3-scholar/0.6-AI", "trees/agentive-perceptual-systems/artificial-intelligence"),
+    ("2.1-electron", "trees/engineered-artifacts/computing"),
+    ("3.4-hardware", "trees/engineered-artifacts/computing"),
+    ("2.2-program", "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering"),
+    ("2.3-algorithm", "trees/formal-structure/computing-foundations"),
+    ("2.5-Network", "trees/engineered-artifacts/computing"),
+    ("3.5-website", "trees/engineered-artifacts/computing"),
+    ("3.9-OpenWRT", "trees/engineered-artifacts/computing"),
+    ("3.1-linux", "trees/engineered-artifacts/computing/software/software-ecosystem"),
+    ("3.2-software", "trees/engineered-artifacts/computing/software/software-ecosystem"),
+    ("3.3-android", "trees/engineered-artifacts/computing/software/software-ecosystem"),
+    ("0.9-Reference", "trees/engineered-artifacts/computing"),
+    ("1.2-industry", "trees/human-society/economic-system"),
+    ("1.0-lifesystem", "trees/biological-world"),
+    ("1.1-society", "trees/human-society"),
+    ("1.3-scholar", "trees/humanities-artifacts/science-studies"),
+    ("1.9-manifest", "trees/human-society"),
 )
 
 
@@ -121,7 +121,7 @@ def target_hint(rel: str) -> str:
     for prefix, target in TARGET_HINTS:
         if rel == prefix or rel.startswith(prefix + "/"):
             return target
-    return "trees/society"
+    return "trees/human-society"
 
 
 def quality_class(size: int, h2: int) -> str:

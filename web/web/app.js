@@ -308,12 +308,16 @@ async function doSearch() {
 
 // ---- 图谱 ----
 const TREE_STYLE = {
-  "trees/computer": { stroke: "#1f6feb", fills: ["#eaf2ff", "#dce9ff", "#f4f8ff"] },
-  "trees/society": { stroke: "#8b5cf6", fills: ["#f2edff", "#e9e0ff", "#f8f5ff"] },
-  "trees/science": { stroke: "#0f9d6e", fills: ["#e7f7f0", "#d8f1e6", "#f2fbf7"] },
+  "trees/formal-structure": { stroke: "#d97706", fills: ["#fff7ed", "#ffedd5", "#fefaf5"] },
+  "trees/physical-world": { stroke: "#0284c7", fills: ["#eff8ff", "#dbeafe", "#f6fbff"] },
+  "trees/biological-world": { stroke: "#059669", fills: ["#ecfdf5", "#d1fae5", "#f4fdf8"] },
+  "trees/agentive-perceptual-systems": { stroke: "#7c3aed", fills: ["#f5f3ff", "#ede9fe", "#faf8ff"] },
+  "trees/human-society": { stroke: "#4f46e5", fills: ["#eef2ff", "#e0e7ff", "#f8faff"] },
+  "trees/engineered-artifacts": { stroke: "#1f6feb", fills: ["#eaf2ff", "#dce9ff", "#f4f8ff"] },
+  "trees/humanities-artifacts": { stroke: "#db2777", fills: ["#fdf2f8", "#fce7f3", "#fff7fb"] },
 };
 const ROW_H = 42, NODE_W = 220, NODE_H = 30, COL_GAP = 320;
-const DEFAULT_FOCUS = "trees/computer/ai";
+const DEFAULT_FOCUS = "trees/agentive-perceptual-systems/artificial-intelligence";
 
 const graphDom = {
   svg: null, layer: null, linkLayer: null, boxLayer: null, nodeLayer: null,

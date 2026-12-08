@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/amazon-q",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/amazon-q",
       "label": "Amazon Q Developer Free",
       "url": "https://aws.amazon.com/q/developer/pricing/",
       "volatility": "high",
@@ -9,7 +9,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/antigravity",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/antigravity",
       "label": "Google Antigravity Free",
       "url": "https://antigravity.google/pricing/",
       "volatility": "high",
@@ -17,7 +17,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/bolt",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/bolt",
       "label": "Bolt.new Free",
       "url": "https://bolt.new/pricing",
       "volatility": "high",
@@ -25,7 +25,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/codearts",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/codearts",
       "label": "Huawei CodeArts Free",
       "url": "https://codearts.huaweicloud.com/pricing.html",
       "volatility": "high",
@@ -33,7 +33,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/codebuddy",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/codebuddy",
       "label": "CodeBuddy Free",
       "url": "https://www.codebuddy.ai/docs/ide/Account/Subscription",
       "volatility": "high",
@@ -41,7 +41,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/codex",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/codex",
       "label": "Codex 免费额度",
       "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
       "volatility": "high",
@@ -49,7 +49,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/comate",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/comate",
       "label": "Baidu Comate Free",
       "url": "https://comate.baidu.com/zh/pricing",
       "volatility": "high",
@@ -57,7 +57,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/copilot",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/copilot",
       "label": "GitHub Copilot Free",
       "url": "https://github.com/features/copilot/plans",
       "volatility": "high",
@@ -65,7 +65,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/cursor",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/cursor",
       "label": "Cursor Free",
       "url": "https://cursor.com/docs/models-and-pricing",
       "volatility": "high",
@@ -73,7 +73,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/iflow-cli",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/iflow-cli",
       "label": "iFlow CLI",
       "url": "https://cli.iflow.cn/",
       "volatility": "high",
@@ -81,7 +81,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/jetbrains-ai",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/jetbrains-ai",
       "label": "JetBrains AI Free",
       "url": "https://www.jetbrains.com/store/ai/",
       "volatility": "high",
@@ -89,7 +89,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/kilo-code",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/kilo-code",
       "label": "Kilo Code Auto Free",
       "url": "https://kilo.ai/docs/getting-started/rate-limits-and-costs",
       "volatility": "high",
@@ -97,7 +97,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/lovable",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/lovable",
       "label": "Lovable Free",
       "url": "https://lovable.dev/pricing",
       "volatility": "high",
@@ -105,7 +105,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/qoder",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/qoder",
       "label": "Qoder Free",
       "url": "https://help.aliyun.com/zh/lingma/product-overview/product-billing/",
       "volatility": "high",
@@ -113,7 +113,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/qwen-code",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/qwen-code",
       "label": "Qwen Code",
       "url": "https://github.com/QwenLM/qwen-code",
       "volatility": "high",
@@ -121,7 +121,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/trae",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/trae",
       "label": "Trae Free",
       "url": "https://www.trae.cn/pricing",
       "volatility": "high",
@@ -129,7 +129,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/v0",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/v0",
       "label": "v0 Free",
       "url": "https://v0.app/docs/pricing",
       "volatility": "high",
@@ -137,7 +137,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/windsurf",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/windsurf",
       "label": "Windsurf Free",
       "url": "https://docs.windsurf.com/windsurf/accounts/usage",
       "volatility": "high",
@@ -145,7 +145,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/workbuddy",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/workbuddy",
       "label": "WorkBuddy Free",
       "url": "https://www.workbuddy.cn/pricing/",
       "volatility": "high",
@@ -153,7 +153,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/zcode",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/coding-agents/zcode",
       "label": "ZCode Free Trial",
       "url": "https://zcode.z.ai/en/docs/configuration",
       "volatility": "high",
@@ -161,7 +161,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit",
       "label": "免费额度与薅羊毛",
       "url": "https://www.xfyun.cn/activities/discount",
       "volatility": "high",
@@ -169,7 +169,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/gen-apis",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/gen-apis",
       "label": "Cloudflare Workers AI 定价",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "volatility": "high",
@@ -177,7 +177,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/ark",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/ark",
       "label": "方舟免费额度",
       "url": "https://docs.volcengine.com/docs/ark/free-inference-quota",
       "volatility": "high",
@@ -185,7 +185,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/bailian",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/bailian",
       "label": "阿里云百炼新人额度",
       "url": "https://developer.aliyun.com/article/1781497",
       "volatility": "high",
@@ -193,7 +193,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cloudflare",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cloudflare",
       "label": "Cloudflare 免费档",
       "url": "https://www.cloudflare.com/plans/",
       "volatility": "high",
@@ -201,7 +201,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/search-apis",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/search-apis",
       "label": "免费搜索 API",
       "url": "https://www.algolia.com/pricing",
       "volatility": "high",
@@ -209,7 +209,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/tool-apis",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/tool-apis",
       "label": "工具型免费 API",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "volatility": "high",
@@ -217,7 +217,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/storage",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/storage",
       "label": "免费图片与文件存储",
       "url": "https://developer.qiniu.com/af/12968/freequota",
       "volatility": "high",
@@ -225,7 +225,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/vector",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/vector",
       "label": "免费向量检索",
       "url": "https://www.pinecone.io/blog/turn-azure-data-into-an-ai-ready-knowledge-base",
       "volatility": "high",
@@ -233,7 +233,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/database",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/database",
       "label": "免费数据库与缓存",
       "url": "https://supabase.com/pricing?id=12",
       "volatility": "high",
@@ -241,7 +241,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/notify",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/notify",
       "label": "免费邮箱与推送",
       "url": "https://developers.cloudflare.com/email-routing/",
       "volatility": "high",
@@ -249,7 +249,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/web-hosting",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/web-hosting",
       "label": "免费 Web 托管",
       "url": "https://vercel.com/docs/plans/hobby",
       "volatility": "high",
@@ -257,7 +257,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/python-hosting",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/python-hosting",
       "label": "免费 Python 托管",
       "url": "https://www.pythonanywhere.com/pricing/",
       "volatility": "high",
@@ -265,7 +265,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/sandbox",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/sandbox",
       "label": "免费 AI 沙箱",
       "url": "https://e2b.dev/pricing.md",
       "volatility": "high",
@@ -273,7 +273,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/domains",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/domains",
       "label": "免费域名",
       "url": "https://nic.eu.org/",
       "volatility": "high",
@@ -281,7 +281,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cicd",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cicd",
       "label": "GitHub 定价（Actions/Codespaces）",
       "url": "https://github.com/pricing",
       "volatility": "high",
@@ -289,7 +289,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/observability",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/observability",
       "label": "免费监控与可观测",
       "url": "https://sentry.io/pricing/?gad_source=1",
       "volatility": "high",
@@ -297,7 +297,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cloud-computer",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cloud-computer",
       "label": "TeleAgent 定价（云电脑）",
       "url": "https://ta.teleai.com.cn/pricing",
       "volatility": "high",
@@ -305,7 +305,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/tokenhub",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/tokenhub",
       "label": "腾讯云 TokenHub 新人体验包",
       "url": "https://cloud.tencent.com/document/product/1823/130053",
       "volatility": "high",
@@ -313,7 +313,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cross-border-network",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/cross-border-network",
       "label": "跨境网络访问的合规通道",
       "url": "https://www.gov.cn/gongbao/content/2000/content_60531.htm",
       "volatility": "medium",
@@ -321,7 +321,7 @@
       "next_review": "2027-02-27"
     },
     {
-      "path": "trees/society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/zhihu",
+      "path": "trees/human-society/economic-system/economic-life/self-labor/consumption/platform-resources/free-credit/zhihu",
       "label": "知乎搜索 API",
       "url": "https://developer.zhihu.com",
       "volatility": "high",
@@ -329,7 +329,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/computer/ai/api/deepseek/responses",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/api/deepseek/responses",
       "label": "Responses API",
       "url": "https://api-docs.deepseek.com",
       "volatility": "high",
@@ -337,7 +337,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "trees/computer/ai/agent/fundamentals/context",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/context",
       "label": "上下文工程",
       "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
       "volatility": "medium",
@@ -345,7 +345,7 @@
       "next_review": "2027-02-27"
     },
     {
-      "path": "trees/computer/ai/agent/advanced/learning/sourcing",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/learning/sourcing",
       "label": "Model Context Protocol 规范仓库",
       "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
       "volatility": "medium",
@@ -353,7 +353,7 @@
       "next_review": "2027-02-27"
     },
     {
-      "path": "trees/computer/ai/rag/embedding",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/rag/embedding",
       "label": "MTEB 基准论文",
       "url": "https://arxiv.org/abs/2210.07316",
       "volatility": "low",
@@ -361,7 +361,7 @@
       "next_review": "2027-05-28"
     },
     {
-      "path": "trees/computer/ai/world-model",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/world-model",
       "label": "世界模型",
       "url": "https://arxiv.org/abs/1803.10122",
       "volatility": "low",
@@ -369,7 +369,7 @@
       "next_review": "2027-05-28"
     },
     {
-      "path": "trees/computer/ai/model/fine-tune/peft",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/peft",
       "label": "PEFT 参数高效微调",
       "url": "https://arxiv.org/abs/2106.09685",
       "volatility": "low",
@@ -377,7 +377,7 @@
       "next_review": "2027-05-28"
     },
     {
-      "path": "trees/computer/ai/model/fine-tune/sft",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/sft",
       "label": "SFT 监督微调",
       "url": "https://arxiv.org/abs/2203.02155",
       "volatility": "low",
@@ -385,7 +385,7 @@
       "next_review": "2027-05-28"
     },
     {
-      "path": "trees/computer/ai/model/inference",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/model/inference",
       "label": "推理加速与部署",
       "url": "https://arxiv.org/abs/2205.14135",
       "volatility": "medium",
@@ -393,7 +393,7 @@
       "next_review": "2027-02-27"
     },
     {
-      "path": "trees/computer/ai/agent/operations/cloud",
+      "path": "trees/agentive-perceptual-systems/artificial-intelligence/agent/operations/cloud",
       "label": "云端 Agent 运行",
       "url": "https://code.visualstudio.com/docs/remote/remote-overview",
       "volatility": "medium",

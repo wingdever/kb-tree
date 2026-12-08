@@ -14,7 +14,7 @@
   "description": "一句话说明场景边界",
   "parent": "agent-dev",
   "inherit": "subset",
-  "include": ["trees/computer/ai/agent/advanced/coding"],
+  "include": ["trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/coding"],
   "exclude": []
 }
 ```
@@ -43,7 +43,7 @@ extend 子场景 = 自身闭包 ∪ 父场景闭包
 - `subset` 子场景的自身闭包必须完全落在父场景闭包内；要圈到父场景之外，改用 `extend`，或者把它提升为顶层场景。
 - 一个节点可以属于多个场景；父子场景可以同时包含同一个节点。
 - 首版只做布尔关联，不做 `core/support` 权重，也不把场景写回节点正文。
-- 不把 `trees/computer`、`trees/computer/ai` 这种宽 hub 直接当场景根；场景根应是一个可解释的子领域。
+- 不把 `trees/engineered-artifacts/computing`、`trees/agentive-perceptual-systems/artificial-intelligence` 这种宽 hub 直接当场景根；场景根应是一个可解释的子领域。
 - 场景树是任务分类，不是知识树；不要因为“能建子场景”就把每个子领域都复制一遍。
 
 ## 构建与校验

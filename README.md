@@ -46,8 +46,8 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 ## 一致性巡检
 
 - `skills/kb-tree/scripts/lint.py` 检查结构、front matter、跨节点引用、操作痕迹、可疑数字、跨页重复断言、`questions.jsonl` 字段、`links.csv` 词项链接与 `references.csv` 来源索引。
-- 用法：`python3 skills/kb-tree/scripts/lint.py trees/computer/ai/agent`，`--strict` 时警告也判失败。
-- `tools/check.sh` 一次跑回归测试与三棵树巡检；`tools/ref-check/ref_check.py` 按 `skills/kb-tree/references/review-queue.json` 检查引用可达性与复查日期。
+- 用法：`python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent`，`--strict` 时警告也判失败。
+- `tools/check.sh` 一次跑回归测试与七层巡检；`tools/ref-check/ref_check.py` 按 `skills/kb-tree/references/review-queue.json` 检查引用可达性与复查日期。
 - 错误（E）必须修；警告（W）逐条判断——论文引用的数字可以保留，自己估的数要么标成判断、要么删掉。
 - 数字警告逐条判断后，把核对结论写进 `skills/kb-tree/references/number-sources.json`（路径 + 页面上的原始数字 + 核对来源），巡检即不再报该数字；没把握核实的不要登记，改写成定性表述。
 - 每个节点目录都放 `references.csv` 作为来源索引；纯归纳、纯经验或资源索引页确实没有外部来源时只写表头 `name,url,note`。

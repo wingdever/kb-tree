@@ -1,10 +1,10 @@
 term,path
-大模型,trees/computer/ai/model
-LLM,trees/computer/ai/model
-Agentic RL,trees/computer/ai/agent/advanced/rl
-MCP,trees/computer/ai/agent/interop/mcp
-A2A,trees/computer/ai/agent/interop/protocols/a2a
-PEFT,trees/computer/ai/model/fine-tune/peft
-LoRA,trees/computer/ai/model/fine-tune/peft
-QLoRA,trees/computer/ai/model/fine-tune/peft
-GraphRAG,trees/computer/ai/rag/graphrag
+大模型,trees/agentive-perceptual-systems/artificial-intelligence/model
+LLM,trees/agentive-perceptual-systems/artificial-intelligence/model
+Agentic RL,trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/rl
+MCP,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/mcp
+A2A,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/protocols/a2a
+PEFT,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/peft
+LoRA,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/peft
+QLoRA,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/peft
+GraphRAG,trees/agentive-perceptual-systems/artificial-intelligence/rag/graphrag

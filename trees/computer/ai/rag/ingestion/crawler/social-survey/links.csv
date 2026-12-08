@@ -1,7 +1,0 @@
-term,target
-平台,trees/computer/ai/rag/ingestion/crawler/social-survey/platforms
-浏览器会话,trees/computer/ai/rag/ingestion/crawler/social-survey/browser-session
-批量,trees/computer/ai/rag/ingestion/crawler/social-survey/batch
-质量,trees/computer/ai/rag/ingestion/crawler/social-survey/quality
-分析,trees/computer/ai/rag/ingestion/crawler/social-survey/analysis
-爬虫,trees/computer/ai/rag/ingestion/crawler

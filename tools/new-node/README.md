@@ -7,7 +7,7 @@
 在仓库根执行：
 
 ```bash
-python3 tools/new-node/new_node.py trees/computer/ai/example \
+python3 tools/new-node/new_node.py trees/agentive-perceptual-systems/artificial-intelligence/example \
   --name "示例概念" --desc "这个概念讲什么。"
 ```
 

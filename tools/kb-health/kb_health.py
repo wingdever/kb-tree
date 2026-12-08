@@ -14,22 +14,26 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_TREES = [
-    "trees/computer",
-    "trees/society",
-    "trees/science",
+    "trees/formal-structure",
+    "trees/physical-world",
+    "trees/biological-world",
+    "trees/agentive-perceptual-systems",
+    "trees/human-society",
+    "trees/engineered-artifacts",
+    "trees/humanities-artifacts",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [
-    "trees/computer/ai/agent",
-    "trees/computer/ai/agent/fundamentals/context",
-    "trees/computer/ai/agent/interop/tool",
-    "trees/computer/ai/agent/architecture/memory",
-    "trees/computer/ai/rag",
-    "trees/computer/ai/agent/engineering/eval",
-    "trees/computer/ai/model/fine-tune",
-    "trees/computer/ai/agent/fundamentals/harness",
-    "trees/computer/ai/agent/operations/cloud",
-    "trees/computer/ai/agent/engineering/sandbox",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/context",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/tool",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/memory",
+    "trees/agentive-perceptual-systems/artificial-intelligence/rag",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/eval",
+    "trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/harness",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/operations/cloud",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/sandbox",
 ]
 VOLATILE_RE = re.compile(r"免费额度|价格|定价|套餐|额度|限流|模型名|API", re.IGNORECASE)
 NAME_RE = re.compile(r'^名称:\s*"(.*?)"', re.MULTILINE)

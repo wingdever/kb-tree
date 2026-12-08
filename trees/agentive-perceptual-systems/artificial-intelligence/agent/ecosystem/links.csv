@@ -1,0 +1,8 @@
+term,target
+MCP,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/mcp
+A2A,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/protocols/a2a
+ACP,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/protocols/acp
+CodeBuddy,trees/engineered-artifacts/computing/software/software-ecosystem/agent/codebuddy
+模型,trees/agentive-perceptual-systems/artificial-intelligence/model
+沙箱,trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/sandbox
+权限,trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/safety

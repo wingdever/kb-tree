@@ -1,0 +1,6 @@
+term,target
+训练数据,trees/agentive-perceptual-systems/artificial-intelligence/model/training-data
+微调数据,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/data
+预训练,trees/agentive-perceptual-systems/artificial-intelligence/model/pretrain
+SFT,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/sft
+偏好对齐,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/preference

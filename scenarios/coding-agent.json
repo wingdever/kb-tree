@@ -6,13 +6,13 @@
   "parent": "agent-dev",
   "inherit": "subset",
   "include": [
-    "trees/computer/ai/agent/advanced/coding",
-    "trees/computer/ai/agent/engineering/sandbox",
-    "trees/computer/ai/agent/engineering/eval",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/build",
-    "trees/computer/software/programming-languages"
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/coding",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/sandbox",
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/eval",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/build",
+    "trees/engineered-artifacts/computing/software/programming-languages"
   ],
   "exclude": []
 }

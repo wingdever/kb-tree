@@ -17,11 +17,11 @@ python3 tools/kb-health/child_fanout.py --strict     # 超限或例外失效时�
 ## 用法
 
 ```bash
-# 人类可读摘要（默认统计 computer/general/career/vendor-entity 四棵树）
+# 人类可读摘要（默认统计七层）
 python3 tools/kb-health/kb_health.py
 
-# 只看主树 computer + general
-python3 tools/kb-health/kb_health.py --tree trees/computer --tree trees/society --tree trees/science
+# 只看指定层
+python3 tools/kb-health/kb_health.py --tree trees/agentive-perceptual-systems --tree trees/human-society
 
 # 机器可读
 python3 tools/kb-health/kb_health.py --json

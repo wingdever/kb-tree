@@ -1,0 +1,4 @@
+term,target
+SFT,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/sft
+偏好数据,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/data
+评估,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/eval

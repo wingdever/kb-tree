@@ -22,7 +22,15 @@ from pathlib import Path
 from typing import Iterable
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_TREES = ("trees/computer", "trees/society", "trees/science")
+DEFAULT_TREES = (
+    "trees/formal-structure",
+    "trees/physical-world",
+    "trees/biological-world",
+    "trees/agentive-perceptual-systems",
+    "trees/human-society",
+    "trees/engineered-artifacts",
+    "trees/humanities-artifacts",
+)
 DEFAULT_INDEX = REPO / "index"
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 DEFAULT_ALIASES = REPO / "tools/kb-index/aliases.csv"

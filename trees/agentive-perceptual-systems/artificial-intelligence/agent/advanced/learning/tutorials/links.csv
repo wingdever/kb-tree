@@ -1,0 +1,7 @@
+term,target
+Agent,trees/agentive-perceptual-systems/artificial-intelligence/agent
+RAG,trees/agentive-perceptual-systems/artificial-intelligence/rag/agentic-rag
+MCP,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/mcp
+评估,trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/eval
+工具调用,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/tool
+learn-claude-code,trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/learning/tutorials/learn-claude-code

@@ -1,0 +1,8 @@
+term,target
+多 Agent 系统,trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/multi
+Agent,trees/agentive-perceptual-systems/artificial-intelligence/agent
+上下文,trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/context
+消息传递,trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/channel
+交接,trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/multi/handoff
+版本,trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/versioning
+权限,trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/safety

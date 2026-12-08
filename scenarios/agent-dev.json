@@ -4,20 +4,20 @@
   "name": "Agent 开发",
   "description": "设计、实现、评测与部署 Agent 的任务场景：Agent 循环与工具调用、RAG、模型接入与推理、后端服务、架构与再生式软件、编码构建与容器化交付。",
   "include": [
-    "trees/computer/ai/agent",
-    "trees/computer/ai/rag",
-    "trees/computer/ai/api",
-    "trees/computer/ai/model",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/backend",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/containerization",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/architecture/regenerative-software",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
-    "trees/society/economic-system/economic-life/social-labor/production/information-production/software-engineering/build",
-    "trees/computer/software/programming-languages"
+    "trees/agentive-perceptual-systems/artificial-intelligence/agent",
+    "trees/agentive-perceptual-systems/artificial-intelligence/rag",
+    "trees/agentive-perceptual-systems/artificial-intelligence/api",
+    "trees/agentive-perceptual-systems/artificial-intelligence/model",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/backend",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/containerization",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/architecture/regenerative-software",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
+    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/build",
+    "trees/engineered-artifacts/computing/software/programming-languages"
   ],
   "exclude": [
-    "trees/computer/ai/model/pretrain",
-    "trees/computer/ai/model/distributed"
+    "trees/agentive-perceptual-systems/artificial-intelligence/model/pretrain",
+    "trees/agentive-perceptual-systems/artificial-intelligence/model/distributed"
   ]
 }

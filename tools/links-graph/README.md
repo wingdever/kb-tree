@@ -9,7 +9,7 @@
 ```bash
 python3 tools/links-graph/links_graph.py
 python3 tools/links-graph/links_graph.py --top 20
-python3 tools/links-graph/links_graph.py --node trees/computer/ai/rag/embedding
+python3 tools/links-graph/links_graph.py --node trees/agentive-perceptual-systems/artificial-intelligence/rag/embedding
 python3 tools/links-graph/links_graph.py --json /tmp/links-graph.json
 ```
 

@@ -1,0 +1,10 @@
+term,target
+调度,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/discovery
+抓取,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/fetch
+渲染,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/render
+解析,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/parse
+去重,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/dedupe
+限速,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/politeness
+管道,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/pipeline
+Scrapy,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/scrapy
+BeautifulSoup,trees/agentive-perceptual-systems/artificial-intelligence/rag/ingestion/crawler/beautifulsoup

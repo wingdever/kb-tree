@@ -1,0 +1,5 @@
+term,target
+BM25,trees/agentive-perceptual-systems/artificial-intelligence/rag/retrieval/fusion
+Cross-Encoder,trees/agentive-perceptual-systems/artificial-intelligence/rag/retrieval/rerank
+向量库,trees/agentive-perceptual-systems/artificial-intelligence/rag/vdb
+语义切块,trees/agentive-perceptual-systems/artificial-intelligence/rag/chunking/semantic
