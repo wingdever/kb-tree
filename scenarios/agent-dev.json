@@ -4,20 +4,20 @@
   "name": "Agent 开发",
   "description": "设计、实现、评测与部署 Agent 的任务场景：Agent 循环与工具调用、RAG、模型接入与推理、后端服务、架构与再生式软件、编码构建与容器化交付。",
   "include": [
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent",
-    "trees/agentive-perceptual-systems/artificial-intelligence/rag",
-    "trees/agentive-perceptual-systems/artificial-intelligence/api",
-    "trees/agentive-perceptual-systems/artificial-intelligence/model",
-    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/backend",
-    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/containerization",
-    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/architecture/regenerative-software",
-    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/vibe-coding",
-    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/spec-driven",
-    "trees/human-society/economic-system/economic-life/social-labor/production/information-production/software-engineering/build",
-    "trees/engineered-artifacts/computing/software/programming-languages"
+    "strees/agent-dev",
+    "strees/rag",
+    "gtrees/agentive-perceptual-systems/artificial-intelligence/api",
+    "strees/model-engineering",
+    "strees/software-engineering/backend",
+    "strees/software-engineering/containerization",
+    "strees/software-engineering/architecture/regenerative-software",
+    "strees/software-engineering/vibe-coding",
+    "strees/software-engineering/spec-driven",
+    "strees/software-engineering/build",
+    "strees/software-engineering/programming-languages"
   ],
   "exclude": [
-    "trees/agentive-perceptual-systems/artificial-intelligence/model/pretrain",
-    "trees/agentive-perceptual-systems/artificial-intelligence/model/distributed"
+    "strees/model-engineering/pretrain",
+    "strees/model-engineering/distributed"
   ]
 }

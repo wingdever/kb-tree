@@ -1,5 +1,0 @@
-term,target
-蒸馏,trees/agentive-perceptual-systems/artificial-intelligence/model/distill
-SFT,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/sft
-合成数据,trees/agentive-perceptual-systems/artificial-intelligence/model/training-data/acquisition
-Agent 轨迹,trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/rl

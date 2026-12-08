@@ -1,0 +1,5 @@
+term,target
+SFT,strees/model-engineering/fine-tune/sft
+偏好对齐,strees/model-engineering/fine-tune/preference
+评测,strees/model-engineering/fine-tune/eval
+许可证,strees/model-engineering/fine-tune/governance

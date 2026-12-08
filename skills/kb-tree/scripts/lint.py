@@ -2,8 +2,8 @@
 """知识树一致性巡检：结构、front matter、跨节点引用、来源痕迹、数字出处、重复断言、questions.jsonl。
 
 用法：
-    python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent
-    python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent --strict   # 警告也算失败
+    python3 skills/kb-tree/scripts/lint.py strees/agent-dev
+    python3 skills/kb-tree/scripts/lint.py strees/agent-dev --strict   # 警告也算失败
 
 退出码：0 无错误；1 有错误（或 --strict 下有警告）。
 """
@@ -428,6 +428,124 @@ def check_lists(root):
     return files, total
 
 
+def check_children(root):
+    files = sorted(glob.glob(os.path.join(root, "**", "children.csv"), recursive=True))
+    parent_file = os.path.join(os.path.dirname(root), "children.csv")
+    if os.path.isfile(parent_file) and parent_file not in files:
+        files.append(parent_file)
+    total = 0
+    for fp in files:
+        try:
+            with open(fp, encoding="utf-8", newline="") as f:
+                reader = csv.reader(f)
+                header = next(reader, None)
+                if not header:
+                    err(fp, "空文件，缺表头 name,order")
+                    continue
+                header[0] = header[0].lstrip("\ufeff")
+                header = [x.strip() for x in header]
+                if header != ["name", "order"]:
+                    err(fp, "表头应为 name,order，实际为 " + ",".join(header))
+                    continue
+                seen = set()
+                for lineno, row in enumerate(reader, 2):
+                    if not row or all(not x.strip() for x in row):
+                        continue
+                    total += 1
+                    if len(row) != 2:
+                        err(fp, f"应为 2 列，实际 {len(row)} 列", lineno)
+                        continue
+                    name, raw = [x.strip() for x in row]
+                    if not KEBAB.match(name):
+                        err(fp, f"name 不是 kebab-case: {name}", lineno)
+                    try:
+                        float(raw)
+                    except ValueError:
+                        err(fp, f"order 不是数字: {raw}", lineno)
+                    if name in seen:
+                        err(fp, f"name 重复: {name}", lineno)
+                    else:
+                        seen.add(name)
+        except (OSError, csv.Error) as e:
+            err(fp, f"读次序 CSV 失败: {e}")
+    return len(files), total
+
+
+def check_tables(root):
+    repo_root = find_repo_root(root)
+    files = 0
+    total = 0
+    for fp in sorted(glob.glob(os.path.join(root, "**", "tables.csv"), recursive=True)):
+        files += 1
+        try:
+            with open(fp, encoding="utf-8", newline="") as f:
+                reader = csv.reader(f)
+                header = next(reader, None)
+                if not header:
+                    err(fp, "空文件，缺表头 name,path,note")
+                    continue
+                header[0] = header[0].lstrip("\ufeff")
+                header = [x.strip() for x in header]
+                if header != ["name", "path", "note"]:
+                    err(fp, "表头应为 name,path,note，实际为 " + ",".join(header))
+                    continue
+                for lineno, row in enumerate(reader, 2):
+                    if not row or all(not x.strip() for x in row):
+                        continue
+                    total += 1
+                    if len(row) != 3:
+                        err(fp, f"应为 3 列，实际 {len(row)} 列", lineno)
+                        continue
+                    name, path, note = [x.strip() for x in row]
+                    if not name:
+                        err(fp, "name 不能为空", lineno)
+                    if not path.startswith("tables/"):
+                        err(fp, f"path 应以 tables/ 开头: {path}", lineno)
+                        continue
+                    td = os.path.normpath(os.path.join(repo_root, path))
+                    if not os.path.isdir(td):
+                        err(fp, f"表的目录不存在: {path}", lineno)
+        except (OSError, csv.Error) as e:
+            err(fp, f"读表声明 CSV 失败: {e}")
+    return files, total
+
+
+def check_seeds(root):
+    repo_root = find_repo_root(root)
+    files = 0
+    total = 0
+    for fp in sorted(glob.glob(os.path.join(root, "**", "seeds.csv"), recursive=True)):
+        files += 1
+        try:
+            with open(fp, encoding="utf-8", newline="") as f:
+                reader = csv.reader(f)
+                header = next(reader, None)
+                if not header:
+                    err(fp, "空文件，缺表头 name,path,note")
+                    continue
+                header[0] = header[0].lstrip("\ufeff")
+                header = [x.strip() for x in header]
+                if header != ["name", "path", "note"]:
+                    err(fp, "表头应为 name,path,note，实际为 " + ",".join(header))
+                    continue
+                for lineno, row in enumerate(reader, 2):
+                    if not row or all(not x.strip() for x in row):
+                        continue
+                    total += 1
+                    if len(row) != 3:
+                        err(fp, f"应为 3 列，实际 {len(row)} 列", lineno)
+                        continue
+                    name, path, note = [x.strip() for x in row]
+                    if not name:
+                        err(fp, "name 不能为空", lineno)
+                    td = os.path.normpath(os.path.join(repo_root, path))
+                    if not os.path.isdir(td):
+                        err(fp, f"移出后的目录不存在: {path}", lineno)
+        except (OSError, csv.Error) as e:
+            err(fp, f"读种子声明 CSV 失败: {e}")
+    return files, total
+
+
 def check_objects(mds):
     for md in mds:
         d = os.path.dirname(md)
@@ -535,10 +653,13 @@ def main():
     check_objects(mds)
     nlink_files, nlinks = check_links(root, mds)
     nlist_files, nlists = check_lists(root)
+    nchild_files, nchildren = check_children(root)
+    ntable_files, ntables = check_tables(root)
+    nseed_files, nseeds = check_seeds(root)
     missing_q = check_questions_coverage(mds, args.coverage)
     nfiles, nq = check_questions(root)
 
-    print(f"节点 md={len(mds)}  questions 文件={nfiles} 条目={nq}  links 文件={nlink_files} 条目={nlinks}  list 文件={nlist_files} 条目={nlists}  覆盖 {len(mds)-missing_q}/{len(mds)}")
+    print(f"节点 md={len(mds)}  questions 文件={nfiles} 条目={nq}  links 文件={nlink_files} 条目={nlinks}  list 文件={nlist_files} 条目={nlists}  children 文件={nchild_files} 条目={nchildren}  tables 文件={ntable_files} 条目={ntables}  seeds 文件={nseed_files} 条目={nseeds}  覆盖 {len(mds)-missing_q}/{len(mds)}")
     print(f"错误 {len(errors)}  警告 {len(warns)}")
     for p, ln, msg in errors:
         print(f"  E {os.path.relpath(p, root) if os.path.isabs(p) else p}:{ln or ''} {msg}")

@@ -1,0 +1,5 @@
+term,target
+OpenAI Codex,tables/software-products/codex
+Agentic RAG,strees/rag/agentic-rag
+上下文工程,strees/agent-dev/fundamentals/context
+教程,strees/agent-dev/advanced/learning/tutorials

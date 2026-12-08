@@ -1,9 +1,0 @@
-term,target
-负载与算力形态,trees/engineered-artifacts/computing/systems/aidc/workload
-供电与配电,trees/engineered-artifacts/computing/systems/aidc/power
-制冷与液冷,trees/engineered-artifacts/computing/systems/aidc/cooling
-网络与集群互联,trees/engineered-artifacts/computing/systems/aidc/network
-规划、选址与建设,trees/engineered-artifacts/computing/systems/aidc/planning
-运维、监控与可靠性,trees/engineered-artifacts/computing/systems/aidc/ops
-能效、水耗与合规,trees/engineered-artifacts/computing/systems/aidc/green
-投资、成本与利用率,trees/engineered-artifacts/computing/systems/aidc/economics

@@ -1,0 +1,5 @@
+term,target
+BM25,strees/rag/retrieval/fusion
+Cross-Encoder,strees/rag/retrieval/rerank
+向量库,strees/rag/vdb
+语义切块,strees/rag/chunking/semantic

@@ -1,0 +1,10 @@
+term,target
+市场,tables/agent-jobs/market
+岗位地图,tables/agent-jobs/role-map
+能力栈,tables/agent-jobs/skills
+证据,tables/agent-jobs/proof
+渠道,tables/agent-jobs/channels
+面试,tables/agent-jobs/interview
+选岗,tables/agent-jobs/decision
+计划,tables/agent-jobs/plan
+实习,tables/agent-jobs/internship-eligibility

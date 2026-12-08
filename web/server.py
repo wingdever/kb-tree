@@ -7,6 +7,7 @@ The server binds 127.0.0.1 by default and never writes to the knowledge base.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import mimetypes
 import os
@@ -78,7 +79,7 @@ def normalize_path(raw: str, nodes: dict[str, dict] | None = None) -> str:
     if text.endswith(".md"):
         text = text.rsplit("/", 1)[0] if "/" in text else ""
     nodes = nodes or load_nodes()
-    for candidate in (text, f"trees/{text}"):
+    for candidate in (text, f"gtrees/{text}", f"strees/{text}", f"tables/{text}", f"specs/{text}"):
         if candidate in nodes:
             return candidate
     raise ValueError(f"未知节点: {raw}")
@@ -126,12 +127,21 @@ def build_tree(nodes: dict[str, dict]) -> dict:
                 part, {"name": part, "path": prefix, "children": {}, "node": None}
             )
             if i == len(parts) - 1:
-                current["node"] = {"path": path, "title": node.get("title", ""), "tree": node.get("tree", "")}
+                current["node"] = {
+                    "path": path, "title": node.get("title", ""), "tree": node.get("tree", ""),
+                    "order": node.get("order", ki.DEFAULT_ORDER),
+                }
     return _tree_list(root)
 
 
 def _tree_list(node: dict) -> dict:
-    children = [_tree_list(child) for _, child in sorted(node["children"].items())]
+    children = [
+        _tree_list(child)
+        for _, child in sorted(
+            node["children"].items(),
+            key=lambda item: ((item[1]["node"] or {}).get("order", ki.DEFAULT_ORDER), item[0]),
+        )
+    ]
     return {
         "name": node["name"],
         "path": node["path"],
@@ -235,6 +245,7 @@ def _node_summary(nodes: dict[str, dict], path: str) -> dict:
         "title": node.get("title", ""),
         "description": node.get("description_zh") or node.get("description", ""),
         "tree": node.get("tree", ""),
+        "order": node.get("order", ki.DEFAULT_ORDER),
         "scenarios": node.get("scenarios", []),
     }
 
@@ -246,8 +257,41 @@ def _child_map(nodes: dict[str, dict]) -> dict[str, list[str]]:
         if parent in nodes:
             children.setdefault(parent, []).append(path)
     for items in children.values():
-        items.sort()
+        items.sort(key=lambda p: (nodes[p].get("order", ki.DEFAULT_ORDER), p))
     return children
+
+
+def declared_children(path: str, nodes: dict[str, dict]) -> list[dict]:
+    csv_path = REPO / path / "children.csv"
+    if not csv_path.exists():
+        return []
+    items = []
+    try:
+        with csv_path.open(encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames is None or set(reader.fieldnames) != {"name", "order"}:
+                return []
+            for row in reader:
+                name = (row.get("name") or "").strip()
+                if not name:
+                    continue
+                try:
+                    order = float((row.get("order") or "").strip())
+                except ValueError:
+                    continue
+                child_path = f"{path}/{name}"
+                built = child_path in nodes
+                items.append({
+                    "name": name,
+                    "path": child_path,
+                    "order": int(order) if order.is_integer() else order,
+                    "built": built,
+                    "title": nodes[child_path].get("title", "") if built else "",
+                })
+    except (OSError, csv.Error):
+        return []
+    items.sort(key=lambda item: (item["order"], item["path"]))
+    return items
 
 
 def hierarchy(path: str = "", expand: str = "") -> dict:
@@ -255,24 +299,44 @@ def hierarchy(path: str = "", expand: str = "") -> dict:
     children = _child_map(nodes)
     manifest_path = INDEX_DIR / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    roots = [p for p in manifest.get("trees", []) if p in nodes]
+    roots = sorted(
+        (p for p in manifest.get("trees", []) if p in nodes),
+        key=lambda p: (nodes[p].get("order", ki.DEFAULT_ORDER), p),
+    )
     if not path or path.strip() == "trees":
-        root_items = []
-        for tree_path in roots:
-            item = _node_summary(nodes, tree_path)
-            item["children"] = [_node_summary(nodes, p) for p in children.get(tree_path, [])]
-            root_items.append(item)
-        return {"mode": "roots", "roots": root_items}
+        def make_items(paths):
+            items = []
+            for p in paths:
+                item = _node_summary(nodes, p)
+                item["children"] = [_node_summary(nodes, c) for c in children.get(p, [])]
+                items.append(item)
+            return items
+
+        return {
+            "mode": "roots",
+            "roots": make_items([p for p in roots if p.startswith("gtrees/")]),
+            "strees": make_items([p for p in roots if p.startswith("strees/")]),
+            "tables": make_items([p for p in roots if p.startswith("tables/")]),
+            "specs": make_items([p for p in roots if p.startswith("specs/")]),
+        }
 
     focus = normalize_path(path, nodes)
     parent = "/".join(focus.split("/")[:-1])
     parent = parent if parent in nodes else None
     siblings = [p for p in children.get(parent, []) if p != focus] if parent else [p for p in roots if p != focus]
     uncles: list[str] = []
+    grandparent = None
+    great_uncles: list[str] = []
     if parent:
         grand = "/".join(parent.split("/")[:-1])
         if grand in nodes:
             uncles = [p for p in children[grand] if p != parent]
+            grandparent = grand
+            above = "/".join(grand.split("/")[:-1])
+            great_uncles = (
+                [p for p in children[above] if p != grand]
+                if above in nodes else [p for p in roots if p != grand]
+            )
         else:
             uncles = [p for p in roots if p != parent]
     child_paths = children.get(focus, [])
@@ -285,7 +349,10 @@ def hierarchy(path: str = "", expand: str = "") -> dict:
         "parent": _node_summary(nodes, parent) if parent else None,
         "siblings": [_node_summary(nodes, p) for p in siblings],
         "uncles": [_node_summary(nodes, p) for p in uncles],
+        "grandparent": _node_summary(nodes, grandparent) if grandparent else None,
+        "great_uncles": [_node_summary(nodes, p) for p in great_uncles],
         "children": [_node_summary(nodes, p) for p in child_paths],
+        "declared_children": declared_children(focus, nodes),
         "expanded": expanded,
         "grandchildren": [_node_summary(nodes, p) for p in children.get(expanded, [])] if expanded else [],
     }

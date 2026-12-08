@@ -1,0 +1,4 @@
+term,target
+材料分类,gtrees/physical-world/materials/classification
+力学性能,gtrees/physical-world/materials/mechanical
+导电与导热,gtrees/physical-world/materials/conductivity

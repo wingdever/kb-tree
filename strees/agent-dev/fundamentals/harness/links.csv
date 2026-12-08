@@ -1,0 +1,10 @@
+term,target
+{工具|tool},strees/agent-dev/interop/tool
+上下文,strees/agent-dev/fundamentals/context
+{评测|评估},strees/agent-dev/engineering/eval
+成本,strees/agent-dev/engineering/cost
+{模型路由|路由},strees/agent-dev/engineering/model-routing
+{记忆|长期记忆},strees/agent-dev/architecture/memory
+沙箱,strees/agent-dev/engineering/sandbox
+{权限|授权},strees/agent-dev/engineering/authz
+{幂等|idempotent},strees/agent-dev/interop/tool/reliability

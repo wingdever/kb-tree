@@ -23,14 +23,31 @@ from typing import Iterable
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_TREES = (
-    "trees/formal-structure",
-    "trees/physical-world",
-    "trees/biological-world",
-    "trees/agentive-perceptual-systems",
-    "trees/human-society",
-    "trees/engineered-artifacts",
-    "trees/humanities-artifacts",
+    "gtrees/formal-structure",
+    "gtrees/physical-world",
+    "gtrees/biological-world",
+    "gtrees/agentive-perceptual-systems",
+    "gtrees/human-society",
+    "gtrees/engineered-artifacts",
+    "gtrees/humanities-artifacts",
+    "tables/vendor-entity",
+    "tables/coding-agents",
+    "tables/learn-claude-code",
+    "tables/free-credit",
+    "strees/software-engineering",
+    "strees/agent-dev",
+    "strees/rag",
+    "tables/llm-hardware",
+    "tables/agent-jobs",
+    "tables/software-products",
+    "specs/deepseek-api",
+    "tables/platforms",
+    "strees/computer",
+    "strees/model-engineering",
+    "strees/web-crawler",
+    "tables/zero-to-one",
 )
+DEFAULT_ORDER = 10
 DEFAULT_INDEX = REPO / "index"
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 DEFAULT_ALIASES = REPO / "tools/kb-index/aliases.csv"
@@ -181,6 +198,79 @@ def read_object(node_dir: Path) -> dict | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return None
+
+
+def read_child_orders(node_dir: Path) -> dict[str, int | float]:
+    """Read a parent directory's children.csv: child name -> declared order."""
+    path = node_dir / "children.csv"
+    if not path.exists():
+        return {}
+    orders: dict[str, int | float] = {}
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames is None or set(reader.fieldnames) != {"name", "order"}:
+                return orders
+            for row in reader:
+                name = (row.get("name") or "").strip()
+                try:
+                    value = float((row.get("order") or "").strip())
+                except ValueError:
+                    continue
+                if not name:
+                    continue
+                orders[name] = int(value) if value.is_integer() else value
+    except (OSError, csv.Error):
+        return {}
+    return orders
+
+
+def read_tables(node_dir: Path) -> list[dict]:
+    path = node_dir / "tables.csv"
+    if not path.exists():
+        return []
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames is None or set(reader.fieldnames) != {"name", "path", "note"}:
+                return []
+            items = []
+            for row in reader:
+                name = (row.get("name") or "").strip()
+                table_path = (row.get("path") or "").strip()
+                if name and table_path:
+                    items.append({
+                        "name": name,
+                        "path": table_path,
+                        "note": (row.get("note") or "").strip(),
+                    })
+            return items
+    except (OSError, csv.Error):
+        return []
+
+
+def read_seeds(node_dir: Path) -> list[dict]:
+    path = node_dir / "seeds.csv"
+    if not path.exists():
+        return []
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames is None or set(reader.fieldnames) != {"name", "path", "note"}:
+                return []
+            items = []
+            for row in reader:
+                name = (row.get("name") or "").strip()
+                seed_path = (row.get("path") or "").strip()
+                if name and seed_path:
+                    items.append({
+                        "name": name,
+                        "path": seed_path,
+                        "note": (row.get("note") or "").strip(),
+                    })
+            return items
+    except (OSError, csv.Error):
+        return []
 
 
 def read_lists(node_dir: Path) -> list[dict]:
@@ -471,7 +561,7 @@ def node_files(node_dir: Path) -> list[Path]:
     md = node_md(node_dir)
     if md:
         files.append(md)
-    for name in ("questions.jsonl", "links.csv", "object.json"):
+    for name in ("questions.jsonl", "links.csv", "object.json", "children.csv", "tables.csv", "seeds.csv"):
         p = node_dir / name
         if p.exists():
             files.append(p)
@@ -482,6 +572,7 @@ def node_files(node_dir: Path) -> list[Path]:
 def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list[dict]:
     review = read_review_queue(review_path)
     nodes = []
+    orders_cache: dict[Path, dict[str, int | float]] = {}
     for tree in tree_roots:
         root = repo / tree
         if not root.exists():
@@ -496,6 +587,12 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
             questions = read_questions(node_dir)
             links = read_links(node_dir)
             obj = read_object(node_dir)
+            parent = node_dir.parent
+            if parent not in orders_cache:
+                orders_cache[parent] = read_child_orders(parent)
+            order = orders_cache[parent].get(node_dir.name, DEFAULT_ORDER)
+            tables = read_tables(node_dir)
+            seeds = read_seeds(node_dir)
             lists = read_lists(node_dir)
             sections = parse_sections(body, start_line=body_start_line(text, body))
             sources = extract_sources(body, node_dir)
@@ -524,6 +621,9 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
                 "sources": sources,
                 "lists": lists,
                 "object": obj,
+                "order": order,
+                "tables": tables,
+                "seeds": seeds,
                 "volatility": volatility,
                 "review_after": review.get(path),
                 "body": body.strip(),
@@ -547,7 +647,12 @@ def source_hash(
         for node_dir in sorted(p for p in root.rglob("*") if p.is_dir()):
             files.extend(node_files(node_dir))
     scenario_files = sorted(Path(scenarios_path).glob("*.json")) if Path(scenarios_path).exists() else []
-    extras = [review_path, aliases_path, *scenario_files]
+    child_files = set()
+    for tree in tree_roots:
+        root = repo / tree
+        child_files.add(root / "children.csv")
+        child_files.add(root.parent / "children.csv")
+    extras = [review_path, aliases_path, *scenario_files, *sorted(child_files)]
     for path in files + [p for p in extras if p.exists()]:
         rel = path.relative_to(repo).as_posix() if path.is_relative_to(repo) else path.as_posix()
         h.update(rel.encode("utf-8"))

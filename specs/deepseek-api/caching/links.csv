@@ -1,0 +1,3 @@
+term,target
+Anthropic 兼容,specs/deepseek-api/anthropic
+上下文缓存,specs/deepseek-api/kv-cache

@@ -16,7 +16,8 @@
   <div class="shell-main">
     <nav class="activity-bar" aria-label="视图导航">
       <div class="activity-group">
-        <button class="activity-btn active" data-view="graph" title="图谱" aria-label="图谱"><span class="nav-icon">◈</span><span class="nav-label">图谱</span></button>
+        <button class="activity-btn active" data-view="overview" title="概览" aria-label="概览"><span class="nav-icon">▤</span><span class="nav-label">概览</span></button>
+        <button class="activity-btn" data-view="graph" title="图谱" aria-label="图谱"><span class="nav-icon">◈</span><span class="nav-label">图谱</span></button>
         <button class="activity-btn" data-view="tree" title="目录树" aria-label="目录树"><span class="nav-icon">☰</span><span class="nav-label">目录</span></button>
         <button class="activity-btn" data-view="list" title="列表" aria-label="列表"><span class="nav-icon">☷</span><span class="nav-label">列表</span></button>
         <button class="activity-btn" data-view="orphans" title="孤儿节点" aria-label="孤儿节点"><span class="nav-icon">◎</span><span class="nav-label">孤儿</span></button>
@@ -31,6 +32,12 @@
     <main class="main" id="viewport">
       <div class="main-header">
         <button class="collapse-btn" id="leftCollapse" title="折叠或展开左侧栏" aria-label="折叠或展开左侧栏" aria-expanded="true">«</button>
+        <div id="group-bar" class="group-bar" role="group" aria-label="树表分组" hidden>
+          <button class="group-filter active" data-group="gtrees" type="button">通用</button>
+          <button class="group-filter" data-group="strees" type="button">专用</button>
+          <button class="group-filter" data-group="tables" type="button">表</button>
+          <button class="group-filter" data-group="specs" type="button">文档</button>
+        </div>
         <div id="crumb" class="crumb">选择一个节点</div>
         <div id="graph-head" class="graph-head" hidden>
           <button id="graph-home" type="button" aria-label="回到人工智能入口">回到入口</button>
@@ -49,6 +56,9 @@
       <section id="graph" class="graph" hidden>
         <div class="graph-hint">滚轮缩放 · 拖拽平移 · 悬浮看摘要 · 单击换焦点 · 双击进正文</div>
         <div id="graph-canvas" class="graph-canvas" role="tree" tabindex="0" aria-label="知识树图谱"></div>
+      </section>
+      <section id="overview" class="overview" hidden>
+        <div id="overview-canvas" class="overview-canvas" aria-label="知识树概览"></div>
       </section>
     </main>
 

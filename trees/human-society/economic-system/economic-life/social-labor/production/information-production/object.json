@@ -1,8 +1,0 @@
-{
-  "realm": "symbolic",
-  "kind": "event",
-  "generality": "type",
-  "canonical": "Information Production",
-  "volatility": "medium",
-  "verify": "SWEBOK、UNESCO、ICMJE、OECD Frascati Manual 与 NASA SE Handbook"
-}

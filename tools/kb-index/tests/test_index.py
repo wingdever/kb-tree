@@ -162,6 +162,66 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(nodes["trees/demo/demo"]["scenarios"], ["ext"])
             self.assertEqual(nodes["trees/demo/agent"]["scenarios"], ["base", "ext"])
 
+    def test_seeds_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "trees/demo").mkdir(parents=True)
+            write_node(repo, "trees/demo/parent", "Parent", "# Parent\n\n## 定义\n\n父节点。")
+            write_node(repo / "trees", "seed", "Seed", "# Seed\n\n## 定义\n\n移出的节点。")
+            parent = repo / "trees/demo/parent"
+            (parent / "seeds.csv").write_text(
+                "name,path,note\nSeed,trees/seed,移出为根\n", encoding="utf-8"
+            )
+            index = repo / "index"
+            ki.build_index(
+                repo, ["trees/demo", "trees/seed"], index,
+                repo / "review.json", repo / "aliases.csv",
+            )
+            self.assertEqual(
+                ki.load_nodes(index)["trees/demo/parent"]["seeds"],
+                [{"name": "Seed", "path": "trees/seed", "note": "移出为根"}],
+            )
+
+    def test_tables_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "trees/demo").mkdir(parents=True)
+            write_node(repo, "trees/demo/subject", "Subject", "# Subject\n\n## 定义\n\n主体。")
+            write_node(repo / "tables", "demo-table", "Demo Table", "# Demo Table\n\n## 定义\n\n表。")
+            subject = repo / "trees/demo/subject"
+            (subject / "tables.csv").write_text(
+                "name,path,note\nDemo Table,tables/demo-table,说明\n", encoding="utf-8"
+            )
+            index = repo / "index"
+            ki.build_index(
+                repo, ["trees/demo", "tables/demo-table"], index,
+                repo / "review.json", repo / "aliases.csv",
+            )
+            self.assertEqual(
+                ki.load_nodes(index)["trees/demo/subject"]["tables"],
+                [{"name": "Demo Table", "path": "tables/demo-table", "note": "说明"}],
+            )
+
+    def test_child_order_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "trees/demo").mkdir(parents=True)
+            (repo / "trees/demo/children.csv").write_text(
+                "name,order\nearly,5\nlate,20\nplanned,1\nlater\n", encoding="utf-8"
+            )
+            write_node(repo, "trees/demo/early", "Early", "# Early\n\n## 用途\n\n早。")
+            write_node(repo, "trees/demo/late", "Late", "# Late\n\n## 用途\n\n晚。")
+            write_node(repo, "trees/demo/plain", "Plain", "# Plain\n\n## 用途\n\n默认。")
+            index = repo / "index"
+            ki.build_index(
+                repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv"
+            )
+            nodes = ki.load_nodes(index)
+            self.assertEqual(nodes["trees/demo/early"]["order"], 5)
+            self.assertEqual(nodes["trees/demo/late"]["order"], 20)
+            self.assertEqual(nodes["trees/demo/plain"]["order"], ki.DEFAULT_ORDER)
+            self.assertFalse(any(n["path"] == "trees/demo/planned" for n in nodes.values()))
+
     def test_scenario_subset_rejects_node_outside_parent(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

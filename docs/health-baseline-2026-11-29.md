@@ -45,13 +45,13 @@
 
 核心孤立节点：
 
-- `trees/agentive-perceptual-systems/artificial-intelligence/agent/operations/cloud`
+- `strees/agent-dev/operations/cloud`
 
 ## 明确问题
 
 1. **重复标题 1 组**：`OpenAI Codex` 同时存在于：
-   - `trees/agentive-perceptual-systems/artificial-intelligence/free-credit/coding-agents/codex`
-   - `trees/engineered-artifacts/computing/software-ecosystem/agent/codex`
+   - `gtrees/agentive-perceptual-systems/artificial-intelligence/free-credit/coding-agents/codex`
+   - `gtrees/engineered-artifacts/computing/software-ecosystem/agent/codex`
 2. **核心 aliases 覆盖率 21.1%**，远低于 70% 目标；同义词、英文名、缩写不足。
 3. **核心 `object.json` 覆盖率 39.5%**，低于 80% 目标；三界两轴处于半覆盖。
 4. **零入边/双向皆零偏高**：主树 266 个零入边、109 个双向皆零。节点自足允许，但核心节点不应只靠目录发现。

@@ -1,0 +1,7 @@
+term,target
+平台,tables/platforms
+浏览器会话,strees/web-crawler/social-survey/browser-session
+批量,strees/web-crawler/social-survey/batch
+质量,strees/web-crawler/social-survey/quality
+分析,strees/web-crawler/social-survey/analysis
+爬虫,strees/web-crawler

@@ -14,26 +14,26 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_TREES = [
-    "trees/formal-structure",
-    "trees/physical-world",
-    "trees/biological-world",
-    "trees/agentive-perceptual-systems",
-    "trees/human-society",
-    "trees/engineered-artifacts",
-    "trees/humanities-artifacts",
+    "gtrees/formal-structure",
+    "gtrees/physical-world",
+    "gtrees/biological-world",
+    "gtrees/agentive-perceptual-systems",
+    "gtrees/human-society",
+    "gtrees/engineered-artifacts",
+    "gtrees/humanities-artifacts",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/context",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/tool",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/memory",
-    "trees/agentive-perceptual-systems/artificial-intelligence/rag",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/eval",
-    "trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/harness",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/operations/cloud",
-    "trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/sandbox",
+    "strees/agent-dev",
+    "strees/agent-dev/fundamentals/context",
+    "strees/agent-dev/interop/tool",
+    "strees/agent-dev/architecture/memory",
+    "strees/rag",
+    "strees/agent-dev/engineering/eval",
+    "strees/model-engineering/fine-tune",
+    "strees/agent-dev/fundamentals/harness",
+    "strees/agent-dev/operations/cloud",
+    "strees/agent-dev/engineering/sandbox",
 ]
 VOLATILE_RE = re.compile(r"免费额度|价格|定价|套餐|额度|限流|模型名|API", re.IGNORECASE)
 NAME_RE = re.compile(r'^名称:\s*"(.*?)"', re.MULTILINE)

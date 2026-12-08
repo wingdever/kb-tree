@@ -1,0 +1,5 @@
+term,target
+转录,strees/web-crawler/social-survey/pipeline/transcription
+入库,tables/software-products/ragflow
+解析,strees/rag/ingestion/parse
+去重,strees/rag/ingestion/dedupe

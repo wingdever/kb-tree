@@ -1,8 +1,0 @@
-{
-  "realm": "symbolic",
-  "kind": "event",
-  "generality": "type",
-  "canonical": "多服务器客户端",
-  "volatility": "medium",
-  "verify": "客户端配置、节点清单与连接日志"
-}

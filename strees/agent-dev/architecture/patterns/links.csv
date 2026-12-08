@@ -1,0 +1,5 @@
+term,target
+Anthropic 工作流模式,strees/agent-dev/architecture/patterns/anthropic
+状态机与 DAG,strees/agent-dev/architecture/patterns/stategraph
+自我修正族,strees/agent-dev/architecture/patterns/self-correct
+树搜索,strees/agent-dev/architecture/patterns/tree-search

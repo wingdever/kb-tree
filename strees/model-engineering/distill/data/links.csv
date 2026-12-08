@@ -1,0 +1,3 @@
+term,target
+蒸馏,strees/model-engineering/distill
+SFT,strees/model-engineering/fine-tune/sft

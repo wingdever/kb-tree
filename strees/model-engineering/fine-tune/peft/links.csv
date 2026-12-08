@@ -1,0 +1,8 @@
+term,target
+全参数微调,strees/model-engineering/fine-tune/full
+SFT,strees/model-engineering/fine-tune/sft
+微调数据,strees/model-engineering/fine-tune/data
+偏好对齐,strees/model-engineering/fine-tune/preference
+微调评估,strees/model-engineering/fine-tune/eval
+部署,strees/model-engineering/fine-tune/serving
+治理,strees/model-engineering/fine-tune/governance

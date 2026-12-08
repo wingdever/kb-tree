@@ -1,6 +1,0 @@
-term,target
-知识库,trees/agentive-perceptual-systems/artificial-intelligence/rag/knowledge-base
-向量数据库,trees/agentive-perceptual-systems/artificial-intelligence/rag/vdb
-BM25,trees/agentive-perceptual-systems/artificial-intelligence/rag/retrieval/recall
-RRF,trees/agentive-perceptual-systems/artificial-intelligence/rag/retrieval/fusion
-重排,trees/agentive-perceptual-systems/artificial-intelligence/rag/retrieval/rerank

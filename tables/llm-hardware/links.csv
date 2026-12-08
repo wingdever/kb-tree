@@ -1,0 +1,15 @@
+term,target
+NVIDIA 数据中心 GPU,tables/llm-hardware/nvidia
+AMD Instinct,tables/llm-hardware/amd
+Intel Gaudi 与 Xeon,tables/llm-hardware/intel
+Google TPU,tables/llm-hardware/google-tpu
+AWS Trainium/Inferentia,tables/llm-hardware/aws-trainium
+华为昇腾,tables/llm-hardware/huawei
+国产 GPU/NPU,tables/llm-hardware/china-accelerators
+推理 ASIC/LPU,tables/llm-hardware/inference-asic
+CPU,tables/llm-hardware/cpu
+Apple Silicon,tables/llm-hardware/apple
+消费级 GPU,tables/llm-hardware/consumer-gpu
+端侧 SoC/迷你机,tables/llm-hardware/edge-soc
+手机 NPU,tables/llm-hardware/mobile-npu
+FPGA/自适应 SoC,tables/llm-hardware/fpga

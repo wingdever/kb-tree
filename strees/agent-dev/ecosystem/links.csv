@@ -1,0 +1,8 @@
+term,target
+MCP,strees/agent-dev/interop/mcp
+A2A,strees/agent-dev/interop/protocols/a2a
+ACP,strees/agent-dev/interop/protocols/acp
+CodeBuddy,tables/software-products/codebuddy
+模型,strees/model-engineering
+沙箱,strees/agent-dev/engineering/sandbox
+权限,strees/agent-dev/engineering/safety

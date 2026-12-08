@@ -13,13 +13,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_ROOTS = [
-    "trees/formal-structure",
-    "trees/physical-world",
-    "trees/biological-world",
-    "trees/agentive-perceptual-systems",
-    "trees/human-society",
-    "trees/engineered-artifacts",
-    "trees/humanities-artifacts",
+    "gtrees/formal-structure",
+    "gtrees/physical-world",
+    "gtrees/biological-world",
+    "gtrees/agentive-perceptual-systems",
+    "gtrees/human-society",
+    "gtrees/engineered-artifacts",
+    "gtrees/humanities-artifacts",
 ]
 EXCEPTIONS = REPO / "skills/kb-tree/references/child-fanout-exceptions.json"
 

@@ -1,0 +1,6 @@
+term,target
+训练数据,strees/model-engineering/training-data
+微调数据,strees/model-engineering/fine-tune/data
+预训练,strees/model-engineering/pretrain
+SFT,strees/model-engineering/fine-tune/sft
+偏好对齐,strees/model-engineering/fine-tune/preference

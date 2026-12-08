@@ -1,0 +1,5 @@
+term,target
+检索,strees/rag/retrieval
+切片,strees/rag/chunking
+元数据,strees/web-crawler/social-survey/quality
+批量,strees/web-crawler/social-survey/batch

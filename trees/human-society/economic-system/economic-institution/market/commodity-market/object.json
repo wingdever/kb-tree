@@ -1,8 +1,0 @@
-{
-  "realm": "symbolic",
-  "kind": "relation",
-  "generality": "type",
-  "canonical": "Commodity Market",
-  "volatility": "medium",
-  "verify": "OECD 产品市场监管资料与 OpenStax 经济学教材"
-}

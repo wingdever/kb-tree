@@ -21,7 +21,7 @@ python3 tools/kb-health/child_fanout.py --strict     # 超限或例外失效时�
 python3 tools/kb-health/kb_health.py
 
 # 只看指定层
-python3 tools/kb-health/kb_health.py --tree trees/agentive-perceptual-systems --tree trees/human-society
+python3 tools/kb-health/kb_health.py --tree gtrees/agentive-perceptual-systems --tree gtrees/human-society
 
 # 机器可读
 python3 tools/kb-health/kb_health.py --json

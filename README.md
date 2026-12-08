@@ -1,10 +1,12 @@
 # kb-tree
 
-离线 Markdown 知识树仓库。仓库可容纳多棵树，每棵树独立放在 `trees/<树名>/`。本文件说明仓库结构与知识树的组织与维护规则；知识内容由各树内的文档承载。本项目是 agent 生态的知识库成员，通过 `tools/kb-mcp` 与 agent 对接，生态定位见 agent 仓库的 `docs/path/ecosystem.md`。
+离线 Markdown 知识树仓库。仓库可容纳多棵树，通用树放在 `gtrees/<树名>/`，专用树放在 `strees/<树名>/`。本文件说明仓库结构与知识树的组织与维护规则；知识内容由各树内的文档承载。本项目是 agent 生态的知识库成员，通过 `tools/kb-mcp` 与 agent 对接，生态定位见 agent 仓库的 `docs/path/ecosystem.md`。
 
 ## 结构
 
-- `trees/<树名>/` — 一棵知识树，树内只放知识文档，不放规则文档；每棵树自足，互不依赖。
+- `gtrees/<树名>/` — 一棵通用知识树，根知识点是形式结构、物理世界、生物世界、能动与感知的系统、人类社会、工程制品、人文与符号这七层。
+- `strees/<树名>/` — 一棵专用知识树，承载跨领域的专门主题。
+- 两类树内都只放知识文档，不放规则文档；每棵树自足，互不依赖。
 - `scenarios/` — 跨树的横向场景配置；用 include/exclude 子树圈定节点，不属于知识树本身，不写节点 front matter。
 - `skills/` — 可直接加载的 agent 技能，属工具目录。
 - `tools/` — 本仓库自带的可执行工具（如 `tools/zhihu-search/` 的知乎检索、`tools/links-graph/` 的词项图统计、`tools/new-node/` 的节点脚手架、`tools/ref-check/` 的引用时效检查、`tools/import-audit/` 的私有仓库迁移初筛、`tools/generate-raw/` 的公开 raw 重建、`tools/kb-index/` 的检索索引、`tools/kb-health/` 的健康度与子节点扇出、`tools/kb-mcp/` 的只读 MCP），连同使用说明一起纳入版本管理；凭证放仓库外。
@@ -32,13 +34,17 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 ## 组织规则
 
 - **每个节点 = 一个目录 + 目录内同名 md**。根节点也有同名 md。
+- **表 `tables/`**：与 `gtrees/`、`strees/` 并列的顶层容器，每个子目录是一种范式下的对象集合，沿用节点结构与四字段 front matter，并进入索引与网页。
 - **知识文档 vs 规则文档**：同名 md 讲知识点本身是什么；本文件只讲组织与维护规则。二者分工不同，不要混淆。
 - **命名**：所有目录与文件名一律小写英文短名 / kebab-case，中文全称放 front matter 的 `名称` 字段，不进路径。
 - **front matter**：每个 md 顶部四字段 `description` / `描述` / `name` / `名称`，值用双引号。
 - **对象坐标**：新节点默认写 `object.json`；父节点与纯清单节点可豁免。`volatility` 决定复查频率，`verify` 写核实渠道。
+- **同级次序**：父目录可放 `children.csv`（表头 `name,order`）声明直接子目录的排序序号，文件可选；未登记的子节点按默认 10，排序键为 `(order, 路径)`，同号按路径字母序。表中可先写尚未建立的子目录作序号占位。
+- **关联表**：知识点可放 `tables.csv`（表头 `name,path,note`）声明它关联的表；表关联不写进正文，也不写进 `links.csv`。
+- **移出记录**：知识点可放 `seeds.csv`（表头 `name,path,note`）记录从这里移出、后来成为根知识点的子知识点。
 - **正文大表**：正文 Markdown 表格的数据行超过 30 行时，改为 `<节点名>.list.csv`；API 字段表、参数表、协议字段表仍留在正文。
 - **节点不互链也不互引**：每份文档自足陈述，不提及其他节点——不放相对链接，不写 `> 相关：…` 引用行，也不写「见某某节点」的文字点名。层级由目录结构表达。
-- **子节点**：子节点放在父节点目录下继续嵌套，层级不限；父文档不列子节点链接表。
+- **子节点**：子节点放在父节点目录下继续嵌套，层级尽量不超过 4 层（根知识点算第 1 层）；更深的内容改为父节点正文小节，或升为根知识点、迁入 `tables/`、`specs/`；父文档不列子节点链接表。
 - **词项链接**：每个节点目录的 `links.csv` 记录“本页正文出现的词 → 另一个节点对象”，只作对象级索引，不写进正文；它不改变文档自足与不互引规则。
 - **条目清单**：清单型节点可在目录内放 `<节点名>.list.csv`，表头 `name,group,source,url,note`，需要预估体积时用 `name,group,source,url,note,size`；一行一个条目，正文只保留分类与判断，不再铺大表。
 - **工具目录例外**：`skills/` 目录存放可直接加载的 agent 技能，属工具文件而非知识节点，不适用四字段 front matter 与同名 md 规则，也不在知识文档里登记。
@@ -46,7 +52,7 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 ## 一致性巡检
 
 - `skills/kb-tree/scripts/lint.py` 检查结构、front matter、跨节点引用、操作痕迹、可疑数字、跨页重复断言、`questions.jsonl` 字段、`links.csv` 词项链接与 `references.csv` 来源索引。
-- 用法：`python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent`，`--strict` 时警告也判失败。
+- 用法：`python3 skills/kb-tree/scripts/lint.py strees/agent-dev`，`--strict` 时警告也判失败。
 - `tools/check.sh` 一次跑回归测试与七层巡检；`tools/ref-check/ref_check.py` 按 `skills/kb-tree/references/review-queue.json` 检查引用可达性与复查日期。
 - 错误（E）必须修；警告（W）逐条判断——论文引用的数字可以保留，自己估的数要么标成判断、要么删掉。
 - 数字警告逐条判断后，把核对结论写进 `skills/kb-tree/references/number-sources.json`（路径 + 页面上的原始数字 + 核对来源），巡检即不再报该数字；没把握核实的不要登记，改写成定性表述。
@@ -121,7 +127,7 @@ DeepSeek-V3 技术报告（arXiv:2412.19437）,https://arxiv.org/abs/2412.19437,
 
 ## 新增知识树
 
-在 `trees/` 下新建以树名命名的目录，按上述规则建立根节点同名 md、领域目录与知识点子树。
+在 `gtrees/` 或 `strees/` 下新建以树名命名的目录，按上述规则建立根节点同名 md、领域目录与知识点子树。
 
 ## License
 

@@ -1,0 +1,5 @@
+term,target
+调度,strees/web-crawler/discovery
+抓取,strees/web-crawler/fetch
+解析,strees/rag/ingestion/parse
+BeautifulSoup,tables/software-products/beautifulsoup

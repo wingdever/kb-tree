@@ -1,0 +1,9 @@
+term,target
+分词,strees/model-engineering/tokenizer
+预训练,strees/model-engineering/pretrain
+并行训练,strees/model-engineering/distributed
+微调,strees/model-engineering/fine-tune
+PEFT,strees/model-engineering/fine-tune/peft
+推理,strees/model-engineering/inference
+评估,strees/model-engineering/eval
+distill,strees/model-engineering/distill

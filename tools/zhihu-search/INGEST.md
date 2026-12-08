@@ -42,7 +42,7 @@ cd tools/zhihu-search
 3. **写作规范**：front matter 四字段、节点自足、不点名兄弟节点、数字有出处，详见 `skills/kb-tree/SKILL.md`。
 4. **来源回填**：把知乎原文链接写进该节点目录的 `references.csv`（`name,url,note`），保留 `utm_medium=openapi_platform` 溯源参数，不要手动清洗成裸链。
 5. **配问题**：在 `questions.jsonl` 增加 1–2 条，`section` 必须逐字命中该页的 H2/H3 标题。
-6. **跑巡检**：`python3 skills/kb-tree/scripts/lint.py trees/agentive-perceptual-systems/artificial-intelligence/agent`（或目标子树），必须 0 错 0 警。
+6. **跑巡检**：`python3 skills/kb-tree/scripts/lint.py strees/agent-dev`（或目标子树），必须 0 错 0 警。
 
 ## 五、标注可信度
 
@@ -59,4 +59,4 @@ cd tools/zhihu-search
 ./zhihu "Agent 上下文工程" --count 5
 ```
 
-拿到三条后，按上面的规则只保留两条可断言的（失败痕迹、上下文折叠），补进 `trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/context/context.md` 的「实践者经验」一节，来源回填三条知乎链接，配两条问题，跑 lint，提交。
+拿到三条后，按上面的规则只保留两条可断言的（失败痕迹、上下文折叠），补进 `strees/agent-dev/fundamentals/context/context.md` 的「实践者经验」一节，来源回填三条知乎链接，配两条问题，跑 lint，提交。

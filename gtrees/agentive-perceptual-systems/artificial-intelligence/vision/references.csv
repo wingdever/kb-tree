@@ -1,0 +1,8 @@
+name,url,note
+Stanford CS231n,https://cs231n.stanford.edu/,
+OpenCV 官方文档,https://docs.opencv.org/,
+PyTorch Vision,https://pytorch.org/vision/stable/,
+OpenCV 形态学,https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html,
+OpenCV `morphologyEx`,https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html,
+OpenCV Python 教程,https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html,
+OpenCV `Mat`,https://docs.opencv.org/4.x/d3/d63/classcv_1_1Mat.html,

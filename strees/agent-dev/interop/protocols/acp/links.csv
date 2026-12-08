@@ -1,0 +1,8 @@
+term,target
+协议,strees/agent-dev/interop/protocols
+Agent,strees/agent-dev
+CodeBuddy,tables/software-products/codebuddy
+SSE,strees/computer/networking
+权限,strees/agent-dev/engineering/safety
+沙箱,strees/agent-dev/engineering/sandbox
+断线重连,strees/agent-dev/architecture/durability

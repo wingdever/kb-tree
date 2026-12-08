@@ -4,7 +4,7 @@
 
 - 仓库：https://gitee.com/wingdever/kb-tree（公开）
 - 顶层七层：`formal-structure`、`physical-world`、`biological-world`、`agentive-perceptual-systems`、`human-society`、`engineered-artifacts`、`humanities-artifacts`
-- 主要维护子树：`trees/agentive-perceptual-systems/artificial-intelligence/agent`
+- 主要维护子树：`strees/agent-dev`
 - 写作规范：`skills/kb-tree/SKILL.md`
 - 新增节点：目录 + 同名 md + 四字段 front matter，配 `questions.jsonl` 与 `links.csv`
 - 清单型节点：可加 `<节点名>.list.csv`，表头 `name,group,source,url,note`，一行一个条目

@@ -1,0 +1,4 @@
+term,target
+微调,strees/model-engineering/fine-tune/peft
+评测,strees/model-engineering/fine-tune/eval
+成本,strees/model-engineering/fine-tune/governance

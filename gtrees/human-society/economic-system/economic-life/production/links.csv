@@ -1,0 +1,11 @@
+term,target
+劳动,gtrees/human-society/economic-system/economic-life
+服务,gtrees/human-society/economic-system/economic-life/service
+农业,gtrees/engineered-artifacts/agricultural-engineering
+牧业,gtrees/engineered-artifacts/agricultural-engineering
+工业,gtrees/engineered-artifacts/manufacturing
+软件工程,strees/software-engineering
+媒体创作,gtrees/engineered-artifacts/media-creation
+科学研究,gtrees/engineered-artifacts/science-research
+科技研发,gtrees/engineered-artifacts/technology-rd
+工程设计,gtrees/engineered-artifacts/engineering-design

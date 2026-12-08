@@ -1,9 +1,0 @@
-name,url,note
-Android 后台执行限制（Android 8.0 起）,https://developer.android.com/about/versions/oreo/background,
-Android Doze 与 App Standby,https://developer.android.com/training/monitoring-device-state/doze-standby,
-Android 前台服务与常驻通知约束,https://developer.android.com/develop/background-work/services/fgs,
-Firebase Cloud Messaging Android 客户端文档,https://firebase.google.com/docs/cloud-messaging/android/client,
-华为 Push Kit（系统持续长连接，应用不在进程也可推送）,https://developer.huawei.com/consumer/cn/hms/huawei-pushkit/,
-小米推送（系统级消息下发渠道，无需应用后台运行）,https://dev.mi.com/xiaomihyperos/ability/mipush,
-UnifiedPush（Android 去中心化推送协议）,https://unifiedpush.org/,
-ntfy（可自建的推送服务）,https://ntfy.sh/,

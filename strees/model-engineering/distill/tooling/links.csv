@@ -1,0 +1,5 @@
+term,target
+蒸馏,strees/model-engineering/distill
+SFT,strees/model-engineering/fine-tune/sft
+合成数据,strees/model-engineering/training-data/acquisition
+Agent 轨迹,strees/agent-dev/advanced/rl

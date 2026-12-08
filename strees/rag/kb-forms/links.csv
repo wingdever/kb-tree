@@ -1,0 +1,7 @@
+term,target
+RAG,strees/rag
+{向量库|向量数据库},strees/rag/vdb
+{倒排索引|BM25},strees/rag/retrieval
+知识图谱,strees/rag/graphrag
+chunk,strees/rag/chunking
+embedding,strees/rag/embedding

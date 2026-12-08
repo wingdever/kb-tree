@@ -22,8 +22,9 @@ python3 web/server.py --open
 - 孤儿节点：零入边节点列表。
 - 失效链接：`links.csv` 中目标缺失或自指的边。
 - 节点页：正文（Markdown 表格渲染与原文切换）、front matter、章节行号、问题夹具、出链/反链、object、清单分组、来源与场景归属。
-- 图谱：以人工智能为入口的三层目录层级图；悬浮看摘要、单击换焦点、双击进正文，支持方向键 / Backspace / Esc / Enter / Space 导航与 ARIA 播报。
-- 深链：`?q=简历`、`?view=orphans`、`#trees/human-society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume`。
+- 概览：全树静态布局，叶子节点等高，非叶节点的纵向区间为子节点区间之和；层级自左向右展开，顶部栏可切换「通用 / 专用 / 表 / 文档」，四组不混排；目前不含悬浮与点击交互。
+- 图谱：从各树根节点随机选入口的三层目录层级图（会话内固定、同级按父目录 `children.csv` 排序）；右侧栏列出焦点节点的子知识点，可点击换焦点；悬浮看摘要、单击换焦点、双击进正文，支持方向键 / Backspace / Esc / Enter / Space 导航与 ARIA 播报。
+- 深链：`?q=简历`、`?view=orphans`、`#gtrees/human-society/economic-system/economic-space/career`。
 
 ## API
 

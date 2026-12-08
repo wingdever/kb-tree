@@ -1,9 +1,0 @@
-term,target
-分词,trees/agentive-perceptual-systems/artificial-intelligence/model/tokenizer
-预训练,trees/agentive-perceptual-systems/artificial-intelligence/model/pretrain
-并行训练,trees/agentive-perceptual-systems/artificial-intelligence/model/distributed
-微调,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune
-PEFT,trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/peft
-推理,trees/agentive-perceptual-systems/artificial-intelligence/model/inference
-评估,trees/agentive-perceptual-systems/artificial-intelligence/model/eval
-distill,trees/agentive-perceptual-systems/artificial-intelligence/model/distill

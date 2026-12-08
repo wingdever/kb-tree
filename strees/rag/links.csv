@@ -1,0 +1,9 @@
+term,target
+摄取,strees/rag/ingestion
+知识库,strees/rag/knowledge-base
+知识库形态,strees/rag/kb-forms
+知识建模,strees/rag/knowledge-base/modeling
+生命周期,strees/rag/knowledge-base/lifecycle
+语义检索,strees/rag/knowledge-base/semantic-search
+治理,strees/rag/knowledge-base/governance
+四步基线流水线,strees/rag/baseline-pipeline

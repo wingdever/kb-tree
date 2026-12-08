@@ -1,7 +1,0 @@
-term,target
-RAG,trees/agentive-perceptual-systems/artificial-intelligence/rag
-{向量库|向量数据库},trees/agentive-perceptual-systems/artificial-intelligence/rag/vdb
-{倒排索引|BM25},trees/agentive-perceptual-systems/artificial-intelligence/rag/retrieval
-知识图谱,trees/agentive-perceptual-systems/artificial-intelligence/rag/graphrag
-chunk,trees/agentive-perceptual-systems/artificial-intelligence/rag/chunking
-embedding,trees/agentive-perceptual-systems/artificial-intelligence/rag/embedding

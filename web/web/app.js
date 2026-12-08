@@ -1,4 +1,4 @@
-const state = { tree: null, view: "tree", current: null, graph: null, layoutBeforeGraph: null, mdSource: false, currentNode: null };
+const state = { tree: null, view: "tree", current: null, graph: null, overview: null, group: "gtrees", layoutBeforeGraph: null, mdSource: false, currentNode: null };
 
 const $ = (id) => document.getElementById(id);
 
@@ -172,24 +172,29 @@ function setView(view) {
     else b.removeAttribute("aria-current");
   });
   const isGraph = view === "graph";
-  if (isGraph && prev !== "graph") {
+  const isOverview = view === "overview";
+  const isCanvas = isGraph || isOverview;
+  if (isCanvas && prev !== "graph" && prev !== "overview") {
     state.layoutBeforeGraph = {
       sidebar: $("sidebar").classList.contains("collapsed"),
       meta: $("meta").classList.contains("collapsed"),
     };
     setSidebarState(true, true);
-  } else if (!isGraph && prev === "graph" && state.layoutBeforeGraph) {
+  } else if (!isCanvas && (prev === "graph" || prev === "overview") && state.layoutBeforeGraph) {
     setSidebarState(state.layoutBeforeGraph.sidebar, state.layoutBeforeGraph.meta);
     state.layoutBeforeGraph = null;
   }
-  $("crumb").hidden = isGraph;
+  $("group-bar").hidden = !isCanvas;
+  $("crumb").hidden = isCanvas;
   $("graph-head").hidden = !isGraph;
-  $("reader").hidden = isGraph;
+  $("reader").hidden = isCanvas;
   $("graph").hidden = !isGraph;
+  $("overview").hidden = !isOverview;
   if (view === "tree") renderTree();
   if (view === "list") renderList();
   if (view === "orphans") renderOrphans();
   if (view === "broken") renderBroken();
+  if (isOverview) renderOverview();
   if (isGraph) renderGraph();
 }
 
@@ -317,7 +322,24 @@ const TREE_STYLE = {
   "trees/humanities-artifacts": { stroke: "#db2777", fills: ["#fdf2f8", "#fce7f3", "#fff7fb"] },
 };
 const ROW_H = 42, NODE_W = 220, NODE_H = 30, COL_GAP = 320;
-const DEFAULT_FOCUS = "trees/agentive-perceptual-systems/artificial-intelligence";
+
+// 图谱入口：页面加载后从各树根节点随机选一个，本次会话内保持不变
+let entryPromise = null;
+function graphEntryPath() {
+  if (!entryPromise) {
+    entryPromise = api("/api/hierarchy")
+      .then((data) => {
+        const roots = (data.roots || []).map((r) => r.path).filter(Boolean);
+        if (!roots.length) throw new Error("没有可用的根节点");
+        return roots[Math.floor(Math.random() * roots.length)];
+      })
+      .catch((err) => {
+        entryPromise = null;
+        throw err;
+      });
+  }
+  return entryPromise;
+}
 
 const graphDom = {
   svg: null, layer: null, linkLayer: null, boxLayer: null, nodeLayer: null,
@@ -394,7 +416,10 @@ function graphLayout(data) {
   };
   if (data.mode === "roots") {
     let y = 28;
-    for (const root of data.roots) {
+    const rootItems = state.group === "tables" ? (data.tables || [])
+      : state.group === "specs" ? (data.specs || [])
+        : state.group === "strees" ? (data.strees || []) : (data.roots || []);
+    for (const root of rootItems) {
       const kids = root.children || [];
       const level = levelOfPath(root.path);
       const layout = childLayout(kids, midX, 0, root.path, `root:${root.path}`, level + 1);
@@ -414,7 +439,57 @@ function graphLayout(data) {
     const parentPath = data.parent ? data.parent.path : null;
     const grand = parentPath ? parentPath.split("/").slice(0, -1).join("/") : null;
     const childPaths = (data.children || []).map((c) => c.path);
-    const middle = [...(data.siblings || []), data.focus].sort((a, b) => a.path.localeCompare(b.path));
+    const midX = parentPath ? 40 + COL_GAP : 40;
+    const rightX = midX + COL_GAP;
+    const byOrder = (a, b) => (a.order ?? 10) - (b.order ?? 10) || a.path.localeCompare(b.path);
+    const inGroup = (s) => (
+      state.group === "tables" ? s.path.startsWith("tables/")
+        : state.group === "specs" ? s.path.startsWith("specs/")
+          : state.group === "strees" ? s.path.startsWith("strees/")
+            : s.path.startsWith("gtrees/")
+    );
+    const middle = [...(data.siblings || []).filter(inGroup), data.focus].sort(byOrder);
+    if (!childPaths.length && data.parent) {
+      const leafX = data.grandparent ? 40 + COL_GAP * 2 : 40 + COL_GAP;
+      const parentX = data.grandparent ? 40 + COL_GAP : 40;
+      const leafNodes = middle.map((s, i) => ({
+        s, x: leafX, y: 28 + i * ROW_H,
+        type: s.path === focusPath ? "focus" : "sibling",
+        parentPath, childPaths: [], group: "leaf", level: levelOfPath(s.path),
+      }));
+      nodes.push(...leafNodes);
+      const leafY = leafNodes.find((n) => n.type === "focus").y;
+      const parentPeers = [...(data.uncles || []).filter(inGroup), data.parent].sort(byOrder);
+      const parentIndex = parentPeers.findIndex((s) => s.path === parentPath);
+      parentPeers.forEach((s, i) => {
+        if (s.path === parentPath) {
+          nodes.push({
+            s, x: parentX, y: leafY, type: "parent",
+            parentPath: grand, childPaths: leafNodes.map((n) => n.s.path),
+            group: "parent", level: levelOfPath(parentPath),
+          });
+          for (const n of leafNodes) links.push({ from: parentPath, to: n.s.path });
+        } else {
+          nodes.push({
+            s, x: parentX, y: leafY + (i - parentIndex) * ROW_H, type: "uncle",
+            parentPath: grand, childPaths: [], group: "parent", level: levelOfPath(s.path),
+          });
+        }
+      });
+      if (data.grandparent) {
+        const grandPeers = [...(data.great_uncles || []).filter(inGroup), data.grandparent].sort(byOrder);
+        const grandIndex = grandPeers.findIndex((s) => s.path === data.grandparent.path);
+        grandPeers.forEach((s, i) => {
+          nodes.push({
+            s, x: 40, y: leafY + (i - grandIndex) * ROW_H,
+            type: s.path === data.grandparent.path ? "root" : "uncle",
+            parentPath: null, childPaths: [], group: "grandparent", level: levelOfPath(s.path),
+          });
+        });
+        links.push({ from: data.grandparent.path, to: parentPath });
+      }
+      return { nodes, links, boxes };
+    }
     const midNodes = middle.map((s, i) => ({
       s, x: midX, y: 28 + i * ROW_H,
       type: s.path === focusPath ? "focus" : "sibling",
@@ -432,29 +507,33 @@ function graphLayout(data) {
       });
       for (const n of midNodes) links.push({ from: parentPath, to: n.s.path });
     }
-    (data.uncles || []).forEach((u, i) => {
-      const step = Math.floor(i / 2) + 1;
-      const sign = i % 2 === 0 ? 1 : -1;
+    const leftPeers = [...(data.uncles || []).filter(inGroup), data.parent]
+      .filter(Boolean)
+      .sort((a, b) => (a.order ?? 10) - (b.order ?? 10) || a.path.localeCompare(b.path));
+    const parentIndex = leftPeers.findIndex((s) => s.path === parentPath);
+    leftPeers.forEach((s, i) => {
+      if (s.path === parentPath) return;
       nodes.push({
-        s: u, x: 40, y: focusY + sign * step * ROW_H, type: "uncle",
-        parentPath: grand, childPaths: [], group: "left", level: levelOfPath(u.path),
+        s, x: 40, y: focusY + (i - parentIndex) * ROW_H, type: "uncle",
+        parentPath: grand, childPaths: [], group: "left", level: levelOfPath(s.path),
       });
     });
     const kidPaths = data.children || [];
-    const useGrandAsThird = !kidPaths.length && !!(data.grandchildren || []).length;
-    const thirdPath = useGrandAsThird ? data.expanded : focusPath;
+    const thirdPath = focusPath;
+    const rendered = new Set(nodes.map((n) => n.s.path));
     const layout = childLayout(
-      useGrandAsThird ? data.grandchildren : kidPaths,
-      rightX, focusY + NODE_H / 2, thirdPath, "children", level + 1,
+      kidPaths, rightX, focusY + NODE_H / 2, thirdPath, "children", level + 1,
     );
     for (const item of layout.items) nodes.push(item);
-    if (layout.box) {
-      boxes.push(layout.box);
-      links.push({ from: thirdPath, box: boxes.length - 1, strong: true });
-    } else {
-      for (const item of layout.items) links.push({ from: thirdPath, to: item.s.path });
+    if (rendered.has(thirdPath)) {
+      if (layout.box) {
+        boxes.push(layout.box);
+        links.push({ from: thirdPath, box: boxes.length - 1, strong: true });
+      } else {
+        for (const item of layout.items) links.push({ from: thirdPath, to: item.s.path });
+      }
     }
-    if (!data.parent && !useGrandAsThird && data.expanded && (data.grandchildren || []).length) {
+    if (!data.parent && data.expanded && (data.grandchildren || []).length) {
       const grandLayout = childLayout(
         data.grandchildren, rightX + COL_GAP, focusY + NODE_H / 2,
         data.expanded, "grandchildren", level + 2,
@@ -705,18 +784,51 @@ function renderGraphSide() {
     n.classList.toggle("selected", on);
     n.setAttribute("aria-selected", String(on));
   });
-  if (sel) {
-    side.innerHTML = [
-      `<div class="graph-summary-title">${escapeHtml(sel.title || sel.path)}</div>`,
-      kv("路径", sel.path),
-      kv("描述", sel.description),
-      kv("所属树", sel.tree),
-      kv("场景", (sel.scenarios || []).join(" / ") || "无"),
-      `<div class="graph-side-hint">单击节点换焦点，双击进入正文</div>`,
-    ].join("");
+  const focus = g.data.focus;
+  const declared = g.data.declared_children || [];
+  const focusNode = focus && g.nodeByPath ? g.nodeByPath.get(focus.path) : null;
+  const childPaths = focusNode ? (focusNode.childPaths || []) : [];
+  const summaries = new Map();
+  const addSummary = (s) => { if (s && s.path) summaries.set(s.path, s); };
+  if (g.data.mode === "roots") {
+    for (const r of g.data.roots || []) {
+      addSummary(r);
+      for (const c of r.children || []) addSummary(c);
+    }
   } else {
-    side.innerHTML = `<div class="graph-side-hint">${g.focus ? "悬浮看摘要 · 单击换焦点 · 双击进正文" : "四棵树根视图 · 悬浮看摘要，单击进入局部图，双击进正文"}</div>`;
+    addSummary(g.data.focus);
+    addSummary(g.data.parent);
+    for (const key of ["siblings", "uncles", "children", "grandchildren"]) {
+      for (const s of g.data[key] || []) addSummary(s);
+    }
   }
+  const items = declared.length
+    ? declared.map((d) => ({ path: d.path, label: d.title || d.name, built: !!d.built }))
+    : childPaths.map((p) => {
+        const s = summaries.get(p);
+        return { path: p, label: s ? (s.title || p.split("/").pop()) : p.split("/").pop(), built: true };
+      });
+  const childrenHtml = items.length
+    ? `<ul class="graph-children">${items.map((it) => (
+        it.built
+          ? `<li><button type="button" class="graph-child" data-path="${escapeHtml(it.path)}" title="${escapeHtml(it.path)}">${escapeHtml(it.label)}</button></li>`
+          : `<li><span class="graph-child pending" title="尚未建立：${escapeHtml(it.path)}">${escapeHtml(it.label)}</span></li>`
+      )).join("")}</ul>`
+    : `<div class="graph-side-empty">无子知识点</div>`;
+  const section = focus
+    ? `<div class="graph-side-section"><div class="graph-side-heading">子知识点</div>${childrenHtml}</div>`
+    : "";
+  const body = sel
+    ? [
+        `<div class="graph-summary-title">${escapeHtml(sel.title || sel.path)}</div>`,
+        kv("路径", sel.path),
+        kv("描述", sel.description),
+        kv("所属树", sel.tree),
+        kv("场景", (sel.scenarios || []).join(" / ") || "无"),
+        `<div class="graph-side-hint">单击节点换焦点，双击进入正文</div>`,
+      ].join("")
+    : `<div class="graph-side-hint">${g.focus ? "悬浮看摘要 · 单击换焦点 · 双击进正文" : "四棵树根视图 · 悬浮看摘要，单击进入局部图，双击进正文"}</div>`;
+  side.innerHTML = body + section;
 }
 
 async function loadGraph(focus, expand) {
@@ -735,15 +847,105 @@ async function loadGraph(focus, expand) {
   }
 }
 
+function setGroup(group, rerender = true) {
+  state.group = group;
+  document.querySelectorAll(".group-filter").forEach((b) => b.classList.toggle("active", b.dataset.group === group));
+  if (!rerender) return;
+  if (state.view === "overview") renderOverview();
+  if (state.view === "graph" && state.graph && state.graph.data) drawGraph();
+}
+
 function switchFocus(path) {
+  const nextGroup = path.startsWith("tables/") ? "tables"
+    : path.startsWith("specs/") ? "specs"
+      : path.startsWith("strees/") ? "strees" : "gtrees";
+  if (nextGroup !== state.group) setGroup(nextGroup, false);
   const oldFocus = state.graph && state.graph.focus;
   const expand = oldFocus && oldFocus !== path ? oldFocus : null;
   return loadGraph(path, expand);
 }
 
+function overviewLayout(tree, group = "gtrees") {
+  const ROW_H = 22, COL_GAP = 220, NODE_W = 180, NODE_H = 20, PAD = 16;
+  const nodes = [], links = [];
+  let row = 0;
+  const roots = (tree.children || []).filter((c) =>
+    group === "tables" ? c.path.startsWith("tables/")
+      : group === "specs" ? c.path.startsWith("specs/")
+        : group === "strees" ? c.path.startsWith("strees/")
+          : c.path.startsWith("gtrees/")
+  );
+  const source = { ...tree, children: roots };
+  const visit = (t, depth) => {
+    const kids = (t.children || []).filter((c) => c.node);
+    if (!kids.length) {
+      const item = { t, depth, y: row * ROW_H, span: ROW_H, first: row, last: row, leaf: true };
+      nodes.push(item);
+      row += 1;
+      return item;
+    }
+    const childItems = kids.map((c) => visit(c, depth + 1));
+    const first = childItems[0].first;
+    const last = childItems[childItems.length - 1].last;
+    const item = {
+      t, depth, y: first * ROW_H, span: (last - first + 1) * ROW_H,
+      first, last, leaf: false,
+    };
+    nodes.push(item);
+    for (const c of childItems) links.push({ from: item, to: c });
+    return item;
+  };
+  visit(source, 0);
+  const depths = nodes.filter((n) => n.t.node).map((n) => n.depth);
+  const baseDepth = depths.length ? Math.min(...depths) : 0;
+  const maxDepth = depths.length ? Math.max(...depths) : 0;
+  return { nodes, links, rowCount: row, baseDepth, maxDepth, ROW_H, COL_GAP, NODE_W, NODE_H, PAD };
+}
+
+function renderOverview() {
+  const canvas = $("overview-canvas");
+  if (!canvas) return;
+  const draw = (tree) => {
+    const L = overviewLayout(tree, state.group);
+    const width = (L.maxDepth - L.baseDepth) * L.COL_GAP + L.NODE_W + L.PAD * 2;
+    const height = L.rowCount * L.ROW_H + L.PAD * 2;
+    const yOf = (item) => item.y + item.span / 2 - L.NODE_H / 2;
+    const xOf = (item) => (item.depth - L.baseDepth) * L.COL_GAP + L.PAD;
+    const parts = [];
+    for (const link of L.links) {
+      if (!link.from.t.node || !link.to.t.node) continue;
+      const x1 = xOf(link.from) + L.NODE_W, y1 = yOf(link.from) + L.NODE_H / 2;
+      const x2 = xOf(link.to), y2 = yOf(link.to) + L.NODE_H / 2;
+      const xm = (x1 + x2) / 2;
+      parts.push(`<polyline class="ov-link" points="${x1},${y1} ${xm},${y1} ${xm},${y2} ${x2},${y2}" />`);
+    }
+    for (const item of L.nodes) {
+      if (!item.t.node || item.leaf) continue;
+      const st = nodeStyle(item.t.node);
+      parts.push(`<rect class="ov-band" x="${xOf(item) - 6}" y="${item.y + 2}" width="${L.NODE_W + 12}" height="${Math.max(1, item.span - 4)}" rx="6" fill="${st.fill}" stroke="${st.stroke}" stroke-opacity="0.35" />`);
+    }
+    for (const item of L.nodes) {
+      if (!item.t.node) continue;
+      const st = nodeStyle(item.t.node);
+      const label = shortLabel(item.t.node.title || item.t.name);
+      parts.push(`<rect class="ov-node" x="${xOf(item)}" y="${yOf(item)}" width="${L.NODE_W}" height="${L.NODE_H}" rx="4" fill="${st.fill}" stroke="${st.stroke}" />`);
+      parts.push(`<text class="ov-label" x="${xOf(item) + 8}" y="${yOf(item) + L.NODE_H / 2 + 4}">${escapeHtml(label)}</text>`);
+    }
+    canvas.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="全树概览">${parts.join("")}</svg>`;
+  };
+  if (state.overview) { draw(state.overview); return; }
+  api("/api/tree")
+    .then((tree) => { state.overview = tree; if (state.view === "overview") draw(tree); })
+    .catch((err) => { canvas.textContent = `加载失败：${err.message}`; });
+}
+
 async function renderGraph() {
   if (!state.graph || !state.graph.data) {
-    await loadGraph(DEFAULT_FOCUS);
+    try {
+      await loadGraph(await graphEntryPath());
+    } catch (err) {
+      $("graph-canvas").textContent = `加载失败：${err.message}`;
+    }
   } else {
     drawGraph();
     initKeyboardFocus();
@@ -914,8 +1116,13 @@ function openFocusNode() {
 }
 
 async function backToEntrance() {
-  await loadGraph(DEFAULT_FOCUS);
-  if (state.graph.nodeByPath.has(DEFAULT_FOCUS)) setKeyboardFocus(DEFAULT_FOCUS);
+  try {
+    const path = await graphEntryPath();
+    await loadGraph(path);
+    if (state.graph.nodeByPath.has(path)) setKeyboardFocus(path);
+  } catch (err) {
+    $("graph-canvas").textContent = `加载失败：${err.message}`;
+  }
 }
 
 function initKeyboardFocus() {
@@ -1062,6 +1269,18 @@ function init() {
   window.addEventListener("mousemove", onGraphMove);
   window.addEventListener("mouseup", onGraphUp);
   $("graph-home").addEventListener("click", () => backToEntrance());
+  document.querySelectorAll(".group-filter").forEach((b) => {
+    b.addEventListener("click", () => setGroup(b.dataset.group));
+  });
+  $("side").addEventListener("click", (e) => {
+    const btn = e.target.closest(".graph-child");
+    if (!btn) return;
+    const path = btn.dataset.path;
+    if (!path) return;
+    switchFocus(path).then(() => {
+      if (state.graph.nodeByPath.has(path)) setKeyboardFocus(path);
+    });
+  });
   let timer = null;
   $("search").addEventListener("input", () => {
     clearTimeout(timer);
@@ -1070,7 +1289,7 @@ function init() {
 
   const params = new URLSearchParams(location.search);
   const q = params.get("q") || "";
-  const view = params.get("view") || "graph";
+  const view = params.get("view") || "overview";
   if (q) {
     $("search").value = q;
     doSearch();

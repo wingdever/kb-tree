@@ -1,41 +1,41 @@
 path,domain,reason
-trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/intro,agent,Agent 的定义与边界
-trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/context,agent,上下文工程主节点
-trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/harness,agent,Harness 四类能力
-trees/agentive-perceptual-systems/artificial-intelligence/agent/fundamentals/workflow,agent,工作流与 Agent 的分界
-trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/memory,agent,记忆分层与读写
-trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/multi,agent,多 Agent 决策
-trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/durability,agent,持久执行
-trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/patterns/react,agent,ReAct 循环
-trees/agentive-perceptual-systems/artificial-intelligence/agent/architecture/action-surface/browser-use,agent,浏览器执行面
-trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/eval,agent,Agent 评估
-trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/safety,agent,提示注入与纵深防御
-trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/sandbox,agent,执行沙箱
-trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/cost,agent,成本与延迟
-trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/model-routing,agent,模型路由
-trees/agentive-perceptual-systems/artificial-intelligence/agent/engineering/data-flywheel,agent,数据飞轮
-trees/agentive-perceptual-systems/artificial-intelligence/agent/operations/cloud,agent,云端 Agent
-trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/tool,agent,工具契约
-trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/mcp,agent,MCP
-trees/agentive-perceptual-systems/artificial-intelligence/agent/interop/protocols/a2a,agent,A2A
-trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/rl,agent,Agentic RL
-trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/product/vertical-agent,agent,垂直 Agent 三要素
-trees/agentive-perceptual-systems/artificial-intelligence/agent/advanced/product/zero-to-one,agent,从 0 到 1
-trees/agentive-perceptual-systems/artificial-intelligence/rag,rag,RAG 总览
-trees/agentive-perceptual-systems/artificial-intelligence/rag/baseline-pipeline,rag,四步基线
-trees/agentive-perceptual-systems/artificial-intelligence/rag/chunking,rag,切块
-trees/agentive-perceptual-systems/artificial-intelligence/rag/embedding,rag,向量化
-trees/agentive-perceptual-systems/artificial-intelligence/rag/graphrag,rag,GraphRAG
-trees/agentive-perceptual-systems/artificial-intelligence/rag/kb-forms,rag,知识库形态
-trees/agentive-perceptual-systems/artificial-intelligence/rag/eval,rag,RAG 评估
-trees/agentive-perceptual-systems/artificial-intelligence/rag/agentic-rag,rag,Agentic RAG
-trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune,model,微调总览
-trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/peft,model,PEFT/LoRA
-trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/sft,model,SFT
-trees/agentive-perceptual-systems/artificial-intelligence/model/fine-tune/data,model,微调数据
-trees/agentive-perceptual-systems/artificial-intelligence/model/distill,model,蒸馏
-trees/agentive-perceptual-systems/artificial-intelligence/model/inference,model,推理优化
-trees/agentive-perceptual-systems/artificial-intelligence/hardware,hardware,可运行大模型的硬件
-trees/engineered-artifacts/computing/systems/aidc,aidc,AIDC 总览
-trees/engineered-artifacts/computing/systems/aidc/workload,aidc,训练与推理负载
-trees/engineered-artifacts/computing/systems/aidc/economics,aidc,AIDC 经济性
+strees/agent-dev/fundamentals/intro,agent,Agent 的定义与边界
+strees/agent-dev/fundamentals/context,agent,上下文工程主节点
+strees/agent-dev/fundamentals/harness,agent,Harness 四类能力
+strees/agent-dev/fundamentals/workflow,agent,工作流与 Agent 的分界
+strees/agent-dev/architecture/memory,agent,记忆分层与读写
+strees/agent-dev/architecture/multi,agent,多 Agent 决策
+strees/agent-dev/architecture/durability,agent,持久执行
+strees/agent-dev/architecture/patterns/react,agent,ReAct 循环
+strees/agent-dev/architecture/action-surface/browser-use,agent,浏览器执行面
+strees/agent-dev/engineering/eval,agent,Agent 评估
+strees/agent-dev/engineering/safety,agent,提示注入与纵深防御
+strees/agent-dev/engineering/sandbox,agent,执行沙箱
+strees/agent-dev/engineering/cost,agent,成本与延迟
+strees/agent-dev/engineering/model-routing,agent,模型路由
+strees/agent-dev/engineering/data-flywheel,agent,数据飞轮
+strees/agent-dev/operations/cloud,agent,云端 Agent
+strees/agent-dev/interop/tool,agent,工具契约
+strees/agent-dev/interop/mcp,agent,MCP
+strees/agent-dev/interop/protocols/a2a,agent,A2A
+strees/agent-dev/advanced/rl,agent,Agentic RL
+strees/agent-dev/advanced/product/vertical-agent,agent,垂直 Agent 三要素
+tables/zero-to-one,agent,从 0 到 1
+strees/rag,rag,RAG 总览
+strees/rag/baseline-pipeline,rag,四步基线
+strees/rag/chunking,rag,切块
+strees/rag/embedding,rag,向量化
+strees/rag/graphrag,rag,GraphRAG
+strees/rag/kb-forms,rag,知识库形态
+strees/rag/eval,rag,RAG 评估
+strees/rag/agentic-rag,rag,Agentic RAG
+strees/model-engineering/fine-tune,model,微调总览
+strees/model-engineering/fine-tune/peft,model,PEFT/LoRA
+strees/model-engineering/fine-tune/sft,model,SFT
+strees/model-engineering/fine-tune/data,model,微调数据
+strees/model-engineering/distill,model,蒸馏
+strees/model-engineering/inference,model,推理优化
+tables/llm-hardware,hardware,可运行大模型的硬件
+strees/computer/aidc,aidc,AIDC 总览
+strees/computer/aidc/workload,aidc,训练与推理负载
+strees/computer/aidc/economics,aidc,AIDC 经济性

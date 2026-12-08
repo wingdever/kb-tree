@@ -1,4 +1,0 @@
-name,url,note
-WebSocket 协议（RFC 6455）,https://www.rfc-editor.org/rfc/rfc6455,
-Server-Sent Events 规范,https://html.spec.whatwg.org/multipage/server-sent-events.html,
-VS Code Remote Development（客户端/服务端职责划分的工程参考）,https://code.visualstudio.com/docs/remote/remote-overview,

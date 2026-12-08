@@ -1,0 +1,7 @@
+term,target
+Agentic RL,strees/agent-dev/advanced/rl
+工具调用,strees/agent-dev/interop/tool
+沙箱,strees/agent-dev/engineering/sandbox
+评测,strees/agent-dev/engineering/eval
+RAG,strees/rag
+SFT,strees/model-engineering/fine-tune/sft

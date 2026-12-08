@@ -1,0 +1,7 @@
+term,target
+作物生产,gtrees/engineered-artifacts/agricultural-engineering/crop-production
+谷物,gtrees/engineered-artifacts/agricultural-engineering/crop-production/grains
+蔬菜,gtrees/engineered-artifacts/agricultural-engineering/crop-production/vegetables
+水果,gtrees/engineered-artifacts/agricultural-engineering/crop-production/fruits
+作物,gtrees/engineered-artifacts/agricultural-engineering/crop-production
+工业,gtrees/engineered-artifacts/manufacturing

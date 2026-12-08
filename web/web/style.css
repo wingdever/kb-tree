@@ -280,6 +280,22 @@ details.tree[open] > summary::before { content: "▾ "; }
 
 .graph-summary-title { padding: 6px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: normal; }
 .graph-side-hint { padding: 8px 6px; color: var(--muted); font-size: 12px; }
+.overview { flex: 1; min-height: 0; overflow: auto; background: var(--bg); }
+.group-bar { display: flex; gap: 4px; }
+.group-filter { padding: 3px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.group-filter.active { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+.overview-canvas { min-width: 100%; min-height: 100%; }
+.ov-link { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.ov-band { fill-opacity: 0.12; }
+.ov-label { font-size: 11px; fill: var(--ink); }
+.graph-side-section { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.graph-side-heading { padding: 0 6px 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.graph-children { list-style: none; margin: 0; padding: 0; }
+.graph-child { display: block; width: 100%; padding: 5px 6px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.graph-child:hover { background: var(--soft); }
+.graph-child.pending { color: var(--muted); cursor: default; }
+.graph-child.pending:hover { background: transparent; }
+.graph-side-empty { padding: 4px 6px; color: var(--muted); font-size: 12px; }
 
 @media (max-width: 900px) {
   .graph-hint { display: none; }

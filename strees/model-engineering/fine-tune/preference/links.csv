@@ -1,0 +1,4 @@
+term,target
+SFT,strees/model-engineering/fine-tune/sft
+偏好数据,strees/model-engineering/fine-tune/data
+评估,strees/model-engineering/fine-tune/eval

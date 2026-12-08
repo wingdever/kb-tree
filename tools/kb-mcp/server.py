@@ -316,7 +316,7 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "节点目录或节点 md 路径，如 trees/human-society/economic-system/economic-resources/spatial-resources/niche-space/institutional-niche/career/resume"},
+                "path": {"type": "string", "description": "节点目录或节点 md 路径，如 gtrees/human-society/economic-system/economic-space/career/resume"},
                 "max_chars": {"type": "integer", "description": "正文截断字符数，0=全文，默认 0"},
             },
             "required": ["path"],
@@ -371,7 +371,7 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "节点目录，如 trees/agentive-perceptual-systems/artificial-intelligence/agent（可省略 trees/ 前缀）"},
+                "path": {"type": "string", "description": "节点目录，如 strees/agent-dev（可省略 trees/ 前缀）"},
                 "content": {"type": "string", "description": "完整 md 文本，含四字段 front matter 与正文"},
             },
             "required": ["path", "content"],
@@ -384,7 +384,7 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "节点目录，如 trees/agentive-perceptual-systems/artificial-intelligence/agent"},
+                "path": {"type": "string", "description": "节点目录，如 strees/agent-dev"},
                 "filename": {"type": "string", "description": "文件名，如 object.json、links.csv、agent.list.csv"},
                 "content": {"type": "string", "description": "文件文本内容"},
             },
