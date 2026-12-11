@@ -1,0 +1,6 @@
+﻿name,url,note
+Android Debug Bridge (adb) 官方文档,https://developer.android.com/tools/adb,设备状态、安装与日志命令
+在设备上运行应用,https://developer.android.com/studio/run/device,真机 USB 调试与授权
+在模拟器上运行应用,https://developer.android.com/studio/run/emulator,AVD 创建与启动
+配置开发者选项,https://developer.android.com/studio/debug/dev-options,USB 调试与撤销授权
+从命令行构建应用,https://developer.android.com/build/building-cmdline,assembleDebug / installDebug 与产物路径

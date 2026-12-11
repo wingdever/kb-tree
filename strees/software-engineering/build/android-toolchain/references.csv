@@ -1,0 +1,8 @@
+﻿name,url,note
+Android Gradle 插件 8.6.0 / 8.6.1 版本说明（2024-08）,https://developer.android.com/build/releases/agp-8-6-0-release-notes,兼容矩阵：Gradle 8.7、JDK 17、Build Tools 34.0.0、最高 API 35
+Gradle 8.7 发行说明（2024）,https://docs.gradle.org/8.7/release-notes.html,Java 22 仅作 toolchain；不能用 Java 22 运行 Gradle 8.7 自身
+Kotlin Gradle 插件兼容性表,https://kotlinlang.org/docs/gradle-configure-project.html,KGP 2.0.20–2.0.21 支持 Gradle 6.8.3–8.8、AGP 7.1.3–8.5
+Android SDK sdkmanager 官方文档,https://developer.android.com/studio/command-line/sdkmanager,软件包路径格式与 sdkmanager --licenses
+Android 从命令行构建应用,https://developer.android.com/build/building-cmdline,assembleDebug / installDebug 与 APK 产物路径
+Gradle Wrapper 基础,https://docs.gradle.org/current/userguide/gradle_wrapper_basics.html,包装器文件构成与 gradle wrapper 生成方式
+Android 16 行为变更：edge-to-edge 停用选项即将移除,https://developer.android.com/about/versions/16/behavior-changes-16,API 35 可用 windowOptOutEdgeToEdgeEnforcement、API 36 禁用

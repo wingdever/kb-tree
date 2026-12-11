@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "Android Kotlin 应用开发工具链",
+  "volatility": "high",
+  "verify": "Android Developers 官方文档、Gradle 发行说明、Kotlin 官方文档"
+}

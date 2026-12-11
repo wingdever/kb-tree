@@ -1,0 +1,8 @@
+{"q": "真机和模拟器调试有什么相同和不同？", "section": "定义"}
+{"q": "adb devices 显示 unauthorized 或 offline 时分别怎么处理？", "section": "adb 公共通道"}
+{"q": "怎样用 adb 安装 APK 并查看某个应用的日志？", "section": "adb 公共通道"}
+{"q": "在 Linux 上创建并启动 Android 模拟器需要哪些步骤？", "section": "模拟器调试"}
+{"q": "构建通过后怎样按端到端验收路径验证应用？", "section": "端到端验收"}
+{"q": "INSTALL_FAILED 系列错误常见原因有哪些？", "section": "常见失败模式"}
+{"q": "WebView 加载本地服务后黑屏应该按什么顺序排查？", "section": "WebView 本地服务黑屏排查"}
+{"q": "端口重复绑定与就绪广播丢失分别会造成什么现象？", "section": "WebView 本地服务黑屏排查"}

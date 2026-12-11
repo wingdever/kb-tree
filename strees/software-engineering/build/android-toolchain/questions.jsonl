@@ -1,0 +1,9 @@
+{"q": "Android Kotlin 应用构建需要哪些工具，各自负责什么？", "section": "组件与职责"}
+{"q": "AGP 8.6 对 Gradle、JDK 和 SDK Build Tools 的最低要求是什么？", "section": "版本兼容"}
+{"q": "KSP 版本号和 Kotlin 编译器版本必须怎样对应？", "section": "版本兼容"}
+{"q": "没有 gradlew 脚本时怎样生成 Gradle 包装器？", "section": "环境搭建"}
+{"q": "无图形界面的机器上怎样接受 Android SDK 许可？", "section": "环境搭建"}
+{"q": "targetSdk 35 的应用顶栏被状态栏遮挡时有哪些处理方式？", "section": "系统栏与安全区"}
+{"q": "Gradle 发行版从 GitHub 下载很慢时怎样加速而不改工程配置？", "section": "下载加速"}
+{"q": "assembleDebug 的产物在哪里，能否直接安装到设备？", "section": "构建验证"}
+{"q": "构建报 SDK 找不到或许可未接受时分别怎么处理？", "section": "常见失败模式"}

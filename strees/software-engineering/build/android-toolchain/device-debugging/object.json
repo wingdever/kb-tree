@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "Android 设备调试",
+  "volatility": "high",
+  "verify": "Android Developers 官方文档、adb 与 emulator --help"
+}
