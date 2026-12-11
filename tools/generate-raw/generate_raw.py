@@ -50,7 +50,7 @@ def human_size(n: int | None) -> str:
     return f"{n}B"
 
 
-def safe_rel_path(value: str, field: str) -> str:
+def safe_rel_path(value: str, field: str, prefix: str = "raw/") -> str:
     if not isinstance(value, str) or not value:
         raise ManifestError(f"{field} 不能为空")
     if value.startswith("/") or value.startswith("\\"):
@@ -58,8 +58,8 @@ def safe_rel_path(value: str, field: str) -> str:
     p = PurePosixPath(value)
     if ".." in p.parts:
         raise ManifestError(f"{field} 不允许包含 ..: {value}")
-    if not value.startswith("raw/"):
-        raise ManifestError(f"{field} 必须位于 raw/ 下: {value}")
+    if not value.startswith(prefix):
+        raise ManifestError(f"{field} 必须位于 {prefix} 下: {value}")
     return value
 
 
@@ -82,6 +82,14 @@ def load_manifest(path: Path) -> dict:
     if not isinstance(private, list):
         raise ManifestError("private_paths 必须是数组")
 
+    root_prefix = data.get("root_prefix", "raw/")
+    if (
+        not isinstance(root_prefix, str) or not root_prefix.endswith("/")
+        or root_prefix.startswith("/") or root_prefix.startswith("\\")
+        or ".." in PurePosixPath(root_prefix).parts
+    ):
+        raise ManifestError("root_prefix 必须是以 / 结尾的仓库内相对路径")
+
     seen = set()
     for i, item in enumerate(items):
         if not isinstance(item, dict):
@@ -93,7 +101,7 @@ def load_manifest(path: Path) -> dict:
             raise ManifestError(f"id 重复: {item_id}")
         seen.add(item_id)
 
-        item["path"] = safe_rel_path(item.get("path"), f"{item_id}.path")
+        item["path"] = safe_rel_path(item.get("path"), f"{item_id}.path", root_prefix)
         for private_path in private:
             if item["path"] == private_path or item["path"].startswith(private_path.rstrip("/") + "/"):
                 raise ManifestError(f"{item_id} 指向私有路径 {private_path}，清单不允许")
@@ -115,7 +123,7 @@ def load_manifest(path: Path) -> dict:
 
         for key in ("extract_markdown", "extract_text"):
             if item.get(key):
-                item[key] = safe_rel_path(item[key], f"{item_id}.{key}")
+                item[key] = safe_rel_path(item[key], f"{item_id}.{key}", root_prefix)
 
         if item.get("bytes") is not None and (not isinstance(item["bytes"], int) or item["bytes"] < 0):
             raise ManifestError(f"{item_id}.bytes 必须是非负整数")

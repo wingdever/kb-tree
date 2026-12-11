@@ -1,9 +1,20 @@
-const state = { tree: null, view: "tree", current: null, graph: null, overview: null, group: "gtrees", layoutBeforeGraph: null, mdSource: false, currentNode: null };
+const state = { tree: null, view: "tree", current: null, graph: null, overview: null, group: "gtrees", layoutBeforeGraph: null, mdSource: false, currentNode: null, editing: false, editDraft: "" };
 
 const $ = (id) => document.getElementById(id);
 
 async function api(url) {
   const res = await fetch(url);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+async function apiPost(url, payload) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
@@ -37,6 +48,13 @@ function inline(text) {
   return s;
 }
 
+function codeBlockHtml(lang, text) {
+  if (lang === "mermaid") {
+    return `<div class="mermaid-block"><div class="mermaid-diagram"></div><details class="mermaid-source"><summary>Mermaid 源码</summary><pre>${escapeHtml(text)}</pre></details></div>`;
+  }
+  return `<pre><code>${escapeHtml(text)}</code></pre>`;
+}
+
 function isTableSep(line) {
   const s = String(line || "").trim();
   if (!s.includes("-")) return false;
@@ -55,6 +73,7 @@ function mdToHtml(md) {
   let list = null;
   let inCode = false;
   let code = [];
+  let codeLang = "";
 
   const flushPara = () => {
     if (para.length) {
@@ -76,9 +95,11 @@ function mdToHtml(md) {
       if (!inCode) {
         inCode = true;
         code = [];
+        codeLang = line.replace(/^[`~]+/, "").trim().toLowerCase();
       } else {
         inCode = false;
-        out.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+        out.push(codeBlockHtml(codeLang, code.join("\n")));
+        codeLang = "";
       }
       continue;
     }
@@ -144,18 +165,95 @@ function mdToHtml(md) {
     para.push(line.trim());
   }
   flushPara(); flushList();
-  if (inCode) out.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+  if (inCode) out.push(codeBlockHtml(codeLang, code.join("\n")));
   return out.join("\n");
+}
+
+let mermaidSeq = 0;
+function renderMermaidBlocks() {
+  if (state.mdSource) return;
+  document.querySelectorAll("#content .mermaid-block:not([data-rendered])").forEach((block) => {
+    block.dataset.rendered = "1";
+    const holder = block.querySelector(".mermaid-diagram");
+    const source = block.querySelector("pre").textContent;
+    if (!window.mermaid) {
+      holder.textContent = "Mermaid 未加载，展开下方查看源码";
+      block.querySelector("details").open = true;
+      return;
+    }
+    const id = `kb-mermaid-${++mermaidSeq}`;
+    Promise.resolve(window.mermaid.render(id, source))
+      .then(({ svg, bindFunctions }) => {
+        holder.innerHTML = svg;
+        if (bindFunctions) bindFunctions(holder);
+      })
+      .catch((err) => {
+        holder.textContent = `Mermaid 渲染失败：${err && err.message ? err.message : err}`;
+        block.querySelector("details").open = true;
+      });
+  });
 }
 
 function renderContent() {
   const data = state.currentNode;
-  if (!data) return;
+  if (!data || state.editing) return;
   $("content").innerHTML = state.mdSource
     ? `<pre class="md-source">${escapeHtml(data.body)}</pre>`
     : mdToHtml(data.body);
   $("md-toggle").textContent = state.mdSource ? "查看渲染" : "查看原文";
   $("md-toggle").setAttribute("aria-pressed", String(state.mdSource));
+  renderMermaidBlocks();
+}
+
+function setEditing(on) {
+  state.editing = on;
+  $("reader").classList.toggle("editing", on);
+  $("editor").hidden = !on;
+  $("md-toggle").hidden = on;
+  $("edit-btn").hidden = on;
+  $("cancel-btn").hidden = !on;
+  $("save-btn").hidden = !on;
+  if (!on) $("edit-status").textContent = "";
+}
+
+function beginEdit() {
+  if (!state.currentNode) return;
+  state.editDraft = state.currentNode.body;
+  $("editor").value = state.editDraft;
+  setEditing(true);
+  $("editor").focus();
+}
+
+function endEdit() {
+  if (hasUnsavedEdit() && !confirm("放弃未保存的修改？")) return;
+  setEditing(false);
+  renderContent();
+}
+
+function hasUnsavedEdit() {
+  return state.editing && $("editor").value !== state.editDraft;
+}
+
+async function saveEdit() {
+  const data = state.currentNode;
+  if (!data) return;
+  $("save-btn").disabled = true;
+  $("edit-status").textContent = "保存中…";
+  try {
+    await apiPost("/api/node", { path: data.path, body: $("editor").value });
+    state.editDraft = $("editor").value;
+    state.editing = false;
+    setEditing(false);
+    await openNode(data.path);
+    $("edit-status").textContent = "已保存";
+    setTimeout(() => {
+      if ($("edit-status").textContent === "已保存") $("edit-status").textContent = "";
+    }, 2500);
+  } catch (err) {
+    $("edit-status").textContent = `保存失败：${err.message}`;
+  } finally {
+    $("save-btn").disabled = false;
+  }
 }
 
 function renderStats(data) {
@@ -928,8 +1026,8 @@ function renderOverview() {
       if (!item.t.node) continue;
       const st = nodeStyle(item.t.node);
       const label = shortLabel(item.t.node.title || item.t.name);
-      parts.push(`<rect class="ov-node" x="${xOf(item)}" y="${yOf(item)}" width="${L.NODE_W}" height="${L.NODE_H}" rx="4" fill="${st.fill}" stroke="${st.stroke}" />`);
-      parts.push(`<text class="ov-label" x="${xOf(item) + 8}" y="${yOf(item) + L.NODE_H / 2 + 4}">${escapeHtml(label)}</text>`);
+      const path = item.t.node.path;
+      parts.push(`<g class="ov-node-group" data-path="${escapeHtml(path)}" tabindex="0" role="button" aria-label="打开正文：${escapeHtml(item.t.node.title || path)}，${escapeHtml(path)}"><title>${escapeHtml(item.t.node.title || path)} · ${escapeHtml(path)}</title><rect class="ov-node" x="${xOf(item)}" y="${yOf(item)}" width="${L.NODE_W}" height="${L.NODE_H}" rx="4" fill="${st.fill}" stroke="${st.stroke}" /><text class="ov-label" x="${xOf(item) + 8}" y="${yOf(item) + L.NODE_H / 2 + 4}">${escapeHtml(label)}</text></g>`);
     }
     canvas.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="全树概览">${parts.join("")}</svg>`;
   };
@@ -1198,6 +1296,7 @@ function renderMeta(data, section) {
 
 async function openNode(path) {
   if (!path) return;
+  if (path !== state.current && hasUnsavedEdit() && !confirm("正文有未保存的修改，确定放弃并离开吗？")) return;
   state.current = path;
   $("crumb").textContent = path;
   try {
@@ -1252,6 +1351,15 @@ function init() {
     state.mdSource = !state.mdSource;
     renderContent();
   });
+  $("edit-btn").addEventListener("click", beginEdit);
+  $("cancel-btn").addEventListener("click", endEdit);
+  $("save-btn").addEventListener("click", saveEdit);
+  $("editor").addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      saveEdit();
+    }
+  });
   if (window.ResizeObserver) {
     new ResizeObserver(() => {
       if (state.view === "graph" && state.graph && state.graph.data) drawGraph();
@@ -1280,6 +1388,18 @@ function init() {
     switchFocus(path).then(() => {
       if (state.graph.nodeByPath.has(path)) setKeyboardFocus(path);
     });
+  });
+  const overviewJump = (el) => {
+    const path = el && el.dataset && el.dataset.path;
+    if (!path) return;
+    setView("tree");
+    openNode(path);
+  };
+  $("overview-canvas").addEventListener("click", (e) => overviewJump(e.target.closest("[data-path]")));
+  $("overview-canvas").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    overviewJump(e.target.closest("[data-path]"));
   });
   let timer = null;
   $("search").addEventListener("input", () => {

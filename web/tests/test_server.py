@@ -1,3 +1,4 @@
+import http.client
 import json
 import sys
 import tempfile
@@ -93,6 +94,60 @@ class WebServerTests(unittest.TestCase):
                 self.assertEqual(json.loads(resp.read())["count"], 3)
             with urllib.request.urlopen(f"{base}/api/orphans") as resp:
                 self.assertEqual(json.loads(resp.read())["count"], 2)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+    def test_save_node_body(self):
+        path = "gtrees/demo/agent"
+        new_body = "# Agent\n\n## 更新\n\n新的正文。"
+        result = web.save_node_body(path, new_body)
+        self.assertEqual(result["path"], path)
+        md_path = ki.node_md(web.REPO / path)
+        text = md_path.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith('---\ndescription: "d"'))
+        self.assertIn(new_body, text)
+        self.assertEqual(web.node_detail(path)["body"], new_body)
+        with self.assertRaises(ValueError):
+            web.save_node_body("gtrees/demo/not-exist", "x")
+        with self.assertRaises(ValueError):
+            web.save_node_body(path, 123)
+
+    def test_http_write_and_assets(self):
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), web.Handler)
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        try:
+            payload = json.dumps({
+                "path": "gtrees/demo/agent",
+                "body": "# Agent\n\n写回测试。",
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                f"{base}/api/node", data=payload,
+                headers={"Content-Type": "application/json"}, method="POST",
+            )
+            with urllib.request.urlopen(req) as resp:
+                self.assertEqual(json.loads(resp.read())["path"], "gtrees/demo/agent")
+            body = ki.node_md(web.REPO / "gtrees/demo/agent").read_text(encoding="utf-8")
+            self.assertIn("写回测试。", body)
+            self.assertTrue(body.startswith('---\ndescription: "d"'))
+
+            conn = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=5)
+            conn.request(
+                "POST", "/api/node",
+                body=json.dumps({"path": "nope", "body": "x"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            bad_resp = conn.getresponse()
+            self.assertEqual(bad_resp.status, 400)
+            bad_resp.read()
+            conn.close()
+
+            with urllib.request.urlopen(f"{base}/vendor/mermaid.min.js") as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("javascript", resp.headers.get("Content-Type", ""))
+                self.assertGreater(len(resp.read()), 1_000_000)
         finally:
             httpd.shutdown()
             httpd.server_close()

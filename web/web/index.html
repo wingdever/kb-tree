@@ -48,10 +48,15 @@
       <div id="reader" class="reader">
         <div class="reader-bar">
           <button id="md-toggle" class="reader-toggle" type="button" aria-pressed="false">查看原文</button>
+          <button id="edit-btn" class="reader-toggle" type="button">编辑正文</button>
+          <button id="cancel-btn" class="reader-toggle" type="button" hidden>取消</button>
+          <button id="save-btn" class="reader-toggle primary" type="button" hidden>保存</button>
+          <span id="edit-status" class="edit-status" role="status" aria-live="polite"></span>
         </div>
         <article id="content" class="content">
           <p class="empty">从左侧目录树或搜索框开始。</p>
         </article>
+        <textarea id="editor" class="editor" spellcheck="false" aria-label="正文编辑" hidden></textarea>
       </div>
       <section id="graph" class="graph" hidden>
         <div class="graph-hint">滚轮缩放 · 拖拽平移 · 悬浮看摘要 · 单击换焦点 · 双击进正文</div>
@@ -65,6 +70,12 @@
     <aside class="meta" id="meta"></aside>
   </div>
 
+  <script src="/vendor/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default" });
+    }
+  </script>
   <script src="/app.js"></script>
 </body>
 </html>

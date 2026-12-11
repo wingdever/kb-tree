@@ -180,6 +180,38 @@ def node_detail(path: str) -> dict:
     }
 
 
+def save_node_body(path: str, body: str) -> dict:
+    """写回节点正文，保留原 front matter；只接受已索引的节点路径。"""
+    if not isinstance(body, str):
+        raise ValueError("正文必须是字符串")
+    nodes = load_nodes()
+    path = normalize_path(path, nodes)
+    target = ki.node_md(REPO / path)
+    if target is None:
+        raise ValueError(f"节点缺少 md: {path}")
+    resolved = target.resolve()
+    if REPO.resolve() not in resolved.parents:
+        raise ValueError("节点文件不在知识库内")
+
+    lines = resolved.read_text(encoding="utf-8").splitlines(keepends=True)
+    prefix = ""
+    if lines and lines[0].strip() == "---":
+        end = None
+        for idx in range(1, len(lines)):
+            if lines[idx].strip() == "---":
+                end = idx
+                break
+        if end is None:
+            raise ValueError("front matter 未闭合，拒绝写入")
+        prefix = "".join(lines[: end + 1]).rstrip("\r\n") + "\n\n"
+
+    new_text = prefix + body.rstrip("\n") + "\n"
+    tmp = resolved.with_name(resolved.name + ".tmp")
+    tmp.write_text(new_text, encoding="utf-8")
+    os.replace(tmp, resolved)
+    return {"path": path, "bytes": len(new_text.encode("utf-8"))}
+
+
 def _out_edges(path: str, graph: dict) -> list[dict]:
     out = graph.get("nodes", {}).get(path, {}).get("out", [])
     return [e for e in graph.get("edges", []) if e.get("source") == path and e.get("target") in out]
@@ -438,6 +470,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._file("app.js")
             elif path == "/style.css":
                 self._file("style.css")
+            elif path == "/vendor/mermaid.min.js":
+                self._file("vendor/mermaid.min.js")
             else:
                 self.send_error(404)
         except ValueError as exc:
@@ -446,7 +480,24 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"内部错误: {exc}"}, 500)
 
     def do_POST(self):
-        self.send_error(405)
+        if not self._local_ok():
+            self.send_error(403)
+            return
+        if urlparse(self.path).path != "/api/node":
+            self.send_error(405)
+            return
+        try:
+            length = int((self.headers.get("Content-Length") or "0").strip() or 0)
+            if length <= 0 or length > 10 * 1024 * 1024:
+                raise ValueError("请求体为空或过大")
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(payload, dict) or "body" not in payload:
+                raise ValueError("请求体必须是含 body 的 JSON 对象")
+            self._json(save_node_body(payload.get("path", ""), payload["body"]))
+        except ValueError as exc:
+            self._json({"error": str(exc)}, 400)
+        except Exception as exc:
+            self._json({"error": f"内部错误: {exc}"}, 500)
 
 
 def serve(host: str = "127.0.0.1", port: int = 8766, open_browser: bool = False):

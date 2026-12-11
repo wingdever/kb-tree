@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "description": "kb-tree Web UI 的前端依赖清单：web/web/vendor/ 被 .gitignore 忽略，本清单记录可拉取的开源组件地址与校验值。清单进 Git，组件不进 Git。",
+  "root_prefix": "web/web/vendor/",
+  "items": [
+    {
+      "id": "mermaid",
+      "collection": "web-vendor",
+      "title": "Mermaid 12.3.0",
+      "path": "web/web/vendor/mermaid.min.js",
+      "url": "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js",
+      "kind": "http_file",
+      "bytes": 5537838,
+      "sha256": "336df803d87a38b70a01e736e666c8f7601d2ce42f5e47c8fafe5d721074b9a3",
+      "verify": "sha256",
+      "license": "MIT，版权归 Mermaid 作者与贡献者；仅作本地前端依赖",
+      "note": "正文 mermaid 图渲染；升级时同时修改 url 中的版本号、bytes 与 sha256"
+    }
+  ]
+}

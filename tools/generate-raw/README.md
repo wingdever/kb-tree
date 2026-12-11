@@ -43,7 +43,8 @@ python3 tools/generate-raw/generate_raw.py fetch --force
 |---|---|
 | `id` | 稳定标识，`fetch --only` 用 |
 | `collection` | 分组，如 `agent-pdfs`、`agent-books` |
-| `path` | 目标路径，必须在 `raw/` 下 |
+| `root_prefix` | 清单级路径前缀，默认 `raw/`；条目 `path` 必须位于该前缀下，例如 Web 前端依赖用 `web/web/vendor/` |
+| `path` | 目标路径，必须在 `root_prefix` 下 |
 | `url` | 公开 http/https 地址 |
 | `kind` | `http_file` 或 `html_article` |
 | `bytes` / `sha256` | 可选校验值；稳定文件用 sha256，GitHub archive 等不稳定文件用 `verify: none` |

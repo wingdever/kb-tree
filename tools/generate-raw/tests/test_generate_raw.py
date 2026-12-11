@@ -20,6 +20,39 @@ class GenerateRawTests(unittest.TestCase):
             self.assertTrue(item["path"].startswith("raw/"))
             self.assertIn(item["verify"], {"sha256", "size", "none"})
 
+    def test_vendor_manifest_is_valid(self):
+        data = gr.load_manifest(ROOT / "web/vendor-manifest.json")
+        self.assertEqual(data["root_prefix"], "web/web/vendor/")
+        item = data["items"][0]
+        self.assertEqual(item["id"], "mermaid")
+        self.assertTrue(item["path"].startswith(data["root_prefix"]))
+        self.assertEqual(item["verify"], "sha256")
+        local = ROOT / item["path"]
+        if local.exists():
+            self.assertEqual(gr.sha256_file(local), item["sha256"])
+
+    def test_root_prefix_manifest(self):
+        manifest = {
+            "schema_version": 1,
+            "root_prefix": "web/web/vendor/",
+            "items": [{
+                "id": "lib",
+                "path": "web/web/vendor/lib.js",
+                "url": "https://example.com/lib.js",
+                "kind": "http_file",
+                "verify": "none",
+            }],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "manifest.json"
+            p.write_text(json.dumps(manifest), encoding="utf-8")
+            data = gr.load_manifest(p)
+            self.assertEqual(data["items"][0]["path"], "web/web/vendor/lib.js")
+            manifest["items"][0]["path"] = "raw/lib.js"
+            p.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(gr.ManifestError):
+                gr.load_manifest(p)
+
     def test_check_item_sha256(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
