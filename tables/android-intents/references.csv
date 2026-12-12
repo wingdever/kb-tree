@@ -1,3 +1,6 @@
 name,url,note
 Android Developers：Intent 类参考,https://developer.android.com/reference/android/content/Intent,动作常量与 extra 的权威定义
 Android Developers：Settings 类参考,https://developer.android.com/reference/android/provider/Settings,系统设置类动作常量
+Android Developers：意图与意图过滤器,https://developer.android.com/guide/components/intents-filters,动作的通用语义、匹配规则与安全提示
+Android Developers：包可见性用例,https://developer.android.com/training/basics/intents/package-visibility-use-cases,按动作声明 queries 的官方示例
+Android Developers：国内镜像,https://developer.android.google.cn/guide/components/intents-filters,同一站点的国内可访问域名，路径与英文站一致

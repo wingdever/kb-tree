@@ -1,3 +1,6 @@
 name,url,note
 Android Developers：应用基础与组件模型,https://developer.android.com/guide/components/fundamentals,组件、清单与进程模型
 Android Developers：平台版本与 API 级别,https://developer.android.com/guide/topics/manifest/uses-sdk-element,版本差异的行为变更入口
+Android Developers：开发者指南,https://developer.android.com/guide,组件、意图、权限、存储等机制的官方总入口
+Android Developers：API 参考,https://developer.android.com/reference,类、方法与权限常量的权威定义
+Android Developers：国内镜像,https://developer.android.google.cn/guide,同一站点的国内可访问域名，路径与英文站一致

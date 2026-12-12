@@ -2,3 +2,5 @@ name,url,note
 Android Developers：意图与意图过滤器,https://developer.android.com/guide/components/intents-filters,显式与隐式投递的安全差异
 Android Developers：应用安全最佳实践,https://developer.android.com/privacy-and-security/security-best-practices,导出组件、存储与权限的最小暴露面
 Android Developers：PendingIntent 可变性,https://developer.android.com/guide/components/intents-filters#PendingIntent,可变与不可变待处理意图的选择
+Android Developers：FileProvider 参考,https://developer.android.com/reference/androidx/core/content/FileProvider,content URI 授权与 FileProvider 的官方定义
+Android Developers：Intent 授权标志,https://developer.android.com/reference/android/content/Intent#FLAG_GRANT_READ_URI_PERMISSION,FLAG_GRANT_READ/WRITE_URI_PERMISSION 的语义

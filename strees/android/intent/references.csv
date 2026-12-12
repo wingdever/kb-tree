@@ -1,3 +1,5 @@
 name,url,note
 Android Developers：意图与意图过滤器,https://developer.android.com/guide/components/intents-filters,动作、类别、数据匹配与常见动作
 Android Developers：Intent 类参考,https://developer.android.com/reference/android/content/Intent,动作常量与 extra 的权威定义
+Android Developers：包可见性用例（含文本选区动作）,https://developer.android.com/training/basics/intents/package-visibility-use-cases,<queries> 声明方式与 PROCESS_TEXT 示例
+Android Developers：IntentFilter 类参考,https://developer.android.com/reference/android/content/IntentFilter,动作、类别、数据与优先级的匹配实现
