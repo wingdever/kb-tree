@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "安卓意图解析",
+  "volatility": "medium",
+  "verify": "adb cmd package query-activities、dumpsys package queries"
+}

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "文本选区动作",
+  "volatility": "medium",
+  "verify": "adb cmd package query-activities、设备上观察工具栏"
+}

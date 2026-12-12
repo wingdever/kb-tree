@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_SEND_MULTIPLE（分享多项内容）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_SEND_MULTIPLE"
+}

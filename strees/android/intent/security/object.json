@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "安卓意图安全",
+  "volatility": "medium",
+  "verify": "Android 安全文档、组件导出检查与渗透测试"
+}

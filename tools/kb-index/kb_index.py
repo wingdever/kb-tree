@@ -46,6 +46,8 @@ DEFAULT_TREES = (
     "strees/model-engineering",
     "strees/web-crawler",
     "tables/zero-to-one",
+    "strees/android",
+    "tables/android-intents",
 )
 DEFAULT_ORDER = 10
 DEFAULT_INDEX = REPO / "index"

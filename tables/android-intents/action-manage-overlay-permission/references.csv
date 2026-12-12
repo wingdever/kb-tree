@@ -1,0 +1,2 @@
+name,url,note
+Android Developers：Settings.ACTION_MANAGE_OVERLAY_PERMISSION,https://developer.android.com/reference/android/provider/Settings#ACTION_MANAGE_OVERLAY_PERMISSION,动作常量、extra 与权限的权威定义

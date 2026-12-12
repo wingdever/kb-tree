@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS（电池优化白名单）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+}

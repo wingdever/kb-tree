@@ -44,6 +44,20 @@ class ChildFanoutTests(unittest.TestCase):
         self.assertEqual(len(result["over"]), 1)
         self.assertEqual(len(result["stale"]), 1)
 
+    def test_tables_are_exempt(self):
+        items = [
+            {"path": "tables/demo", "count": 40, "children": []},
+            {"path": "tables/demo/entry", "count": 13, "children": []},
+        ]
+        result = cf.evaluate(items, {"max_children": 12, "entries": []}, 12)
+        self.assertEqual(result["over"], [])
+
+    def test_stale_table_exception_is_reported(self):
+        items = [{"path": "tables/demo", "count": 40, "children": []}]
+        exceptions = {"max_children": 12, "entries": [{"path": "tables/old", "max_children": 20, "reason": "旧"}]}
+        result = cf.evaluate(items, exceptions, 12)
+        self.assertEqual([x["path"] for x in result["stale"]], ["tables/old"])
+
 
 if __name__ == "__main__":
     unittest.main()

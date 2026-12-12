@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_WIRELESS_SETTINGS（无线与网络设置）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_WIRELESS_SETTINGS"
+}

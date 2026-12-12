@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_NFC_SETTINGS（NFC 设置）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_NFC_SETTINGS"
+}

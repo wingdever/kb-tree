@@ -1,0 +1,4 @@
+term,target
+意图,strees/android/intent
+角色,strees/android/intent/resolution
+分享,tables/android-intents/action-send

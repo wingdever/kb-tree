@@ -1,0 +1,3 @@
+name,url,note
+Android Developers：Intent 类参考,https://developer.android.com/reference/android/content/Intent,动作常量与 extra 的权威定义
+Android Developers：Settings 类参考,https://developer.android.com/reference/android/provider/Settings,系统设置类动作常量

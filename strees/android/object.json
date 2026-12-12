@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "安卓平台",
+  "volatility": "high",
+  "verify": "Android Developers 平台文档、设备实测与系统服务转储"
+}

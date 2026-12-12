@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_PROCESS_TEXT（处理选中文本）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_PROCESS_TEXT"
+}

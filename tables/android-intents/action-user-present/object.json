@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_USER_PRESENT（用户解锁）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_USER_PRESENT"
+}

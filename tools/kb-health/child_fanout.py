@@ -2,6 +2,7 @@
 """检查知识节点的直接子节点数量。
 
 默认阈值 12：超过阈值的节点应分组，或在 child-fanout-exceptions.json 登记例外并写明理由。
+`tables/` 下的表是清单型对象集合，子节点数量不受阈值限制：表按条目平铺，按名查找比分组更直接。
 只统计「目录 + 同名 md」的知识节点，不把普通文件夹、skills 或生成目录算成子节点。
 """
 from __future__ import annotations
@@ -20,23 +21,22 @@ DEFAULT_ROOTS = [
     "gtrees/human-society",
     "gtrees/engineered-artifacts",
     "gtrees/humanities-artifacts",
-    "tables/vendor-entity",
-    "tables/coding-agents",
-    "tables/learn-claude-code",
-    "tables/free-credit",
-    "tables/llm-hardware",
-    "tables/agent-jobs",
-    "tables/software-products",
-    "tables/platforms",
-    "tables/zero-to-one",
     "strees/software-engineering",
     "strees/agent-dev",
     "strees/rag",
     "strees/computer",
     "strees/model-engineering",
     "strees/web-crawler",
+    "strees/android",
     "specs/deepseek-api",
 ]
+
+# 清单型表不受子节点阈值约束：条目按名平铺，分组会打断按名检索。
+EXEMPT_PREFIXES = ("tables/",)
+
+
+def is_exempt(path: str) -> bool:
+    return any(path == prefix.rstrip("/") or path.startswith(prefix) for prefix in EXEMPT_PREFIXES)
 EXCEPTIONS = REPO / "skills/kb-tree/references/child-fanout-exceptions.json"
 
 
@@ -114,6 +114,8 @@ def evaluate(items: list[dict], exceptions: dict, max_children: int, roots: list
     over = []
     stale = []
     for item in items:
+        if is_exempt(item["path"]):
+            continue
         limit = max_children
         if item["path"] in entries:
             limit = int(entries[item["path"]].get("max_children", limit))
@@ -121,6 +123,9 @@ def evaluate(items: list[dict], exceptions: dict, max_children: int, roots: list
             reason = entries.get(item["path"], {}).get("reason", "")
             over.append({**item, "limit": limit, "reason": reason})
     for path, entry in entries.items():
+        if is_exempt(path):
+            stale.append({"path": path, "reason": "tables 已统一豁免，无需单独登记"})
+            continue
         if scope and not any(path == r or path.startswith(r + "/") for r in scope):
             continue
         if path not in {item["path"] for item in items}:

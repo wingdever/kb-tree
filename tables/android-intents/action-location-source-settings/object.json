@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_LOCATION_SOURCE_SETTINGS（定位设置）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_LOCATION_SOURCE_SETTINGS"
+}

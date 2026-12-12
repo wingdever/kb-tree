@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_CREATE_DOCUMENT（新建文档）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_CREATE_DOCUMENT"
+}

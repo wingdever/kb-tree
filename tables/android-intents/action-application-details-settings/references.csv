@@ -1,0 +1,2 @@
+name,url,note
+Android Developers：Settings.ACTION_APPLICATION_DETAILS_SETTINGS,https://developer.android.com/reference/android/provider/Settings#ACTION_APPLICATION_DETAILS_SETTINGS,动作常量、extra 与权限的权威定义

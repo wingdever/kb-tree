@@ -36,6 +36,8 @@ DEFAULT_TREES = [
     "strees/computer",
     "strees/model-engineering",
     "strees/web-crawler",
+    "strees/android",
+    "tables/android-intents",
     "specs/deepseek-api",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"

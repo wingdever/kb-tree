@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "安卓意图",
+  "volatility": "medium",
+  "verify": "Android Developers 意图文档、adb 查询与设备实测"
+}

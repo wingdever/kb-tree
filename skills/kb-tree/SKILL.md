@@ -241,6 +241,6 @@ name: "English Full Name"
 - [ ] `children.csv`（若有）表头为 `name,order`，`name` 是直接子目录名且为 kebab-case，`order` 为数字，无重名；表中可先写尚未建立的子目录。
 - [ ] 每个节点都有 `links.csv`，表头为 `term,target`；单个词或词形组至少一个词形能在正文找到，目标节点存在且不是自己。
 - [ ] 每个节点都有 `references.csv`，表头为 `name,url,note`；`name` 非空，`url` 为空或 http(s)，无重复来源。
-- [ ] 每个节点的直接子节点不超过 12 个；超过时先分组，确有必要才在 `references/child-fanout-exceptions.json` 登记例外并写明理由（`python3 tools/kb-health/child_fanout.py --strict`）。
+- [ ] 每个节点的直接子节点不超过 12 个；超过时先分组，确有必要才在 `references/child-fanout-exceptions.json` 登记例外并写明理由（`python3 tools/kb-health/child_fanout.py --strict`）。`tables/` 下的节点按名平铺成同构条目，不受该阈值约束，也不需要登记例外。
 - [ ] 清单型节点若有 `<节点名>.list.csv`，表头为 `name,group,source,url,note` 或 `name,group,source,url,note,size`，一行一个条目，`name` 不重复，`url` 为 http(s)，`size` 带计量对象且标明为估算。
 - [ ] 同一问题全树只有一个 `primary`，每条 `perspective` 都有 `owner` 且路径存在。

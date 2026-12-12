@@ -1,0 +1,4 @@
+name,url,note
+Android Developers：包可见性用例（显示自定义文本选择动作）,https://developer.android.com/training/basics/intents/package-visibility-use-cases,宿主需在 <queries> 声明 PROCESS_TEXT 才能看到处理器
+Android Developers：Intent.ACTION_PROCESS_TEXT,https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT,动作常量、EXTRA_PROCESS_TEXT 与只读标志
+Android Developers：应用角色,https://developer.android.com/guide/topics/permissions/roles,角色与按次分发动作的区别

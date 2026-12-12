@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_VIDEO_CAPTURE（录像）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_VIDEO_CAPTURE"
+}

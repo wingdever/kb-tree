@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_WEB_SEARCH（网络搜索）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_WEB_SEARCH"
+}

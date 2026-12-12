@@ -2,34 +2,9 @@
   "max_children": 12,
   "entries": [
     {
-      "path": "tables/vendor-entity",
-      "max_children": 26,
-      "reason": "供应商与实体目录按实体平铺，不按学科分组；26 个直接子节点是清单型结构，不是主题失控。"
-    },
-    {
-      "path": "tables/free-credit",
-      "max_children": 28,
-      "reason": "免费额度与厂商目录按供应方平铺，新增厂商会持续增加子节点；分组会破坏按平台检索。"
-    },
-    {
-      "path": "tables/coding-agents",
-      "max_children": 20,
-      "reason": "C 端 coding agent 产品目录，按产品平铺，适合作为可枚举清单。"
-    },
-    {
-      "path": "tables/llm-hardware",
-      "max_children": 14,
-      "reason": "AI 硬件按芯片家族平铺，厂商与架构差异大，合并会丢失选型粒度。"
-    },
-    {
       "path": "specs/deepseek-api",
       "max_children": 15,
       "reason": "单一厂商 API 的端点与能力分组，按接口族平铺便于逐端点核对字段。"
-    },
-    {
-      "path": "tables/learn-claude-code",
-      "max_children": 17,
-      "reason": "教程按章节平铺，章节顺序就是学习路径；再套一层目录会打断顺序。"
     },
     {
       "path": "strees/software-engineering",

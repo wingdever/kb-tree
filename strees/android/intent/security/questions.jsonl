@@ -1,0 +1,4 @@
+{"q": "导出的组件为什么等于公开 API？", "section": "导出与可见性"}
+{"q": "隐式意图怎么被恶意应用劫持？", "section": "隐式意图劫持"}
+{"q": "分享 content URI 时该授予什么权限？", "section": "URI 授权"}
+{"q": "PendingIntent 为什么会造成重定向？", "section": "待处理意图与重定向"}

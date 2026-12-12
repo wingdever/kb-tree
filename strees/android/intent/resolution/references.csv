@@ -1,0 +1,4 @@
+name,url,note
+Android Developers：意图与意图过滤器,https://developer.android.com/guide/components/intents-filters,动作、类别与数据匹配规则
+Android Developers：包可见性用例,https://developer.android.com/training/basics/intents/package-visibility-use-cases,<queries> 声明与文本选区动作示例
+Android Developers：应用角色,https://developer.android.com/guide/topics/permissions/roles,默认应用角色的归属与判定

@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "ACTION_LOCALE_CHANGED（语言与地区变化）",
+  "volatility": "medium",
+  "verify": "adb shell cmd package query-activities -a ACTION_LOCALE_CHANGED"
+}
