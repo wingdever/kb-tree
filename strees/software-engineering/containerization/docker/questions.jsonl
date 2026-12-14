@@ -13,3 +13,5 @@
 {"q": "OverlayFS 是什么？", "section": "OverlayFS：把多个目录叠成一个视图", "aliases": ["overlay2 是什么文件系统", "联合挂载 union mount"]}
 {"q": "lowerdir、upperdir、workdir 分别是什么？", "section": "OverlayFS：把多个目录叠成一个视图"}
 {"q": "OverlayFS 和快照文件系统有什么区别？", "section": "OverlayFS：把多个目录叠成一个视图", "aliases": ["为什么 Docker 默认用 overlay2 而不是 btrfs"]}
+{"q": "copy up 具体是怎么发生的？", "section": "copy up 逐帧", "aliases": ["改一个字节为什么要复制整个文件", "容器里改文件会不会影响镜像"]}
+{"q": "copy up 有什么代价？", "section": "copy up 逐帧"}
