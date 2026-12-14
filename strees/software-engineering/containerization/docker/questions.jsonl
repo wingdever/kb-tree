@@ -10,3 +10,6 @@
 {"q": "Docker 是限制了容器只能访问规定的文件吗？", "section": "文件系统：同一块磁盘，两套挂载视图"}
 {"q": "volume 和 bind mount 该选哪个？", "section": "文件系统：同一块磁盘，两套挂载视图", "aliases": ["-v 和 --mount 的区别", "数据怎么持久化"]}
 {"q": "为什么 rootless 模式下 bind mount 会报权限错误？", "section": "文件系统：同一块磁盘，两套挂载视图"}
+{"q": "OverlayFS 是什么？", "section": "OverlayFS：把多个目录叠成一个视图", "aliases": ["overlay2 是什么文件系统", "联合挂载 union mount"]}
+{"q": "lowerdir、upperdir、workdir 分别是什么？", "section": "OverlayFS：把多个目录叠成一个视图"}
+{"q": "OverlayFS 和快照文件系统有什么区别？", "section": "OverlayFS：把多个目录叠成一个视图", "aliases": ["为什么 Docker 默认用 overlay2 而不是 btrfs"]}

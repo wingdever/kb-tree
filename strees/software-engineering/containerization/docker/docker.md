@@ -95,6 +95,43 @@ PID namespace 只负责"看见谁"和"能给谁发信号"，它不阻断进程�
 
 把根挂成只读再加 `--tmpfs /tmp`，是让容器"只能写该写的地方"的实用做法：任何意外的原地修改会立刻报错，而不是悄悄写进可写层。
 
+## OverlayFS：把多个目录叠成一个视图
+
+OverlayFS 是 Linux 内核自带的**联合挂载文件系统**（union mount）。它不格式化磁盘、不管理块设备，也不产生自己的镜像文件；它做的事只有一件：把若干个已存在的目录叠成一个目录，对外呈现为一次挂载。
+
+```
+mount -t overlay overlay \
+  -o lowerdir=/l3:/l2:/l1,upperdir=/up,workdir=/work /merged
+```
+
+四个角色：
+
+| 角色 | 说明 | 谁在用 |
+|---|---|---|
+| `lowerdir` | 一个或多个只读层，**左边的优先**（靠前的层遮住靠后的） | 镜像的每一层 |
+| `upperdir` | 唯一的可写层，所有修改落在这里 | 容器的可写层 |
+| `workdir` | 内核内部暂存区，必须与 `upperdir` 同属一个文件系统 | Docker 自动建，users 不用管 |
+| `merged` | 叠加后的统一视图，就是挂载点 | 容器的 `/` |
+
+**四个基本动作**
+
+- **查找**：在 lowerdir 各层自上而下找第一个匹配，找不到再看 upperdir；目录则合并——上层与下层的同名目录内容会拼在一起。
+- **读**：直接读命中的那一层，不复制任何东西。
+- **写**：目标在下层时先做 **copy-up**——把整个文件复制到 upperdir，再在副本上写；之后读到的都是副本。
+- **删**：下层文件不能真删，于是在 upperdir 建一个 **whiteout**（字符设备 0/0，或 `trusted.overlay.whiteout` 扩展属性）把下层同名文件遮住；如果删的是整个下层目录，则给上层目录打 **opaque** 标记（`trusted.overlay.opaque=y`），让它完全遮住下层同名目录。
+
+**它不是快照，也不是 CoW 块设备。** 层与层之间共享的是"只读目录"，不是块或 extent；copy-up 是文件级整份复制。这带来三个实际后果：写放大（改一字节复制整份文件）、inode 号在 copy-up 后变化、可写层随写入单调增长且不会自动回收。
+
+**几个必须知道的限制**
+
+- `upperdir` 与 `workdir` 必须在同一文件系统上，且底层文件系统要支持 `d_type`；XFS 需 `ftype=1`，否则 overlay2 直接不可用。
+- 内核 3.18 起进入主线；早期版本对 overlay on overlay（在容器里再跑容器）支持不好。
+- 语义不是完整 POSIX：同一文件经 copy-up 后，先打开的只读 fd 与后来的 fd 可能指向不同 inode；部分 xattr 与 `NFS export` 需要额外开关（`index=on`、`nfs_export=on`）。
+- 数据库、大量随机写、频繁改大文件的负载不适合放在可写层，应换成 volume。
+- rootless 场景下内核 overlay 需要较新的 user namespace 支持，不满足时用 `fuse-overlayfs` 在用户态实现同样的联合视图，性能略低。
+
+**为什么 Docker 默认选它**：不需要预先格式化专用分区，任何支持 `d_type` 的 ext4/XFS 都能用；启动容器不复制任何数据，只建一个空 upperdir，所以秒级甚至更快；多个容器共享同一批只读层，省磁盘也省 page cache。代价就是 copy-up 与可写层增长——`docker system df` 看到的镜像/容器占用，本质上就是这些目录的磁盘用量。
+
 ## 平台组成
 
 - **Docker Engine**：构建与运行容器的核心运行时。

@@ -9,3 +9,5 @@ docker container run 的 --ipc 与 --pid,https://docs.docker.com/reference/cli/d
 OverlayFS 存储驱动,https://docs.docker.com/storage/storagedriver/overlayfs-driver/,lowerdir/upperdir/merged 三层与 copy-up 的官方说明
 Docker 存储总览,https://docs.docker.com/storage/,volume、bind mount、tmpfs 三类挂载的选择依据
 绑定挂载,https://docs.docker.com/storage/bind-mounts/,宿主路径映射、ro 选项与安全影响
+Linux 内核文档：OverlayFS,https://docs.kernel.org/filesystems/overlayfs.html,lowerdir/upperdir/workdir 语义、copy-up、whiteout 与 opaque 的权威定义
+fuse-overlayfs,https://github.com/containers/fuse-overlayfs,无特权场景下的用户态联合文件系统实现
