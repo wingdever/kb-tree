@@ -1,6 +1,6 @@
 ---
-description: "Docker: a platform for building, running and shipping containerized applications, with Dockerfile, images, Compose and Engine"
-描述: "Docker：构建、运行与交付容器化应用的平台，含 Dockerfile、镜像、Compose 与 Engine"
+description: "Docker: build, run and ship containerized apps; images, Compose, Engine, plus the host-container boundary and cross-boundary IPC"
+描述: "Docker：构建、运行与交付容器化应用的平台，含 Dockerfile、镜像、Compose、Engine，以及容器内外的通道与跨边界通信"
 name: "Docker"
 名称: "Docker"
 ---
@@ -26,6 +26,42 @@ Docker 官方定义容器为「计算机上的一个普通进程，例如 Node.j
 - **启动与体积**：没有 guest OS 要启动，所以容器约 1 秒内启动、体积更小，一台机器能跑很多个。
 - **隔离强度**：VM 更强——容器靠共享的内核彼此分隔，VM 靠 hypervisor 创建的硬件边界分隔。
 - **实践中共存**：云服务器通常是 VM，每个 VM 上跑很多容器；macOS/Windows 上 Docker Desktop 会在它管理的一个小型 Linux VM 里跑 Linux 容器，因为 Linux 容器需要共享 Linux 内核。
+
+## 内外边界：六条通道
+
+容器不是一只盒子，边界是一组**视图**（namespaces）加一组**限额**（cgroups）。容器里的进程就是宿主机上的普通进程，被换了视图、被限了资源；凡需要内外交换的东西，都必须走一条显式通道。判断隔离够不够，只需数这些通道各被打开多少。
+
+| 通道 | 机制 | 默认状态 | 风险 |
+|---|---|---|---|
+| 内核 | 共享宿主机内核，容器内没有自己的内核，系统调用直通宿主 | 完全连通 | 内核漏洞即逃逸；容器不宜作为强多租户隔离 |
+| 进程 | 容器进程在宿主 `ps` 可见；PID namespace 只让它"以为"自己是 PID 1；`docker exec` 是在同一组 namespace 里再起一个进程 | 单向可见：宿主看得见里面，里面看不见外面 | `--pid=host` 会拆掉这层视图 |
+| 文件系统 | 镜像只读层与可写层落在宿主 `/var/lib/docker/overlay2`；bind mount 直接映射宿主路径；volume 落在 `/var/lib/docker/volumes` | 默认不连通，只有挂载点连通 | 挂宿主目录等于把宿主文件交给容器；容器改文件即改宿主文件 |
+| 网络 | 独立 netns，veth 一对连到 `docker0` 网桥；出方向 MASQUERADE 做 NAT，`-p` 发布端口是 DNAT | 出通、入不通（单边默认） | 容器可主动访问宿主与内网，是横向移动的常见起点 |
+| 资源 | cgroups 限 CPU、内存、PID 数；超内存由宿主 OOM killer 杀进程 | 只限不断 | 不设 limits 时一个容器能拖垮整机 |
+| 日志与设备 | stdout/stderr 由日志驱动写到宿主；`/dev` 只暴露子集；capabilities、seccomp、AppArmor 收窄系统调用 | 日志单向出，设备默认不进 | 挂 `/var/run/docker.sock` 等于交出宿主 root；`--privileged` 基本拆掉边界 |
+
+还有两处容易被漏掉：时间与主机名来自宿主内核，容器改不了，`/etc/hosts`、`/etc/resolv.conf` 由 Docker 注入；内核参数分两类，`net.*`、`ipc.*`、`uts.*` 是 namespaced 的，容器里改不影响宿主，而 `vm.max_map_count`、`kernel.core_pattern` 是宿主全局的，容器里改会改到整台机器。
+
+## 进程隔离与跨边界通信
+
+PID namespace 只负责"看见谁"和"能给谁发信号"，它不阻断进程间通信。通信能力由 **namespace 组合 + 挂载 + capabilities** 共同决定，单看"进程隔离"会得出错误结论。
+
+**被隔离掉的**：
+
+- System V 信号量/消息队列与 POSIX 消息队列走 IPC namespace，默认每个容器一套，互不可见；`--ipc=host` 或 `--ipc=container:<id>` 才会共享。
+- 共享内存默认是独立的 `/dev/shm`（tmpfs，常见上限 64 MB），跨容器看不到同一块。
+- 抽象 Unix socket（`@name` 形式）属于网络命名空间，只有 `--network=host` 才与宿主共享。
+- 信号只能发给同 PID namespace 里的进程，容器内看不到宿主 PID，所以不能"按 PID 直接杀"。
+- `ptrace` 默认没有 `CAP_SYS_PTRACE`，附加不到别的 namespace 里的进程。
+
+**仍然连通的**：
+
+- **文件是最大的桥**：普通 Unix socket 是一个文件，只要 socket 文件通过 bind mount 出现在容器里，跨边界通信就成立。`/var/run/docker.sock`、dbus、ssh-agent 都属于这一类——挂进去等于把对应服务的控制权交出去。
+- **TCP/UDP** 是跨 netns 的正路：veth 加网桥加 NAT，容器能主动连宿主服务；Linux 上要访问宿主自身，需 `--add-host=host.docker.internal:host-gateway`，Docker Desktop 已内置该名字。
+- **文件描述符传递**：`SCM_RIGHTS` 可以经 Unix socket 把 fd 交给另一个进程，`memfd` 这类无路径共享内存就靠它跨界，绕过文件系统检查。
+- **信号并非绝对安全**：默认未启用 user namespace 重映射时，容器内 root 仍带 `CAP_KILL`，若知道宿主 PID，可以直接杀掉宿主进程。`--pid=host` 更进一步，把整张进程表交给容器看。
+
+所以"进程隔离"挡的是**发现与命名**，不是通信本身；想真正切断，要同时收掉挂载点（不挂 socket、不挂宿主目录）、限制网络模式、砍掉 capabilities，而不是只靠 namespace。
 
 ## 平台组成
 
@@ -76,3 +112,6 @@ docker rmi <image>           # 删除指定镜像
 - 镜像烘焙密钥，或把明文凭据打进层。
 - 数据写进容器可写层而非 volume，容器替换时数据丢失。
 - 用 Compose 跑多容器本地环境，却把这套配置直接当生产编排方案。
+- 把 `/var/run/docker.sock` 或 ssh-agent 的 socket 挂进容器，等于开了一条受信任的后门。
+- 用 `--ipc=host` 图省事，把信号量与共享内存直接摊给宿主。
+- 以为 PID namespace 能挡住杀进程，忽略容器内 root 仍持有 `CAP_KILL`。
