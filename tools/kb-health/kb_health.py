@@ -186,7 +186,12 @@ def analyze_nodes(tree_roots: list[Path], today: dt.date | None = None, review_p
 
     zero_out = {p for p in known if out_count[p] == 0}
     zero_in = {p for p in known if in_count[p] == 0}
-    isolated = zero_out & zero_in
+    # 根节点不需要入边：树根是入口，由上层导航（Web / MCP / 索引）直达，
+    # 不计入“双向皆零”。判据只看是否等于某棵树的根目录。
+    root_paths = {rel_repo(r) for r in tree_roots if r.exists()}
+    isolated_all = zero_out & zero_in
+    isolated = isolated_all - root_paths
+    isolated_roots = sorted(isolated_all & root_paths)
 
     names = defaultdict(list)
     for n in nodes:
@@ -267,6 +272,7 @@ def analyze_nodes(tree_roots: list[Path], today: dt.date | None = None, review_p
             "empty_links": len(zero_out),
             "zero_in": len(zero_in),
             "isolated": len(isolated),
+            "isolated_roots_exempt": len(isolated_roots),
             "duplicate_names": len(duplicates),
             "no_references": len(no_ref),
             "volatile_like": len(volatile),
@@ -306,6 +312,7 @@ def analyze_nodes(tree_roots: list[Path], today: dt.date | None = None, review_p
             "overdue": overdue,
             "bad_targets": bad_targets[:50],
             "no_references": no_ref[:50],
+            "isolated_root_exempt": isolated_roots,
         },
     }
     failures = []
@@ -338,7 +345,7 @@ def render(report: dict, top: int) -> str:
         f"- 节点：{t['nodes']}",
         f"- 问题：{t['questions']}，带 aliases {t['question_aliases']}（{t['alias_pct']}%）",
         f"- object.json：{t['objects']}/{t['nodes']}（{t['object_pct']}%）",
-        f"- links 边：{t['links']}，仅表头 {t['empty_links']}，零入边 {t['zero_in']}，双向皆零 {t['isolated']}",
+        f"- links 边：{t['links']}，仅表头 {t['empty_links']}，零入边 {t['zero_in']}，双向皆零 {t['isolated']}（根节点豁免 {t['isolated_roots_exempt']}）",
         f"- 重复标题：{t['duplicate_names']} 组",
         f"- 无来源索引：{t['no_references']}",
         f"- 高波动候选：{t['volatile_like']}",

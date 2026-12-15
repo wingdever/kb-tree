@@ -44,6 +44,26 @@ class KbHealthTests(unittest.TestCase):
             self.assertEqual(report["totals"]["questions"], 4)
             self.assertEqual(report["totals"]["question_aliases"], 2)
 
+    def test_tree_root_is_exempt_from_isolated(self):
+        """树根是入口，没有入边也不算“双向皆零”；子节点仍然要算。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "trees/demo"
+            root.mkdir(parents=True)
+            (root / "demo.md").write_text(
+                '---\ndescription: "d"\n描述: "d"\nname: "Demo"\n名称: "Demo"\n---\n\n# Demo\n\n## 定义\n\n内容\n',
+                encoding="utf-8",
+            )
+            (root / "references.csv").write_text("name,url,note\n", encoding="utf-8")
+            (root / "questions.jsonl").write_text(json.dumps({"q": "a"}, ensure_ascii=False) + "\n", encoding="utf-8")
+            (root / "links.csv").write_text("term,target\n", encoding="utf-8")
+            write_node(root, "orphan", "Orphan", [{"q": "b"}])
+            report = kh.analyze_nodes([root])
+            self.assertEqual(report["totals"]["nodes"], 2)
+            self.assertEqual(report["totals"]["zero_in"], 2)
+            self.assertEqual(report["totals"]["isolated"], 1)
+            self.assertEqual(report["totals"]["isolated_roots_exempt"], 1)
+            self.assertEqual(report["problems"]["isolated_root_exempt"], [root.as_posix()])
+
     def test_core_metrics_empty_without_inbound(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "trees/demo"

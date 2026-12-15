@@ -79,7 +79,7 @@ MCP `search_nodes` 的 `scenario` 与 `strict` 参数同口径；`strict` 为 tr
 - 节点 714，links 边 1,183，仅有表头的 links 168；索引 alias 3,297。
 - 问题 3,297，带 aliases 1,162（35.2%）。
 - `object.json` 372/714（52.1%）。
-- 零入边 327，双向皆零 46（其中 6 个 gtrees 骨架根、16 个 Tier C 卡片）。
+- 零入边 327；双向皆零 40（树根 6 个按口径豁免，剩余多为 Tier C 卡片与新骨架子节点）。
 - 复查队列 50，逾期 0；引用可达 49/50（`tables/coding-agents/cursor` 502）。
 - 核心 34：aliases 97.1%，object 100.0%，孤立 0。
 - 55 条评测：recall@5 1.0，MRR 1.0，章节命中 1.0，引用支撑 1.0，失败 0。

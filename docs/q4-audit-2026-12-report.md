@@ -8,7 +8,7 @@
 
 1. **核心集合该换人，已经换了。** 旧核心以 `trees/computer` 为中心；七层重构后经济系统、安卓意图、软件工程成为新枢纽。按“Top 30 入度 + 10 个基础节点”重选得到 34 个，补齐 aliases 后 strict 从 **FAIL 转 PASS**（核心 aliases 67.6% → 97.1%）。
 2. **检索还准。** 55 条评测 recall@5 1.0、MRR 1.0、章节命中 1.0、引用支撑 1.0、失败 0。唯一失败的 H15 是评测集本身写错了期望章节，已修正。
-3. **孤立卡片的停损线要上移。** 双向皆零从 16 涨到 56，主因不是内容退步，而是七层重构新增了 6 个没有入边的 gtrees 骨架根节点。本轮修掉 10 张安卓意图卡，剩 46；其中 6 个是根节点，属于“骨架尚未接线”，需要一次性决定口径。
+3. **孤立卡片的停损线要上移。** 双向皆零从 16 涨到 56，主因不是内容退步，而是七层重构新增了 6 个没有入边的 gtrees 骨架根节点。本轮修掉 10 张安卓意图卡，剩 46；其中 6 个是树根。用户已确认“根节点不需要入边”，口径落到 `kb_health.py` 后孤立为 **40**。
 4. **真正的债务是“有断言却无来源”的 30 个节点**，不是长度、不是重复。这是下一阶段的主攻方向。
 
 ## 1. 执行清单
@@ -47,7 +47,7 @@
 | `links.csv` 边 | 873 | 1,173 | 1,183 |
 | 仅有表头的 links | 139 | 178 | 168 |
 | 零入边 | 263 | 327 | 327 |
-| **双向皆零** | **16** | **56** | **46** |
+| **双向皆零** | **16** | **56** | **40**（根节点豁免 6） |
 | 重复标题 | 0 | 0 | 0 |
 | 无来源索引 | 28 | 61 | 61 |
 | 高波动候选 | 275 | 303 | 303 |
@@ -153,7 +153,7 @@
 
 旧基线里“28 个多为父节点”的判断已经不成立：新增债务集中在七层重构新树（software-engineering 子枝、gtrees 学科页）和 `tables/agent-jobs`。**处理方式：本轮只列出、不批量补**，因为补来源必须逐条核对事实，属于内容工作，不在审计范围内。
 
-## 8. 孤立节点：56 → 46
+## 8. 孤立节点：56 → 46 → 40（根节点豁免）
 
 修掉的 10 个是 `tables/android-intents` 卡片：`action-insert`、`action-edit`、`action-locale-changed`、`action-open-document-tree`、`action-video-capture`、`action-create-document`、`action-open-document`、`action-user-present`、`action-call`、`action-sendto`。成因：生成脚本只在正文出现“意图”二字时才写 links 行，这 10 张卡正文恰好没有该词，`links.csv` 只剩表头。已给正文补一句“……，是跨应用的标准意图动作。”并加 `意图,strees/android/intent`；`lint.py tables/android-intents` 复检 0 错 0 警，links 条目 31 → 41。
 
@@ -172,7 +172,9 @@
 | `gtrees/human-society`（ethics、political-system） | 2 | 新骨架 |
 | `strees/agent-dev`（agent-functions、community-agent） | 2 | 功能页未接线 |
 
-结论：46 里 **34 个来自七层重构的新骨架**，9 + 7 = 16 个是早已停损的 Tier C 卡片。所以“孤立从 16 涨到 56”不是治理退步，而是基线口径没跟上结构变化。**需要用户决策的只有一件事：新骨架的根节点要不要靠 `links.csv` 接入，还是承认“根节点不需要入边”（见第 13 节）。**
+结论：46 里 **34 个来自七层重构的新骨架**，9 + 7 = 16 个是早已停损的 Tier C 卡片。所以“孤立从 16 涨到 56”不是治理退步，而是基线口径没跟上结构变化。
+
+**口径已定（2026-12-15 用户确认）**：树根是入口，由 Web / MCP / 索引直达，不需要 `links.csv` 入边。`kb_health.py` 新增 `root_paths` 判定与 `isolated_roots_exempt` 字段，并从 `isolated` 中扣除，孤立数 46 → **40**。豁免的 6 个是 `gtrees/formal-structure`、`gtrees/physical-world`、`gtrees/biological-world`、`gtrees/agentive-perceptual-systems`、`gtrees/engineered-artifacts`、`gtrees/humanities-artifacts`。剩下 40 个是真实的“未接线”节点，仍然要按 Tier C 停损线管理。
 
 ## 9. 近重复
 
@@ -239,8 +241,8 @@
 | # | 事项 | 我的建议 | 影响面 |
 |---|---|---|---|
 | 1 | `tables/android-intents/android-intents.md` 第 21 行的 40 行总表超出“表格 ≤30 行”阈值 | 按 `tables/` 已豁免处理（用户此前明确认可“表根页写满 40 行”）；若坚持阈值则迁到 `list.csv` | 1 个文件 |
-| 2 | 46 个孤立里 6 个 gtrees 根节点（`formal-structure`、`physical-world`、`biological-world`、`agentive-perceptual-systems`、`engineered-artifacts`、`humanities-artifacts`） | 承认“根节点不需要入边”，把停损线从“16”改成“Tier C 卡片 16 + 根节点豁免”，避免每季重复解释同一批节点 | 健康度口径 |
-| 3 | 是否给 `gtrees` 新骨架补根级 `links.csv`（生物世界 8、人文制品 6、物理世界 4 等） | 同 #2，先定口径再动，否则补完下季又会新增骨架 | 约 34 个节点 |
+| 2 | ~~gtrees 根节点算不算孤立~~ | **已确认：根节点不需要入边**；已实现到 `kb_health.py`，孤立 46 → 40，并补单测 | 已闭环 |
+| 3 | ~~是否给 gtrees 新骨架补根级 `links.csv`~~ | 由 #2 的口径直接派生：**不补**。只补有真实上游关系的子节点 | 已闭环 |
 | 4 | 剩余 30 个“有断言却无来源”节点是否纳入下一阶段 | 建议纳入，优先 `strees/software-engineering/*` 五页 + `tables/agent-jobs/*` 五页 | 内容工作，非审计 |
 | 5 | `strees/software-engineering/software-ecosystem/agent/agent.md` 残句“本页不重复。” | 单独一次提交修句子，改成“不重复价值网分析”这类不带节点名的写法 | 1 行 |
 | 6 | 303 个高波动中 253 个在复检队列外 | 维持不扩队列；只要求“正文提到价格/额度/API 就必须写截至日期” | 全库写法约束 |
