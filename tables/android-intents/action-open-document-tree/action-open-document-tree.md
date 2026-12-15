@@ -7,7 +7,7 @@ name: "Open Document Tree Intent"
 
 # 选择目录（ACTION_OPEN_DOCUMENT_TREE）
 
-`ACTION_OPEN_DOCUMENT_TREE` 让用户选择一个目录，把整棵子树的访问权授予应用，API 21 起可用。
+`ACTION_OPEN_DOCUMENT_TREE` 让用户选择一个目录，把整棵子树的访问权授予应用，API 21 起可用，是跨应用的标准意图动作。
 
 ## 方向
 

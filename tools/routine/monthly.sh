@@ -13,22 +13,22 @@ mkdir -p reports
   echo
   echo "## 周检"
   echo '```text'
-  bash tools/routine/weekly.sh
+  bash tools/routine/weekly.sh || echo "（周检未全绿，见上）"
   echo '```'
   echo
   echo "## 重复与近重复"
   echo '```text'
-  python3 tools/routine/near_duplicates.py --top 20
+  python3 tools/routine/near_duplicates.py --top 20 || true
   echo '```'
   echo
   echo "## 链接图"
   echo '```text'
-  python3 tools/links-graph/links_graph.py --top 20
+  python3 tools/links-graph/links_graph.py --top 20 || true
   echo '```'
   echo
   echo "## 健康度"
   echo '```text'
-  python3 tools/kb-health/kb_health.py
+  python3 tools/kb-health/kb_health.py || true
   echo '```'
 } >"$REPORT" 2>&1
 

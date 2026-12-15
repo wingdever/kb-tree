@@ -9,18 +9,28 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 
-def node_dirs(root):
+DEFAULT_ROOTS = ("gtrees", "strees", "tables", "specs")
+
+
+def node_dirs(roots):
     nodes = set()
-    for md in root.rglob("*.md"):
-        if md.stem == md.parent.name:
-            nodes.add(str(md.parent.relative_to(REPO)))
+    for root in roots:
+        for md in root.rglob("*.md"):
+            if md.stem == md.parent.name:
+                nodes.add(str(md.parent.relative_to(REPO)))
     return nodes
 
 
-def load_graph(root):
-    nodes = node_dirs(root)
+def load_graph(roots):
+    nodes = node_dirs(roots)
     edges = []
     broken = []
+    for root in roots:
+        edges, broken = _scan_links(root, nodes, edges, broken)
+    return nodes, edges, broken
+
+
+def _scan_links(root, nodes, edges, broken):
     for fp in root.rglob("links.csv"):
         source = str(fp.parent.relative_to(REPO))
         try:
@@ -38,7 +48,7 @@ def load_graph(root):
                 broken.append((source, target, "目标节点不存在"))
                 continue
             edges.append({"source": source, "term": term, "target": target})
-    return nodes, edges, broken
+    return edges, broken
 
 
 def degree(nodes, edges):
@@ -91,19 +101,23 @@ def stats(nodes, edges, broken, top):
 
 def main():
     ap = argparse.ArgumentParser(description="统计和查询 links.csv 对象级词项图")
-    ap.add_argument("root", nargs="?", default="trees", help="要分析的树根，默认 trees")
+    ap.add_argument("root", nargs="?", default=None,
+                    help="要分析的单一树根；省略时扫 gtrees/strees/tables/specs")
     ap.add_argument("--node", help="查看某个节点的入边与出边，路径相对仓库根")
     ap.add_argument("--json", metavar="PATH", help="把 nodes/edges/stats 写到 JSON 文件")
     ap.add_argument("--top", type=int, default=12, help="排行榜与示例条数，默认 12")
     args = ap.parse_args()
 
-    root = Path(args.root)
-    if not root.is_absolute():
-        root = REPO / root
-    if not root.exists():
-        raise SystemExit(f"根目录不存在: {root}")
+    if args.root:
+        root = Path(args.root)
+        roots = [root if root.is_absolute() else REPO / root]
+    else:
+        roots = [REPO / name for name in DEFAULT_ROOTS]
+    for root in roots:
+        if not root.exists():
+            raise SystemExit(f"根目录不存在: {root}")
 
-    nodes, edges, broken = load_graph(root)
+    nodes, edges, broken = load_graph(roots)
     if args.node:
         show_node(nodes, edges, args.node)
         return
@@ -111,7 +125,7 @@ def main():
     if args.json:
         out, inc = degree(nodes, edges)
         data = {
-            "root": str(root.relative_to(REPO)),
+            "root": [str(r.relative_to(REPO)) for r in roots],
             "nodes": sorted(nodes),
             "edges": edges,
             "stats": {

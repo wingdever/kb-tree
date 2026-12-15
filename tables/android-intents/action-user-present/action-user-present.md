@@ -7,7 +7,7 @@ name: "User Present Intent"
 
 # 用户解锁（ACTION_USER_PRESENT）
 
-`ACTION_USER_PRESENT` 在用户解锁设备后广播，常用于恢复提醒与刷新会话状态。
+`ACTION_USER_PRESENT` 在用户解锁设备后广播，常用于恢复提醒与刷新会话状态，是跨应用的标准意图动作。
 
 ## 方向
 

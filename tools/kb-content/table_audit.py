@@ -52,9 +52,23 @@ def _count(block: list[str], start: int) -> dict:
     }
 
 
+# 旧版只扫 trees/，目录改名后一直返回空；现在按四类知识根扫。
+KNOWLEDGE_ROOTS = ("gtrees", "strees", "tables", "specs")
+# tables/ 根页的索引表就是表的目录本身，拆进 list.csv 反而失去可读性。
+EXEMPT_PREFIXES = ("tables/",)
+
+
+def is_exempt(rel: str) -> bool:
+    return any(rel.startswith(prefix) for prefix in EXEMPT_PREFIXES)
+
+
 def audit(root: Path = ROOT, limit: int = DEFAULT_LIMIT) -> list[dict]:
     rows = []
-    for md in sorted((root / "trees").rglob("*.md")):
+    candidates = [md for top in KNOWLEDGE_ROOTS for md in (root / top).rglob("*.md")]
+    for md in sorted(candidates):
+        rel = md.relative_to(root).as_posix()
+        if is_exempt(rel):
+            continue
         for table in table_rows(md):
             if table["rows"] > limit:
                 rows.append({

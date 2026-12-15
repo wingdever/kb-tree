@@ -7,7 +7,7 @@ name: "Locale Changed Intent"
 
 # 语言与地区变化（ACTION_LOCALE_CHANGED）
 
-`ACTION_LOCALE_CHANGED` 在系统语言或地区变化时广播，应用据此刷新资源与缓存。
+`ACTION_LOCALE_CHANGED` 在系统语言或地区变化时广播，应用据此刷新资源与缓存，是跨应用的标准意图动作。
 
 ## 方向
 

@@ -1,7 +1,7 @@
 ---
 description: "Law as an academic discipline: its object, methods, branches and boundaries."
 描述: "作为学科的法学：研究对象、方法、分支与边界。"
-name: "Law"
+name: "Legal Studies"
 名称: "法学"
 ---
 

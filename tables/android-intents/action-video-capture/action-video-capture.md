@@ -7,7 +7,7 @@ name: "Video Capture Intent"
 
 # 录像（ACTION_VIDEO_CAPTURE）
 
-`ACTION_VIDEO_CAPTURE` 调用相机应用录制视频，可以请求质量档位、时长与文件大小上限。
+`ACTION_VIDEO_CAPTURE` 调用相机应用录制视频，可以请求质量档位、时长与文件大小上限，是跨应用的标准意图动作。
 
 ## 方向
 

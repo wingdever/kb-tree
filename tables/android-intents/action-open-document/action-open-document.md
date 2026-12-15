@@ -7,7 +7,7 @@ name: "Open Document Intent"
 
 # 打开文档（ACTION_OPEN_DOCUMENT）
 
-`ACTION_OPEN_DOCUMENT` 通过系统文件选择器（SAF）打开已有文档，返回可持久授权的 `content://` URI，是安卓推荐的文档访问方式。
+`ACTION_OPEN_DOCUMENT` 通过系统文件选择器（SAF）打开已有文档，返回可持久授权的 `content://` URI，是安卓推荐的文档访问方式，是跨应用的标准意图动作。
 
 ## 方向
 

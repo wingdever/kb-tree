@@ -28,9 +28,15 @@ def body_hash(body: str) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
+def meta_files():
+    """知识文件所在的四类根目录；旧版只扫 trees/，已随目录改名失效。"""
+    for top in ("gtrees", "strees", "tables", "specs"):
+        yield from ROOT.joinpath(top).rglob("*.md")
+
+
 def load_nodes():
     nodes = []
-    for md in ROOT.joinpath("trees").rglob("*.md"):
+    for md in meta_files():
         if md.stem != md.parent.name:
             continue
         text = md.read_text(encoding="utf-8")

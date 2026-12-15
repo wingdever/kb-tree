@@ -7,7 +7,7 @@ name: "Create Document Intent"
 
 # 新建文档（ACTION_CREATE_DOCUMENT）
 
-`ACTION_CREATE_DOCUMENT` 让用户指定位置与文件名新建一份文档，返回新文档的 `content://` URI，适合导出与另存为。
+`ACTION_CREATE_DOCUMENT` 让用户指定位置与文件名新建一份文档，返回新文档的 `content://` URI，适合导出与另存为，是跨应用的标准意图动作。
 
 ## 方向
 

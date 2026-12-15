@@ -7,7 +7,7 @@ name: "Sendto Intent"
 
 # 按协议发送（ACTION_SENDTO）
 
-`ACTION_SENDTO` 向指定 scheme 的应用发送内容，最典型的是 `mailto:` 与 `smsto:`，它比 `ACTION_SEND` 更精确。
+`ACTION_SENDTO` 向指定 scheme 的应用发送内容，最典型的是 `mailto:` 与 `smsto:`，它比 `ACTION_SEND` 更精确，是跨应用的标准意图动作。
 
 ## 方向
 
