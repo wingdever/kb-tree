@@ -90,6 +90,12 @@ description: 按树状知识树规范构建/扩展离线学习资料库（如 ag
 
 编写或校验时，用 Read 打开 `${CODEBUDDY_SKILL_DIR}/references/object-json.md`，按其中的判定顺序、硬规则与字段取值执行。
 
+## 附属根来源 lineage.json
+
+树与表作为顶层根另立时，根目录可放一份 `lineage.json` 登记类属来源。它属于 C 层附属文件，不是知识节点，不套四字段 front matter，缺失合法；巡检会校验字段完整性、`relation` 枚举与 `parent` 目录存在性。
+
+字段为 `parent`（相对仓库根的知识节点目录）、`relation`（`is-a` / `instance-of` / `aspect-of`）、`reason`（另立根而非挂在父下的理由），可选 `alternatives` 数组记录次归属。它只作类属坐标，不参与场景闭包、词项链接与索引传播，也不改变正文自足与目录层级。
+
 ## 附属次序 children.csv
 
 父目录可放一份 `children.csv`，登记直接子目录的展示序号。它属于 C 层附属文件，不是知识节点，不套四字段 front matter，缺失合法；文件存在时也不限制还能有哪些子目录。
@@ -238,6 +244,7 @@ name: "English Full Name"
 - [ ] 新建目录前确认它代表一类对象；只是补一个方面时优先加小节。
 - [ ] `questions.jsonl`（若有）每行可解析、字段齐全，`section` 与同级同名 md 的 H2/H3 标题逐字一致。
 - [ ] `object.json`（若有）三轴取值在枚举内，一个节点一个三元组，`canonical` 与 md 所述对象一致。
+- [ ] `lineage.json`（若有）含 `parent`、`relation`、`reason`，`relation` 在枚举内且 `parent` 目录存在。
 - [ ] `children.csv`（若有）表头为 `name,order`，`name` 是直接子目录名且为 kebab-case，`order` 为数字，无重名；表中可先写尚未建立的子目录。
 - [ ] 每个节点都有 `links.csv`，表头为 `term,target`；单个词或词形组至少一个词形能在正文找到，目标节点存在且不是自己。
 - [ ] 每个节点都有 `references.csv`，表头为 `name,url,note`；`name` 非空，`url` 为空或 http(s)，无重复来源。

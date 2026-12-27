@@ -114,6 +114,15 @@ class GenerateRawTests(unittest.TestCase):
         <pre>code()</pre></article></body></html>
         """
         md = gr.extract_html_article(html, "https://example.com")
+        try:
+            import bs4  # noqa: F401
+        except ImportError:
+            # 无 beautifulsoup4 时按 README 约定退化为纯文本
+            self.assertIn("Demo", md)
+            self.assertIn("标题", md)
+            self.assertIn("第一段", md)
+            self.assertNotIn("bad()", md)
+            return
         self.assertIn("# Demo", md)
         self.assertIn("# 标题", md)
         self.assertIn("第一段", md)

@@ -145,6 +145,31 @@ class LintTest(unittest.TestCase):
         )
         self.assert_lint_error("name 重复")
 
+    def test_valid_lineage_passes(self):
+        (self.demo / "lineage.json").write_text(json.dumps({
+            "parent": "trees/demo/target", "relation": "aspect-of", "reason": "示例另立理由"
+        }, ensure_ascii=False), encoding="utf-8")
+        proc = self.run_lint()
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_lineage_relation_enum_rejects_invalid_value(self):
+        (self.demo / "lineage.json").write_text(json.dumps({
+            "parent": "trees/demo/target", "relation": "custom", "reason": "示例另立理由"
+        }, ensure_ascii=False), encoding="utf-8")
+        self.assert_lint_error("relation 非法")
+
+    def test_lineage_parent_must_exist(self):
+        (self.demo / "lineage.json").write_text(json.dumps({
+            "parent": "trees/demo/missing", "relation": "instance-of", "reason": "示例另立理由"
+        }, ensure_ascii=False), encoding="utf-8")
+        self.assert_lint_error("parent 目录不存在")
+
+    def test_basic_node_phrase_not_flagged(self):
+        with (self.demo / "demo.md").open("a", encoding="utf-8") as f:
+            f.write("\n三类基本节点：计算、数据、传输。\n")
+        proc = self.run_lint()
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

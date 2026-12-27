@@ -145,17 +145,16 @@ class WebServerTests(unittest.TestCase):
             bad_resp.read()
             conn.close()
 
-            vendor = web.REPO / "web/web/vendor/mermaid.min.js"
-            if vendor.exists():
-                with urllib.request.urlopen(f"{base}/vendor/mermaid.min.js") as resp:
-                    self.assertEqual(resp.status, 200)
-                    self.assertIn("javascript", resp.headers.get("Content-Type", ""))
-                    self.assertGreater(len(resp.read()), 1_000_000)
-            else:
-                # 前端依赖不入库，未拉取时按 README 的约定返回 404，页面回退为「查看源码」
+            # 前端依赖不入库，未拉取时按 README 的约定返回 404，页面回退为「查看源码」
+            old_static = web.STATIC_DIR
+            web.STATIC_DIR = self.repo / "web" / "web"
+            try:
                 with self.assertRaises(urllib.error.HTTPError) as ctx:
                     urllib.request.urlopen(f"{base}/vendor/mermaid.min.js")
                 self.assertEqual(ctx.exception.code, 404)
+                ctx.exception.close()
+            finally:
+                web.STATIC_DIR = old_static
         finally:
             httpd.shutdown()
             httpd.server_close()

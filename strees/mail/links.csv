@@ -1,1 +1,5 @@
 ﻿term,target
+MX,strees/mail/addressing
+客户端,strees/mail/clients
+退信,strees/mail/deliverability
+自建,strees/mail/self-host

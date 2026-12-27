@@ -49,6 +49,10 @@ class Md2EbookTest(unittest.TestCase):
         )
 
     def test_epub_structure_and_links(self):
+        try:
+            import markdown, bs4, yaml  # noqa: F401
+        except ImportError as exc:
+            self.skipTest(f"md2ebook 依赖未安装：{exc}（见 tools/md2ebook/README.md）")
         out = self.tmp / "out" / "book.epub"
         self.run_tool("--output", str(out))
         self.assertTrue(out.is_file())

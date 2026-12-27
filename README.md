@@ -66,6 +66,14 @@ python3 tools/generate-raw/generate_raw.py fetch --missing
 
 维度表以同构刻度为子节点，逐刻度独立成文；清单表以可枚举条目为内容，不要求逐条目独立成文。
 
+## 容器分工与根来源
+
+知识容器按组织关系分为三类：机制树按 part-of / is-a 展开一个对象「是什么、怎么运作」，以解释与决策为主；刻度表按 instance-of / value-of 展开一个主维度上的诸多取值，以逐项对照为主；流程树按阶段顺序展开一条 how-to 路径，保住阶段交接契约。新增主题先判断属于哪一类，再决定归入既有容器还是另立根。
+
+### 根来源归属
+
+树与表作为顶层根另立时，在根目录放 `lineage.json` 登记类属来源，字段为 `parent`、`relation`（`is-a` / `instance-of` / `aspect-of`）、`reason`，可附 `alternatives` 记录次归属。`parent` 指向既有知识节点目录，只作类属坐标，不参与场景闭包、词项链接与索引传播，也不改变正文自足与目录层级。
+
 ## 一致性巡检
 
 - `skills/kb-tree/scripts/lint.py` 检查结构、front matter、跨节点引用、操作痕迹、可疑数字、跨页重复断言、`questions.jsonl` 字段、`links.csv` 词项链接与 `references.csv` 来源索引。

@@ -161,7 +161,7 @@ def check_cross_refs(root, mds):
                 err(p, "存在「> 相关」引用行", i)
             if re.search(r"(参见|详见|另见)", ln) and not re.search(r"(官方|官网|文档|论文|规范|标准|手册|链接|http)", ln):
                 warn(p, "出现跨节点指引语", i + off)
-            if re.search(r"(本树|本节点|兄弟节点)", ln):
+            if re.search(r"(?<!基)(本树|本节点|兄弟节点)", ln):
                 warn(p, "出现树结构元话术", i + off)
 
 
@@ -573,6 +573,43 @@ def check_objects(mds):
                 err(fp, f"{k} 应为字符串")
 
 
+LINEAGE_RELATIONS = {"is-a", "instance-of", "aspect-of"}
+
+
+def check_lineage(root):
+    """校验顶层根的 C 层归属登记：字段完整、relation 合法、parent 与 alternatives 目录存在。"""
+    fp = os.path.join(root, "lineage.json")
+    if not os.path.exists(fp):
+        return 0
+    repo_root = find_repo_root(root)
+    base = repo_root or os.path.dirname(os.path.abspath(root))
+    try:
+        data = json.load(open(fp, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        err(fp, f"读 lineage.json 失败: {e}")
+        return 1
+    if not isinstance(data, dict):
+        err(fp, "lineage.json 不是对象")
+        return 1
+    for key in ("parent", "relation", "reason"):
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            err(fp, f"lineage.json 缺字段 {key}")
+    rel = data.get("relation")
+    if rel and rel not in LINEAGE_RELATIONS:
+        err(fp, f"lineage.json relation 非法: {rel}")
+    parent = data.get("parent")
+    if parent and not os.path.isdir(os.path.normpath(os.path.join(base, parent))):
+        err(fp, f"lineage.json parent 目录不存在: {parent}")
+    alts = data.get("alternatives", [])
+    if not isinstance(alts, list):
+        err(fp, "lineage.json alternatives 应为数组")
+    else:
+        for alt in alts:
+            if not isinstance(alt, str) or not os.path.isdir(os.path.normpath(os.path.join(base, alt))):
+                err(fp, f"lineage.json alternatives 目录不存在: {alt}")
+    return 1
+
+
 def check_questions_coverage(mds, verbose=False):
     missing = 0
     for md in mds:
@@ -656,10 +693,11 @@ def main():
     nchild_files, nchildren = check_children(root)
     ntable_files, ntables = check_tables(root)
     nseed_files, nseeds = check_seeds(root)
+    nlineage = check_lineage(root)
     missing_q = check_questions_coverage(mds, args.coverage)
     nfiles, nq = check_questions(root)
 
-    print(f"节点 md={len(mds)}  questions 文件={nfiles} 条目={nq}  links 文件={nlink_files} 条目={nlinks}  list 文件={nlist_files} 条目={nlists}  children 文件={nchild_files} 条目={nchildren}  tables 文件={ntable_files} 条目={ntables}  seeds 文件={nseed_files} 条目={nseeds}  覆盖 {len(mds)-missing_q}/{len(mds)}")
+    print(f"节点 md={len(mds)}  questions 文件={nfiles} 条目={nq}  links 文件={nlink_files} 条目={nlinks}  list 文件={nlist_files} 条目={nlists}  children 文件={nchild_files} 条目={nchildren}  tables 文件={ntable_files} 条目={ntables}  seeds 文件={nseed_files} 条目={nseeds}  lineage 文件={nlineage}  覆盖 {len(mds)-missing_q}/{len(mds)}")
     print(f"错误 {len(errors)}  警告 {len(warns)}")
     for p, ln, msg in errors:
         print(f"  E {os.path.relpath(p, root) if os.path.isabs(p) else p}:{ln or ''} {msg}")
