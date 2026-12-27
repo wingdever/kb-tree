@@ -39,6 +39,7 @@ DEFAULT_TREES = [
     "strees/android",
     "tables/android-intents",
     "specs/deepseek-api",
+    "tables/mobile-sim",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [

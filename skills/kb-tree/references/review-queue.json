@@ -169,7 +169,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/gen-apis",
+      "path": "tables/free-credit/categories/gen-apis",
       "label": "Cloudflare Workers AI 定价",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "volatility": "high",
@@ -177,7 +177,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/ark",
+      "path": "tables/free-credit/vendors/ark",
       "label": "方舟免费额度",
       "url": "https://docs.volcengine.com/docs/ark/free-inference-quota",
       "volatility": "high",
@@ -185,7 +185,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/bailian",
+      "path": "tables/free-credit/vendors/bailian",
       "label": "阿里云百炼新人额度",
       "url": "https://developer.aliyun.com/article/1781497",
       "volatility": "high",
@@ -193,7 +193,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/cloudflare",
+      "path": "tables/free-credit/vendors/cloudflare",
       "label": "Cloudflare 免费档",
       "url": "https://www.cloudflare.com/plans/",
       "volatility": "high",
@@ -201,7 +201,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/search-apis",
+      "path": "tables/free-credit/categories/search-apis",
       "label": "免费搜索 API",
       "url": "https://www.algolia.com/pricing",
       "volatility": "high",
@@ -209,7 +209,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/tool-apis",
+      "path": "tables/free-credit/categories/tool-apis",
       "label": "工具型免费 API",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
       "volatility": "high",
@@ -217,7 +217,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/storage",
+      "path": "tables/free-credit/categories/storage",
       "label": "免费图片与文件存储",
       "url": "https://developer.qiniu.com/af/12968/freequota",
       "volatility": "high",
@@ -225,7 +225,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/vector",
+      "path": "tables/free-credit/categories/vector",
       "label": "免费向量检索",
       "url": "https://www.pinecone.io/blog/turn-azure-data-into-an-ai-ready-knowledge-base",
       "volatility": "high",
@@ -233,7 +233,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/database",
+      "path": "tables/free-credit/categories/database",
       "label": "免费数据库与缓存",
       "url": "https://supabase.com/pricing?id=12",
       "volatility": "high",
@@ -241,7 +241,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/notify",
+      "path": "tables/free-credit/categories/notify",
       "label": "免费邮箱与推送",
       "url": "https://developers.cloudflare.com/email-routing/",
       "volatility": "high",
@@ -249,7 +249,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/web-hosting",
+      "path": "tables/free-credit/categories/web-hosting",
       "label": "免费 Web 托管",
       "url": "https://vercel.com/docs/plans/hobby",
       "volatility": "high",
@@ -257,7 +257,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/python-hosting",
+      "path": "tables/free-credit/categories/python-hosting",
       "label": "免费 Python 托管",
       "url": "https://www.pythonanywhere.com/pricing/",
       "volatility": "high",
@@ -265,7 +265,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/sandbox",
+      "path": "tables/free-credit/categories/sandbox",
       "label": "免费 AI 沙箱",
       "url": "https://e2b.dev/pricing.md",
       "volatility": "high",
@@ -273,7 +273,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/domains",
+      "path": "tables/free-credit/categories/domains",
       "label": "免费域名",
       "url": "https://nic.eu.org/",
       "volatility": "high",
@@ -281,7 +281,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/cicd",
+      "path": "tables/free-credit/categories/cicd",
       "label": "GitHub 定价（Actions/Codespaces）",
       "url": "https://github.com/pricing",
       "volatility": "high",
@@ -289,7 +289,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/observability",
+      "path": "tables/free-credit/categories/observability",
       "label": "免费监控与可观测",
       "url": "https://sentry.io/pricing/?gad_source=1",
       "volatility": "high",
@@ -297,7 +297,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/cloud-computer",
+      "path": "tables/free-credit/categories/cloud-computer",
       "label": "TeleAgent 定价（云电脑）",
       "url": "https://ta.teleai.com.cn/pricing",
       "volatility": "high",
@@ -305,7 +305,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/tokenhub",
+      "path": "tables/free-credit/vendors/tokenhub",
       "label": "腾讯云 TokenHub 新人体验包",
       "url": "https://cloud.tencent.com/document/product/1823/130053",
       "volatility": "high",
@@ -313,7 +313,7 @@
       "next_review": "2026-12-29"
     },
     {
-      "path": "tables/free-credit/cross-border-network",
+      "path": "gtrees/human-society/economic-system/economic-space/information-circulation-media/cross-border-network",
       "label": "跨境网络访问的合规通道",
       "url": "https://www.gov.cn/gongbao/content/2000/content_60531.htm",
       "volatility": "medium",
@@ -321,7 +321,7 @@
       "next_review": "2027-02-27"
     },
     {
-      "path": "tables/free-credit/zhihu",
+      "path": "tables/free-credit/vendors/zhihu",
       "label": "知乎搜索 API",
       "url": "https://developer.zhihu.com",
       "volatility": "high",

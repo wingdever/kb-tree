@@ -48,6 +48,7 @@ DEFAULT_TREES = (
     "tables/zero-to-one",
     "strees/android",
     "tables/android-intents",
+    "tables/mobile-sim",
 )
 DEFAULT_ORDER = 10
 DEFAULT_INDEX = REPO / "index"

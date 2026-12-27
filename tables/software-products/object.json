@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "软件产品",
+  "volatility": "high",
+  "verify": "各产品的官方文档、许可条款与发布说明"
+}
