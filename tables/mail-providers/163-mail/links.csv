@@ -1,0 +1,4 @@
+﻿term,target
+IMAP,strees/mail/protocols
+DMARC,strees/mail/authentication
+端到端加密,strees/mail/encryption

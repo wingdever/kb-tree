@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "电子邮件系统",
+  "volatility": "low",
+  "verify": "IETF RFC 文档与主流邮箱服务商发信指南"
+}

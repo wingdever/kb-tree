@@ -1,0 +1,6 @@
+﻿term,target
+eUICC,strees/mobile-sim/esim
+鉴权,strees/mobile-sim/sim-card
+MVNO,strees/mobile-sim/networks
+漫游,strees/mobile-sim/roaming
+实名,strees/mobile-sim/identity

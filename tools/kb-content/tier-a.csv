@@ -20,7 +20,7 @@ strees/agent-dev/interop/mcp,agent,MCP
 strees/agent-dev/interop/protocols/a2a,agent,A2A
 strees/agent-dev/advanced/rl,agent,Agentic RL
 strees/agent-dev/advanced/product/vertical-agent,agent,垂直 Agent 三要素
-tables/zero-to-one,agent,从 0 到 1
+strees/zero-to-one,agent,从 0 到 1
 strees/rag,rag,RAG 总览与四步基线
 strees/rag/pipeline/multimodal-rag,rag,多模态 RAG 路线与取舍
 strees/rag/pipeline/chunking,rag,切块

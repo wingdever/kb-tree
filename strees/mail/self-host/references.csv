@@ -1,0 +1,5 @@
+﻿name,url,note
+IETF RFC 5321: Simple Mail Transfer Protocol,https://www.rfc-editor.org/info/rfc5321,
+IETF RFC 7208: Sender Policy Framework (SPF),https://www.rfc-editor.org/info/rfc7208,
+IETF RFC 6376: DomainKeys Identified Mail (DKIM) Signatures,https://www.rfc-editor.org/info/rfc6376,
+IETF RFC 9989: DMARC（2026-05）,https://www.rfc-editor.org/info/rfc9989,

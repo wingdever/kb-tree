@@ -1,0 +1,5 @@
+﻿term,target
+IMAP,strees/mail/protocols
+DMARC,strees/mail/authentication
+数据驻留,strees/mail/enterprise
+账号生命周期,strees/mail/enterprise

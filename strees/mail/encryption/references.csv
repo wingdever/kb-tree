@@ -1,0 +1,6 @@
+﻿name,url,note
+IETF RFC 3207: SMTP Service Extension for Secure SMTP over TLS,https://www.rfc-editor.org/info/rfc3207,
+IETF RFC 8461: SMTP MTA Strict Transport Security (MTA-STS),https://www.rfc-editor.org/info/rfc8461,
+IETF RFC 8460: SMTP TLS Reporting,https://www.rfc-editor.org/info/rfc8460,
+IETF RFC 7672: SMTP Security via Opportunistic DNS-Based Authentication of Named Entities (DANE) TLS,https://www.rfc-editor.org/info/rfc7672,
+IETF RFC 8314: Cleartext Considered Obsolete,https://www.rfc-editor.org/info/rfc8314,

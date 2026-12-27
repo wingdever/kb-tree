@@ -89,11 +89,8 @@
 |---|---|---|---|
 | `tables/vendor-entity` | 厂商与经营主体 | 26 | 共用三层主体比较轴，同构 |
 | `tables/coding-agents` | C 端编码 Agent 产品 | 20 | 共用免费额度与接入性比较轴，同构 |
-| `tables/learn-claude-code` | 课程节次 | 17 | 同一模板，同构 |
 | `tables/llm-hardware` | 硬件家族 | 14 | 共用算力与部署比较轴，同构 |
-| `tables/agent-jobs` | 求职环节 | 9 | 同一流程主题，同构 |
 | `tables/platforms` | 采集平台 | 8 | 共用通道与完整性比较轴，同构 |
-| `tables/zero-to-one` | 从 0 到 1 的步骤 | 8 | 同一流程框架，同构 |
 | `tables/android-intents` | 标准意图动作 | 40 | 共用契约字段，同构 |
 | `tables/mobile-sim` | 运营商与手机卡 | 1 | 共用网络、卡形态、计费、漫游、保号比较轴，同构 |
 
@@ -102,3 +99,26 @@
 ### 次序固定
 
 `tables/free-credit/children.csv` 登记 `categories`、`vendors`、`practices` 的展示顺序。
+
+## 批次三：机制树与刻度表对称收口
+
+### 表根收敛
+
+| 表 | 机制承接节点 | 收敛内容 |
+|---|---|---|
+| `tables/platforms` | `strees/web-crawler/access-channels` | 四条通道、选择顺序、平台差异与数据单元完整性迁入机制树，表根只留七组比较轴与判断顺序 |
+| `tables/android-intents` | `strees/android/intent/contract` | 七节契约卡与比较判据迁入机制树，表根只留七组比较轴、收录口径与判断顺序 |
+
+### 容器错配归位
+
+| 旧路径 | 新路径 | 理由 |
+|---|---|---|
+| `tables/agent-jobs` | `strees/agent-jobs` | 9 个节点是求职流程环节，按树而非刻度表组织 |
+| `tables/zero-to-one` | `strees/zero-to-one` | 7 个阶段加案例，表根为完整流程叙述 |
+| `tables/learn-claude-code` | `strees/learn-claude-code` | 17 节课程按序展开，属教程序列 |
+
+路径重绑覆盖词项链接、来源备注、关联表声明、评测集、核心集与工具链清单。
+
+### 企业邮箱机制补强
+
+`strees/mail/enterprise` 承接组织身份生命周期、认证与域名治理、合规留存与数据驻留、协议迁移四类机制，`tables/enterprise-mail-providers` 表根只保留比较轴与判断顺序。

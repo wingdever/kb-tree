@@ -23,13 +23,13 @@ DEFAULT_TREES = [
     "gtrees/humanities-artifacts",
     "tables/vendor-entity",
     "tables/coding-agents",
-    "tables/learn-claude-code",
+    "strees/learn-claude-code",
     "tables/free-credit",
     "tables/llm-hardware",
-    "tables/agent-jobs",
+    "strees/agent-jobs",
     "tables/software-products",
     "tables/platforms",
-    "tables/zero-to-one",
+    "strees/zero-to-one",
     "strees/software-engineering",
     "strees/agent-dev",
     "strees/rag",
@@ -40,6 +40,10 @@ DEFAULT_TREES = [
     "tables/android-intents",
     "specs/deepseek-api",
     "tables/mobile-sim",
+    "strees/mail",
+    "tables/mail-providers",
+    "tables/enterprise-mail-providers",
+    "strees/mobile-sim",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [

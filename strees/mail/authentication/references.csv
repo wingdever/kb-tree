@@ -1,0 +1,6 @@
+﻿name,url,note
+IETF RFC 7208: Sender Policy Framework (SPF),https://www.rfc-editor.org/info/rfc7208,
+IETF RFC 6376: DomainKeys Identified Mail (DKIM) Signatures,https://www.rfc-editor.org/info/rfc6376,
+IETF RFC 9989: DMARC（2026-05）,https://www.rfc-editor.org/info/rfc9989,
+IETF RFC 8617: The Authenticated Received Chain (ARC) Protocol,https://www.rfc-editor.org/info/rfc8617,
+Google《Email sender guidelines》（2024-02 起生效）,https://support.google.com/mail/answer/81126?hl=en,

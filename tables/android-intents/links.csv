@@ -1,2 +1,4 @@
 term,target
 意图,strees/android/intent
+必需数据,strees/android/intent/contract
+权限与导出,strees/android/intent/contract

@@ -1,9 +1,3 @@
 term,target
-B站,tables/platforms/bilibili
-抖音,tables/platforms/douyin
-TikTok,tables/platforms/tiktok
-知乎,tables/platforms/zhihu
-BOSS 直聘,tables/platforms/boss
-裁判文书,tables/platforms/judicial-docs
-CNKI,tables/platforms/cnki
-公开 API,tables/platforms/labor-api
+公开 API,strees/web-crawler/access-channels
+数据单元,strees/web-crawler/access-channels

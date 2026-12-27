@@ -1,0 +1,9 @@
+term,target
+需求梳理,strees/zero-to-one/demand-discovery
+流程拆解,strees/zero-to-one/process-sop
+软件选型,strees/zero-to-one/stack-choice
+工作流节点,strees/zero-to-one/workflow-node-design
+提示词契约,strees/zero-to-one/prompt-contract
+数据连接,strees/zero-to-one/data-connector
+智能体装配,strees/zero-to-one/agent-assembly
+发布与运营,strees/zero-to-one/publish-ops
