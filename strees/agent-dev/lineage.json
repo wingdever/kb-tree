@@ -1,0 +1,8 @@
+{
+  "parent": "gtrees/agentive-perceptual-systems/artificial-intelligence",
+  "relation": "aspect-of",
+  "reason": "Agent 工程化横跨架构、工具与安全，单线生长会拉长人工智能主干",
+  "alternatives": [
+    "gtrees/engineered-artifacts/computing/software"
+  ]
+}

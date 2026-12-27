@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/agentive-perceptual-systems/artificial-intelligence/api",
+  "relation": "instance-of",
+  "reason": "具体 API 契约按端点与错误形态展开，属于接口族的一个实例"
+}

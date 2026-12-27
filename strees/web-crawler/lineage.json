@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/engineered-artifacts/computing/software",
+  "relation": "aspect-of",
+  "reason": "抓取策略、礼貌与管道按工程主题展开，避免软件概念层冗长"
+}

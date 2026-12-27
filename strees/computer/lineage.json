@@ -1,0 +1,8 @@
+{
+  "parent": "gtrees/engineered-artifacts/computing",
+  "relation": "aspect-of",
+  "reason": "计算机体系与实现细节分开，避免概念层承载工程手册",
+  "alternatives": [
+    "gtrees/engineered-artifacts/computing/software"
+  ]
+}

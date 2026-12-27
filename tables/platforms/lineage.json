@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/human-society/economic-system/economic-resources/information-resources",
+  "relation": "instance-of",
+  "reason": "具体平台采集卡是信息资源获取对象的刻度集合"
+}

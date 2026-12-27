@@ -1,5 +1,5 @@
 term,target
-业务流程,strees/zero-to-one/process-sop
+业务流程,strees/agent-dev/fundamentals/workflow
 私有领域数据,strees/agent-dev/fundamentals/retrieval
 执行工具,strees/agent-dev/fundamentals/intro
 RAG,strees/rag

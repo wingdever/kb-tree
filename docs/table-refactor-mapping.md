@@ -114,11 +114,33 @@
 | 旧路径 | 新路径 | 理由 |
 |---|---|---|
 | `tables/agent-jobs` | `strees/agent-jobs` | 9 个节点是求职流程环节，按树而非刻度表组织 |
-| `tables/zero-to-one` | `strees/zero-to-one` | 7 个阶段加案例，表根为完整流程叙述 |
-| `tables/learn-claude-code` | `strees/learn-claude-code` | 17 节课程按序展开，属教程序列 |
 
 路径重绑覆盖词项链接、来源备注、关联表声明、评测集、核心集与工具链清单。
+
+### 商用流程的骨架与执行知识点归位
+
+流程骨架压成叶子节点 `strees/agent-dev/advanced/product/zero-to-one-flow`，保留七阶段顺序、输入输出契约、素材收集案例与可复用边界；流程执行中各阶段用到的知识点按主题植入 10 个机制节点：需求发现与筛选进 `advanced/product`、SOP 与节点契约进 `fundamentals/workflow`、平台与工具选型进 `engineering/frameworks`、按节点选模型进 `engineering/model-routing`、提示词契约进 `fundamentals/prompt`、插件契约与工具优先级进 `interop/tool`、字段映射进 `interop/tool/result-contract`、外部写入幂等进 `architecture/durability`、入口装配进 `fundamentals/harness`、渠道与上线信号进 `operations/prod`。
+
+### 课程内容的机制归位
+
+17 节 Harness 工程课的最小实现与运行观察按机制归入 `strees/agent-dev` 的 15 个节点：循环与集成进 `fundamentals/harness`、工具分发进 `interop/tool`、权限闸门进 `engineering/authz`、hook 事件表进 `architecture/hooks`、计划锚点进 `architecture/patterns/plan-exec`、子循环隔离进 `architecture/multi/building`、技能按需加载进 `interop/skill`、压缩管线进 `fundamentals/context`、记忆召回进 `architecture/memory`、任务图进 `architecture/durability`、后台与定时进 `operations/scheduling`、团队运行时进 `architecture/multi/frameworks`、工具池并入进 `interop/mcp`、脚本编排进 `fundamentals/workflow`、独立判断器进 `architecture/autonomy`。课程作为教程资源由 `strees/agent-dev/advanced/learning/tutorials` 收录。
 
 ### 企业邮箱机制补强
 
 `strees/mail/enterprise` 承接组织身份生命周期、认证与域名治理、合规留存与数据驻留、协议迁移四类机制，`tables/enterprise-mail-providers` 表根只保留比较轴与判断顺序。
+
+## 根来源归属登记
+
+`strees/`、`tables/`、`specs/` 下 21 个根全部在根目录放 `lineage.json` 登记类属来源，字段为 `parent`、`relation`、`reason`，双归属根可附 `alternatives`。登记只作类属坐标，不参与场景闭包、词项链接与索引传播，正文与目录结构保持不变。
+
+| 母节点 | 归属根 | 关系 |
+|---|---|---|
+| `gtrees/human-society/economic-system/economic-space/information-circulation-media` | `strees/mail`、`strees/mobile-sim`、`tables/mobile-sim`、`tables/mail-providers`、`tables/enterprise-mail-providers` | aspect-of / instance-of |
+| `gtrees/engineered-artifacts/computing/software` | `strees/software-engineering`、`strees/android`、`strees/web-crawler`、`tables/software-products`、`tables/coding-agents`、`tables/android-intents` | aspect-of / instance-of |
+| `gtrees/agentive-perceptual-systems/artificial-intelligence` | `strees/model-engineering`、`strees/agent-dev`、`specs/deepseek-api` | aspect-of / instance-of |
+| `gtrees/agentive-perceptual-systems/artificial-intelligence/nlp/knowledge-system` | `strees/rag` | aspect-of |
+| `gtrees/human-society/economic-system/economic-space/career` | `strees/agent-jobs` | aspect-of |
+| `gtrees/human-society/economic-system/economic-space/monetary-capital` | `tables/vendor-entity` | instance-of |
+| `gtrees/human-society/economic-system/economic-institution/market` | `tables/free-credit` | aspect-of |
+| `gtrees/human-society/economic-system/economic-resources/information-resources` | `tables/platforms` | instance-of |
+| `gtrees/engineered-artifacts/computing` | `strees/computer`、`tables/llm-hardware` | aspect-of / instance-of |

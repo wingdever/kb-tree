@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/engineered-artifacts/computing/software",
+  "relation": "instance-of",
+  "reason": "跨领域软件产品按形态与接入方式作刻度对照，避免软件概念层膨胀"
+}

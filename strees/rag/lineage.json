@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/agentive-perceptual-systems/artificial-intelligence/nlp/knowledge-system",
+  "relation": "aspect-of",
+  "reason": "检索与知识工程是知识系统的展开，不是语言本身的一个小节"
+}

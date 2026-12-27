@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/human-society/economic-system/economic-space/information-circulation-media",
+  "relation": "aspect-of",
+  "reason": "邮件协议、认证、加密与投递按机制展开，单线生长会让媒介层冗余"
+}

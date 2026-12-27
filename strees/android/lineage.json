@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/engineered-artifacts/computing/software",
+  "relation": "aspect-of",
+  "reason": "安卓平台机制按组件与意图展开，独立成树以免混入通用软件概念"
+}

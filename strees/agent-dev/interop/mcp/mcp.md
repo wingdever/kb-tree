@@ -137,3 +137,9 @@ MCP 遵循 client-host-server 架构，每个 host 可运行多个 client 实例
 **构建 vs 采用**：通用 SaaS（Slack、GitHub、Jira、Salesforce、Notion）采用现成 server（9,400+ 公开 server）；公开 server 不错但 auth/策略需收紧的，采用后加固（Snowflake、Postgres）；内部系统、专有数据层、需领域塑造 agent-tool 契约的，自建。
 
 常见错误：每个系统一个巨型 server（难授权难审计，应小而按能力划分）；跳过网关（POC 可以，生产是安全审查噩梦）；把 MCP 当编排层（它不是）；未审查的公开 server 接私有数据；工具调用无回归测试（小模型改动一夜之间破坏工具调用契约）。
+
+## 把外部能力并入工具池
+
+MCP 把能力拆成 server 与 client：server 提供 `tools/list` 与 `tools/call`，宿主连接后命名、做权限检查并把发现的工具组装进当前工具池；处理命名冲突后，下一轮模型就能看到新工具，调用结果仍以普通 `tool_result` 回到循环。
+
+> 判断：外部 server 是新的信任边界，工具描述可能被恶意篡改，权限不能只靠 server 自觉；进程内模拟只验证接入流程，不覆盖真实 transport、鉴权与网络错误处理。

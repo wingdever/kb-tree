@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/agentive-perceptual-systems/artificial-intelligence",
+  "relation": "aspect-of",
+  "reason": "训练、微调与推理工程按实践主题展开，保留人工智能主干的抽象性"
+}

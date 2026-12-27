@@ -1,0 +1,5 @@
+{
+  "parent": "gtrees/engineered-artifacts/computing",
+  "relation": "instance-of",
+  "reason": "硬件家族按算力与部署形态逐项列举，与计算机体系概念分开"
+}
