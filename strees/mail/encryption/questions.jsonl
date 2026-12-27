@@ -1,2 +1,2 @@
-{"q": "STARTTLS 与 MTA-STS 在防止降级攻击上有什么差别？", "section": "传输加密"}
-{"q": "端到端加密能保护什么，元数据为什么仍会暴露？", "section": "端到端加密"}
+{"q": "STARTTLS 与 MTA-STS 在防止降级攻击上有什么差别？", "section": "传输加密", "aliases": ["STARTTLS 是什么", "MTA-STS 是什么", "TLS-RPT 是什么", "DANE 是什么"]}
+{"q": "端到端加密能保护什么，元数据为什么仍会暴露？", "section": "端到端加密", "aliases": ["PGP 和 S/MIME 区别", "E2EE 是什么"]}

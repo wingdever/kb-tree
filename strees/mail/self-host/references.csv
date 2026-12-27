@@ -3,3 +3,4 @@ IETF RFC 5321: Simple Mail Transfer Protocol,https://www.rfc-editor.org/info/rfc
 IETF RFC 7208: Sender Policy Framework (SPF),https://www.rfc-editor.org/info/rfc7208,
 IETF RFC 6376: DomainKeys Identified Mail (DKIM) Signatures,https://www.rfc-editor.org/info/rfc6376,
 IETF RFC 9989: DMARC（2026-05）,https://www.rfc-editor.org/info/rfc9989,
+AWS《如何解除对 Amazon EC2 实例或 Lambda 函数的端口 25 的限制?》,https://aws.amazon.com/cn/premiumsupport/knowledge-center/ec2-port-25-throttle,

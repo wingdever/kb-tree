@@ -1,0 +1,4 @@
+﻿term,target
+ARC,strees/mail/authentication
+SPF,strees/mail/authentication
+DKIM,strees/mail/authentication

@@ -1,2 +1,4 @@
 {"q": "SMTP 信封地址和邮件信头里的 From 有什么区别？", "section": "信封与信头"}
-{"q": "MX、PTR 和 TXT 记录在邮件投递里各起什么作用？", "section": "DNS 记录与投递方向"}
+{"q": "MX、PTR 和 TXT 记录在邮件投递里各起什么作用？", "section": "DNS 记录与投递方向", "aliases": ["PTR 是什么", "rDNS 反向解析", "MX 记录是什么", "FCrDNS 正反向一致"]}
+{"q": "你一直提到的 PTR 是在说什么东西？", "section": "PTR 反解：从 IP 反查主机名", "aliases": ["PTR 反解是什么", "反向 DNS 由谁设置", "PTR 和 SPF 有什么区别"]}
+{"q": "自建邮件服务必须有域名吗，能不能像 HTTP 一样用 IP:port 代替？", "section": "为什么不能只用 IP:port 代替域名", "aliases": ["邮件服务器可以用 IP 地址代替域名吗", "SMTP 为什么不能只用 IP", "SSH 能用 user@ip:port 为什么邮件不行"]}

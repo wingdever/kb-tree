@@ -1,2 +1,2 @@
-{"q": "SMTP 提交和中继分别用哪些端口与协议？", "section": "传输与提交"}
-{"q": "IMAP、POP3 与 JMAP 的同步模型有什么差别？", "section": "取回与同步"}
+{"q": "SMTP 提交和中继分别用哪些端口与协议？", "section": "传输与提交", "aliases": ["SMTP 是什么", "MSA 提交端口", "SMTP AUTH 是什么"]}
+{"q": "IMAP、POP3 与 JMAP 的同步模型有什么差别？", "section": "取回与同步", "aliases": ["IMAP 是什么", "POP3 是什么", "JMAP 是什么", "MIME 是什么"]}

@@ -1,0 +1,3 @@
+﻿term,target
+STARTTLS,strees/mail/encryption
+DANE,strees/mail/encryption

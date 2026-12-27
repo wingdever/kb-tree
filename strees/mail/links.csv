@@ -3,3 +3,7 @@ MX,strees/mail/addressing
 客户端,strees/mail/clients
 退信,strees/mail/deliverability
 自建,strees/mail/self-host
+MUA,strees/mail/clients
+MSA,strees/mail/protocols
+MTA,strees/mail/self-host
+LMTP,strees/mail/self-host

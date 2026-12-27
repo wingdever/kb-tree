@@ -1,1 +1,3 @@
 ﻿term,target
+MTA-STS,strees/mail/authentication/mta-sts
+TLS-RPT,strees/mail/authentication/mta-sts

@@ -1,2 +1,7 @@
-{"q": "自建邮局需要哪些组件，各自负责什么？", "section": "组件分工"}
-{"q": "自建邮局上线前要备齐哪些 DNS 与网络条件？", "section": "上线前的前提"}
+{"q": "自建邮局需要哪些组件，各自负责什么？", "section": "组件分工", "aliases": ["Postfix 是什么", "Dovecot 是什么", "rspamd 是什么", "Sieve 是什么", "ClamAV 是什么"]}
+{"q": "MTA 是什么，和 MSA、MDA 有什么区别？", "section": "组件分工", "aliases": ["MTA 是什么", "Mail Transfer Agent 是什么", "MDA 是什么", "MSA 和 MTA 的区别"]}
+{"q": "自建邮局上线前要备齐哪些 DNS 与网络条件？", "section": "上线前的前提", "aliases": ["PTR 怎么设置", "25 端口是什么"]}
+{"q": "How can I build a self-deployed mail service? What requirements?", "section": "搭建步骤与要求清单", "aliases": ["how to self-host email", "自建邮件服务需要什么条件", "自建邮箱搭建步骤"]}
+{"q": "DNS 控制权是什么，自建邮局为什么需要它？", "section": "DNS 控制权与边界", "aliases": ["DNS 控制权与域名所有权有什么区别", "PTR 归谁设置"]}
+{"q": "有没有免费搭建自建邮件服务的平台，或免费的自定义域名邮箱？", "section": "免费方案与限制", "aliases": ["免费自建邮局", "0 元自定义域名邮箱"]}
+{"q": "国外所有云服务器厂商也封 25 端口吗？", "section": "海外云厂商的 25 端口政策", "aliases": ["海外 VPS 25 端口解封", "哪些云厂商默认开放 SMTP 25"]}

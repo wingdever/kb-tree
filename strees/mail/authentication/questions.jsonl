@@ -1,3 +1,3 @@
-{"q": "SPF、DKIM 和 DMARC 分别解决什么问题？", "section": "三项基础机制"}
+{"q": "SPF、DKIM 和 DMARC 分别解决什么问题？", "section": "三项基础机制", "aliases": ["SPF 是什么", "DKIM 是什么", "DMARC 是什么", "ARC 是什么", "BIMI 是什么"]}
 {"q": "DMARC 的对齐关系是什么，为什么转发容易破坏认证？", "section": "对齐与转发"}
 {"q": "每天向 Gmail 发送大量邮件需要满足哪些认证条件？", "section": "主流邮箱的批量发信要求"}
