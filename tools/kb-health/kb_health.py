@@ -41,7 +41,7 @@ DEFAULT_TREES = [
     "strees/mail",
     "tables/mail-providers",
     "tables/enterprise-mail-providers",
-    "strees/mobile-sim",
+    "strees/sim",
 ]
 DEFAULT_REVIEW = REPO / "skills/kb-tree/references/review-queue.json"
 FOUNDATIONAL = [

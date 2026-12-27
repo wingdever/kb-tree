@@ -1,5 +1,5 @@
 ﻿term,target
-虚拟运营商,strees/mobile-sim/networks
-eSIM,strees/mobile-sim/esim
-漫游,strees/mobile-sim/roaming
-保号,strees/mobile-sim/retention
+虚拟运营商,strees/sim/consumer/networks
+eSIM,strees/sim/forms/esim
+漫游,strees/sim/consumer/roaming
+保号,strees/sim/consumer/retention

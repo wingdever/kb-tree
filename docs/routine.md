@@ -76,9 +76,9 @@ MCP `search_nodes` 的 `scenario` 与 `strict` 参数同口径；`strict` 为 tr
 
 ## 当前基线（2026-12-27）
 
-- 节点 732，配置根 28，links 边 1,225，仅有表头的 links 180；索引 alias 3,541。
-- 问题 3,242，带 aliases 1,167（36.0%）。
-- `object.json` 377/732（51.5%）；`lineage.json` 21/21（非顶层根全覆盖）。
+- 节点 735，配置根 28，links 边 1,233，仅有表头的 links 181；索引 alias 3,541。
+- 问题 3,248，带 aliases 1,167（35.9%）。
+- `object.json` 378/735（51.4%）；`lineage.json` 21/21（非顶层根全覆盖）。
 - 零入边 345；双向皆零 42（根节点豁免 7）。
 - 复查队列 50，逾期 0；引用可达 50/50（1 条 308 跳转：`tables/coding-agents/cursor`）。
 - 核心 34：aliases 91.2%，object 94.1%，孤立 0。

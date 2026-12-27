@@ -129,13 +129,17 @@
 
 `strees/mail/enterprise` 承接组织身份生命周期、认证与域名治理、合规留存与数据驻留、协议迁移四类机制，`tables/enterprise-mail-providers` 表根只保留比较轴与判断顺序。
 
+### SIM 两轴整理
+
+`strees/sim` 以「SIM 凭证与移动服务」为母题，第一层按形态轴与用途轴分开：`forms` 收实体 SIM 与 eUICC，`consumer` 收面向人的网络、计费、漫游、保号、实名与跨境实操，`iot-sim` 收面向设备的物联网连接。形态与用途交叉而非并列，消费级服务商刻度表保留在 `tables/mobile-sim`。
+
 ## 根来源归属登记
 
 `strees/`、`tables/`、`specs/` 下 21 个根全部在根目录放 `lineage.json` 登记类属来源，字段为 `parent`、`relation`、`reason`，双归属根可附 `alternatives`。登记只作类属坐标，不参与场景闭包、词项链接与索引传播，正文与目录结构保持不变。
 
 | 母节点 | 归属根 | 关系 |
 |---|---|---|
-| `gtrees/human-society/economic-system/economic-space/information-circulation-media` | `strees/mail`、`strees/mobile-sim`、`tables/mobile-sim`、`tables/mail-providers`、`tables/enterprise-mail-providers` | aspect-of / instance-of |
+| `gtrees/human-society/economic-system/economic-space/information-circulation-media` | `strees/mail`、`strees/sim`、`tables/mobile-sim`、`tables/mail-providers`、`tables/enterprise-mail-providers` | aspect-of / instance-of |
 | `gtrees/engineered-artifacts/computing/software` | `strees/software-engineering`、`strees/android`、`strees/web-crawler`、`tables/software-products`、`tables/coding-agents`、`tables/android-intents` | aspect-of / instance-of |
 | `gtrees/agentive-perceptual-systems/artificial-intelligence` | `strees/model-engineering`、`strees/agent-dev`、`specs/deepseek-api` | aspect-of / instance-of |
 | `gtrees/agentive-perceptual-systems/artificial-intelligence/nlp/knowledge-system` | `strees/rag` | aspect-of |

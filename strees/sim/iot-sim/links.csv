@@ -1,0 +1,5 @@
+﻿term,target
+eIM,strees/sim/forms/esim
+实名,strees/sim/consumer/identity
+漫游,strees/sim/consumer/roaming
+IMSI,strees/sim/forms/sim-card

@@ -1,6 +1,6 @@
 ﻿term,target
-MNO,strees/mobile-sim/networks
-eSIM,strees/mobile-sim/esim
-漫游,strees/mobile-sim/roaming
-保号,strees/mobile-sim/retention
-实名,strees/mobile-sim/identity
+MNO,strees/sim/consumer/networks
+eSIM,strees/sim/forms/esim
+漫游,strees/sim/consumer/roaming
+保号,strees/sim/consumer/retention
+实名,strees/sim/consumer/identity

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "type",
+  "canonical": "物联网 SIM 卡",
+  "volatility": "high",
+  "verify": "GSMA 规范版本页、运营商物联网管理文档与主管机关规定"
+}

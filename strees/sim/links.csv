@@ -1,0 +1,9 @@
+﻿term,target
+eUICC,strees/sim/forms/esim
+鉴权,strees/sim/forms/sim-card
+MVNO,strees/sim/consumer/networks
+漫游,strees/sim/consumer/roaming
+实名,strees/sim/consumer/identity
+实体 SIM,strees/sim/forms
+消费级移动服务,strees/sim/consumer
+物联网连接,strees/sim/iot-sim
