@@ -6,6 +6,7 @@ Thumbs.db
 *.swp
 *~
 .codebuddy
+/opencode.json
 
 # 外部原文与抓取快照：体积大、版权归原作者，只留本地备查，不入库。
 # 公开 raw 由 tools/generate-raw/manifest.json 记录地址与校验，可重新生成；

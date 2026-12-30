@@ -1,6 +1,6 @@
 # kb-tree
 
-离线 Markdown 知识树仓库。通用树放在 `gtrees/<树名>/`，专用树放在 `strees/<树名>/`，对象表放在 `tables/<表名>/`，规范文档放在 `specs/<文档名>/`。本文件说明仓库结构与知识树的组织与维护规则；知识内容由各树内的文档承载。本项目是 agent 生态的知识库成员，通过 `tools/kb-mcp` 与 agent 对接，生态定位见 agent 仓库的 `docs/path/ecosystem.md`。
+离线 Markdown 知识树仓库。通用树放在 `gtrees/<树名>/`，专用树放在 `strees/<树名>/`，对象表放在 `tables/<表名>/`，规范文档放在 `specs/<文档名>/`。本文件说明仓库结构与知识树的组织与维护规则；知识内容由各树内的文档承载。本项目是 agent 生态的知识库成员，通过 `tools/kb-mcp` 与 agent 对接，生态定位见 agent-specs 的 `ECOSYSTEM.md`。
 
 ## 结构
 
