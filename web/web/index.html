@@ -22,6 +22,7 @@
         <button class="activity-btn" data-view="list" title="列表" aria-label="列表"><span class="nav-icon">☷</span><span class="nav-label">列表</span></button>
         <button class="activity-btn" data-view="orphans" title="孤儿节点" aria-label="孤儿节点"><span class="nav-icon">◎</span><span class="nav-label">孤儿</span></button>
         <button class="activity-btn" data-view="broken" title="失效链接" aria-label="失效链接"><span class="nav-icon">⚯</span><span class="nav-label">断链</span></button>
+        <button class="activity-btn" data-view="ask" title="知识库问答" aria-label="知识库问答"><span class="nav-icon">✦</span><span class="nav-label">问答</span></button>
       </div>
     </nav>
 
@@ -64,6 +65,32 @@
       </section>
       <section id="overview" class="overview" hidden>
         <div id="overview-canvas" class="overview-canvas" aria-label="知识树概览"></div>
+      </section>
+      <section id="ask" class="ask" hidden>
+        <form id="ask-form" class="ask-form">
+          <textarea id="ask-q" rows="3" placeholder="向知识库提问…" required></textarea>
+          <div class="ask-row">
+            <button id="ask-submit" type="submit" class="ask-btn">提问</button>
+            <span id="ask-status" class="ask-status"></span>
+          </div>
+        </form>
+        <div id="ask-error" class="ask-error" hidden></div>
+        <div id="ask-result" class="ask-card" hidden>
+          <div id="ask-meta" class="ask-meta"></div>
+          <article id="ask-answer" class="ask-answer"></article>
+          <div id="ask-points-block" hidden>
+            <h2>涉及知识点</h2>
+            <div id="ask-points" class="ask-points"></div>
+          </div>
+          <div id="ask-followups-block" hidden>
+            <h2>继续追问</h2>
+            <div id="ask-followups" class="ask-followups"></div>
+          </div>
+          <details class="ask-trace">
+            <summary>运作流程</summary>
+            <div id="ask-trace-body"></div>
+          </details>
+        </div>
       </section>
     </main>
 

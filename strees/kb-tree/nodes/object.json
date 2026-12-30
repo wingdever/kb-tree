@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "kb-tree 节点形态与附属文件",
+  "volatility": "low",
+  "verify": "仓库根目录 README.md 与 skills/kb-tree/scripts/lint.py"
+}

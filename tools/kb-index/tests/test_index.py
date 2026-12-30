@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -79,6 +80,40 @@ class IndexTests(unittest.TestCase):
             aliases = json.loads((index / "aliases.json").read_text(encoding="utf-8"))
             self.assertIn("agent 定义", aliases)
             self.assertIn("trees/demo/agent", aliases["agent 定义"])
+
+    def test_keywords_jsonl_recall_and_staleness(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            agent = repo / "trees/demo/agent"
+            (agent / "keywords.jsonl").write_text(
+                '{"keywords": ["自主循环", "感知决策行动"], "section": "一句话定义"}\n',
+                encoding="utf-8",
+            )
+            index = repo / "index"
+            manifest = ki.build_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")
+            nodes = ki.load_nodes(index)
+            self.assertEqual(
+                nodes["trees/demo/agent"]["keywords"],
+                [{"keywords": ["自主循环", "感知决策行动"], "section": "一句话定义"}],
+            )
+            aliases = json.loads((index / "aliases.json").read_text(encoding="utf-8"))
+            self.assertIn("trees/demo/agent", aliases["自主循环"])
+            found = ki.search_index("自主循环", top=5, index_dir=index, expand=False)
+            self.assertEqual(found[0]["path"], "trees/demo/agent")
+            self.assertEqual(found[0]["matched_section"], "一句话定义")
+            self.assertTrue(found[0]["keyword_hit"])
+            body_only = ki.search_index("演示树", top=5, index_dir=index, expand=False)
+            self.assertEqual(body_only[0]["path"], "trees/demo/demo")
+            self.assertFalse(body_only[0]["keyword_hit"])
+            self.assertTrue(ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")["ok"])
+            (agent / "keywords.jsonl").write_text(
+                (agent / "keywords.jsonl").read_text(encoding="utf-8") + '{"keywords": ["新词"], "section": "最小循环"}\n',
+                encoding="utf-8",
+            )
+            stale = ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")
+            self.assertFalse(stale["ok"])
+            self.assertTrue(any("过期" in e for e in stale["errors"]))
 
     def test_verify_detects_stale_source(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -221,6 +256,56 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(nodes["trees/demo/late"]["order"], 20)
             self.assertEqual(nodes["trees/demo/plain"]["order"], ki.DEFAULT_ORDER)
             self.assertFalse(any(n["path"] == "trees/demo/planned" for n in nodes.values()))
+
+    def test_tree_structure_and_explore_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            (repo / "trees/demo/agent/keywords.jsonl").write_text(
+                json.dumps({"section": "一句话定义", "keywords": ["自主循环"]}, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            index = repo / "index"
+            manifest = ki.build_index(
+                repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv"
+            )
+            self.assertTrue(ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")["ok"])
+
+            trees = ki.load_trees(index)
+            self.assertEqual(trees["node_count"], 3)
+            self.assertEqual(trees["source_hash"], manifest["source_hash"])
+            roots = ki.tree_roots(index)
+            self.assertEqual([r["path"] for r in roots], ["trees/demo/agent", "trees/demo/demo"])
+            agent = ki.tree_children("trees/demo/agent", index)
+            self.assertEqual([c["path"] for c in agent["children"]], ["trees/demo/agent/tool"])
+            self.assertIn("自主循环", roots[0]["keywords"])
+            self.assertEqual(roots[0]["questions"], ["Agent 是什么？"])
+
+            content = ki.read_node_content("trees/demo/agent", section="一句话定义", index_dir=index, repo=repo)
+            self.assertIn("Agent 是能观察", content["content"])
+            self.assertNotIn("最小循环", content["content"])
+
+            explore = ROOT / "tools/kb-index/explore.py"
+            def cli(*args):
+                return subprocess.run(
+                    [sys.executable, str(explore), *args, "--index-dir", str(index)],
+                    capture_output=True, text=True, check=False,
+                )
+
+            r = cli("roots")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual([x["path"] for x in json.loads(r.stdout)], ["trees/demo/agent", "trees/demo/demo"])
+            r = cli("children", "trees/demo/agent")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout)["children"][0]["path"], "trees/demo/agent/tool")
+            r = cli("read", "trees/demo/agent", "--section", "一句话定义", "--repo", str(repo))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("Agent 是能观察", json.loads(r.stdout)["content"])
+            r = cli("read", "../etc/passwd")
+            self.assertNotEqual(r.returncode, 0)
+
+            (index / "trees.json").write_text("{}", encoding="utf-8")
+            self.assertFalse(ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")["ok"])
 
     def test_scenario_subset_rejects_node_outside_parent(self):
         with tempfile.TemporaryDirectory() as tmp:

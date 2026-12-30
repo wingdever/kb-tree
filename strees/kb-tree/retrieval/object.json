@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "kb-tree 检索入口与工具",
+  "volatility": "medium",
+  "verify": "tools/kb-index/query.py 与 tools/check.sh"
+}

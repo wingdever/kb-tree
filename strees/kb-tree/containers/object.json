@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "relation",
+  "generality": "type",
+  "canonical": "kb-tree 顶层容器与目录分工",
+  "volatility": "low",
+  "verify": "仓库根目录 README.md"
+}

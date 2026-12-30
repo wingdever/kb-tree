@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""知识树一致性巡检：结构、front matter、跨节点引用、来源痕迹、数字出处、重复断言、questions.jsonl。
+"""知识树一致性巡检：结构、front matter、跨节点引用、来源痕迹、数字出处、重复断言、questions.jsonl、keywords.jsonl。
 
 用法：
     python3 skills/kb-tree/scripts/lint.py strees/agent-dev
@@ -669,6 +669,39 @@ def check_questions(root):
     return len(files), total
 
 
+def check_keywords(root):
+    files = sorted(glob.glob(os.path.join(root, "**", "keywords.jsonl"), recursive=True))
+    total = 0
+    for fp in files:
+        d = os.path.dirname(fp)
+        base = os.path.basename(d)
+        md = os.path.join(d, f"{base}.md")
+        heads = set()
+        if os.path.exists(md):
+            heads = {m.group(1).strip() for m in re.finditer(r"^#{2,3}\s+(.+)$", read(md), re.M)}
+        for lineno, line in enumerate(read(fp).splitlines(), 1):
+            if not line.strip():
+                continue
+            total += 1
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError as e:
+                err(fp, f"坏 JSON: {e}", lineno)
+                continue
+            if not isinstance(item, dict):
+                err(fp, "不是对象", lineno)
+                continue
+            words = item.get("keywords")
+            if not isinstance(words, list) or not words or not all(isinstance(x, str) and x.strip() for x in words):
+                err(fp, "keywords 须为非空字符串数组", lineno)
+            section = item.get("section")
+            if not isinstance(section, str) or not section.strip():
+                err(fp, "缺字段 section", lineno)
+            elif section not in heads:
+                err(fp, f"section 未命中标题: {section}", lineno)
+    return len(files), total
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
@@ -696,8 +729,9 @@ def main():
     nlineage = check_lineage(root)
     missing_q = check_questions_coverage(mds, args.coverage)
     nfiles, nq = check_questions(root)
+    nkfiles, nk = check_keywords(root)
 
-    print(f"节点 md={len(mds)}  questions 文件={nfiles} 条目={nq}  links 文件={nlink_files} 条目={nlinks}  list 文件={nlist_files} 条目={nlists}  children 文件={nchild_files} 条目={nchildren}  tables 文件={ntable_files} 条目={ntables}  seeds 文件={nseed_files} 条目={nseeds}  lineage 文件={nlineage}  覆盖 {len(mds)-missing_q}/{len(mds)}")
+    print(f"节点 md={len(mds)}  questions 文件={nfiles} 条目={nq}  keywords 文件={nkfiles} 条目={nk}  links 文件={nlink_files} 条目={nlinks}  list 文件={nlist_files} 条目={nlists}  children 文件={nchild_files} 条目={nchildren}  tables 文件={ntable_files} 条目={ntables}  seeds 文件={nseed_files} 条目={nseeds}  lineage 文件={nlineage}  覆盖 {len(mds)-missing_q}/{len(mds)}")
     print(f"错误 {len(errors)}  警告 {len(warns)}")
     for p, ln, msg in errors:
         print(f"  E {os.path.relpath(p, root) if os.path.isabs(p) else p}:{ln or ''} {msg}")

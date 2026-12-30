@@ -364,3 +364,75 @@ details.tree[open] > summary::before { content: "▾ "; }
 .ov-node-group:focus-visible .ov-node { stroke-width: 2; filter: drop-shadow(0 0 3px var(--accent)); }
 
 .graph-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* 知识库问答 */
+.ask[hidden] { display: none; }
+.ask { padding: 4px 20px 40px; overflow: auto; }
+.ask-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.ask-form textarea:focus { outline: 2px solid var(--soft); border-color: var(--accent); }
+.ask-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.ask-btn {
+  padding: 6px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.ask-btn:disabled { opacity: .55; cursor: default; }
+.ask-status { font-size: 12px; color: var(--muted); }
+.ask-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0c2c0;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #b42318;
+}
+.ask-card {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.ask-card[hidden], #ask-points-block[hidden], #ask-followups-block[hidden], .ask-error[hidden] { display: none; }
+.ask-meta { font-size: 12px; color: var(--muted); }
+.ask-answer { white-space: pre-wrap; margin-top: 8px; }
+.ask-card h2 { font-size: 13px; color: var(--muted); margin: 18px 0 8px; }
+.ask-points, .ask-followups { display: flex; flex-wrap: wrap; gap: 8px; }
+.point-link, .followup-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--accent);
+  cursor: pointer;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.point-link:hover, .followup-btn:hover { border-color: var(--accent); }
+.ask-trace { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ask-trace summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.ask-step { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.ask-step:last-child { border-bottom: 0; }
+.ask-step pre { margin: 6px 0 0; padding: 8px; border-radius: 6px; background: var(--bg); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow: auto; }
+.ask-step details summary { font-size: 12px; color: var(--muted); }
+.ask-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 11px;
+}

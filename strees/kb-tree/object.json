@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "thing",
+  "generality": "particular",
+  "canonical": "kb-tree 离线知识树",
+  "volatility": "medium",
+  "verify": "仓库 README.md、index/manifest.json 与 tools/kb-index/query.py"
+}

@@ -271,6 +271,7 @@ function setView(view) {
   });
   const isGraph = view === "graph";
   const isOverview = view === "overview";
+  const isAsk = view === "ask";
   const isCanvas = isGraph || isOverview;
   if (isCanvas && prev !== "graph" && prev !== "overview") {
     state.layoutBeforeGraph = {
@@ -283,11 +284,13 @@ function setView(view) {
     state.layoutBeforeGraph = null;
   }
   $("group-bar").hidden = !isCanvas;
-  $("crumb").hidden = isCanvas;
+  $("crumb").hidden = isCanvas || isAsk;
   $("graph-head").hidden = !isGraph;
-  $("reader").hidden = isCanvas;
+  $("reader").hidden = isCanvas || isAsk;
   $("graph").hidden = !isGraph;
   $("overview").hidden = !isOverview;
+  $("ask").hidden = !isAsk;
+  if (isAsk) $("crumb").textContent = "知识库问答";
   if (view === "tree") renderTree();
   if (view === "list") renderList();
   if (view === "orphans") renderOrphans();
@@ -1314,6 +1317,62 @@ async function openNode(path) {
   }
 }
 
+function renderAskAnswer(data) {
+  const points = Array.isArray(data.usedPoints) ? data.usedPoints : [];
+  const followUps = Array.isArray(data.followUps) ? data.followUps : [];
+  $("ask-result").hidden = false;
+  $("ask-meta").textContent = `runId: ${data.runId}`;
+  $("ask-answer").textContent = String(data.answer || "");
+  $("ask-points").innerHTML = points
+    .map((p) => `<button type="button" class="point-link" data-path="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
+    .join("");
+  $("ask-points-block").hidden = points.length === 0;
+  $("ask-followups").innerHTML = followUps
+    .map((f) => `<button type="button" class="followup-btn" data-q="${escapeHtml(f)}">${escapeHtml(f)}</button>`)
+    .join("");
+  $("ask-followups-block").hidden = followUps.length === 0;
+  $("ask-trace-body").textContent = "加载中…";
+}
+
+async function loadAskTrace(runId) {
+  const body = $("ask-trace-body");
+  body.textContent = "";
+  if (runId == null) return;
+  try {
+    const data = await api(`/api/kb-answer/run?runId=${encodeURIComponent(runId)}`);
+    body.innerHTML = (data.nodes || []).map((step) => {
+      const io = ["input", "output"]
+        .filter((key) => step[key] != null)
+        .map((key) => `<pre>${key}: ${escapeHtml(JSON.stringify(step[key], null, 2))}</pre>`)
+        .join("");
+      return `<div class="ask-step"><span class="ask-badge">${escapeHtml(step.status)}</span>` +
+        `${step.seq}. ${escapeHtml(step.nodeId)} (${escapeHtml(step.nodeType)})` +
+        (step.error ? `<div class="ask-error">${escapeHtml(step.error)}</div>` : "") +
+        `<details><summary>输入输出</summary>${io}</details></div>`;
+    }).join("") || `<div class="ask-status">无节点记录</div>`;
+  } catch (err) {
+    body.textContent = `运作流程加载失败：${err.message}`;
+  }
+}
+
+async function askQuestion(q) {
+  const button = $("ask-submit");
+  button.disabled = true;
+  $("ask-status").textContent = "检索与回答中…";
+  $("ask-error").hidden = true;
+  try {
+    const data = await apiPost("/api/kb-answer", { q });
+    renderAskAnswer(data);
+    loadAskTrace(data.runId);
+  } catch (err) {
+    $("ask-error").textContent = err.message;
+    $("ask-error").hidden = false;
+  } finally {
+    button.disabled = false;
+    $("ask-status").textContent = "";
+  }
+}
+
 function syncCollapseButtons() {
   const leftCollapsed = $("sidebar").classList.contains("collapsed");
   const rightCollapsed = $("meta").classList.contains("collapsed");
@@ -1354,6 +1413,23 @@ function init() {
   $("edit-btn").addEventListener("click", beginEdit);
   $("cancel-btn").addEventListener("click", endEdit);
   $("save-btn").addEventListener("click", saveEdit);
+  $("ask-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = $("ask-q").value.trim();
+    if (q) askQuestion(q);
+  });
+  $("ask-points").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-path]");
+    if (!btn) return;
+    setView("tree");
+    openNode(btn.dataset.path);
+  });
+  $("ask-followups").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-q]");
+    if (!btn) return;
+    $("ask-q").value = btn.dataset.q;
+    askQuestion(btn.dataset.q);
+  });
   $("editor").addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
       e.preventDefault();

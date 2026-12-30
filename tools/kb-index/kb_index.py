@@ -51,6 +51,7 @@ DEFAULT_TREES = (
     "tables/mail-providers",
     "tables/enterprise-mail-providers",
     "strees/sim",
+    "strees/kb-tree",
 )
 DEFAULT_ORDER = 10
 DEFAULT_INDEX = REPO / "index"
@@ -178,6 +179,30 @@ def read_questions(node_dir: Path) -> list[dict]:
                 "section": item.get("section", ""),
                 "aliases": [x for x in item.get("aliases", []) if x],
             })
+    return result
+
+
+def read_keywords(node_dir: Path) -> list[dict]:
+    """Read per-section retrieval keywords from keywords.jsonl."""
+    path = node_dir / "keywords.jsonl"
+    if not path.exists():
+        return []
+    result = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(item, dict):
+            continue
+        words = item.get("keywords")
+        if not isinstance(words, list):
+            continue
+        words = [str(x).strip() for x in words if str(x).strip()]
+        if words:
+            result.append({"keywords": words, "section": str(item.get("section", ""))})
     return result
 
 
@@ -566,7 +591,7 @@ def node_files(node_dir: Path) -> list[Path]:
     md = node_md(node_dir)
     if md:
         files.append(md)
-    for name in ("questions.jsonl", "links.csv", "object.json", "children.csv", "tables.csv", "seeds.csv"):
+    for name in ("questions.jsonl", "keywords.jsonl", "links.csv", "object.json", "children.csv", "tables.csv", "seeds.csv"):
         p = node_dir / name
         if p.exists():
             files.append(p)
@@ -590,6 +615,7 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
             text = md.read_text(encoding="utf-8")
             fields, body = parse_front_matter(text)
             questions = read_questions(node_dir)
+            keywords = read_keywords(node_dir)
             links = read_links(node_dir)
             obj = read_object(node_dir)
             parent = node_dir.parent
@@ -607,6 +633,8 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
             raw_aliases = [title, title_en]
             for q in questions:
                 raw_aliases.extend(q["aliases"])
+            for entry in keywords:
+                raw_aliases.extend(entry["keywords"])
             if obj and obj.get("canonical"):
                 raw_aliases.append(obj["canonical"])
             aliases = sorted({x for x in raw_aliases if x})
@@ -621,6 +649,7 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
                 "aliases": aliases,
                 "aliases_norm": sorted({norm(x) for x in aliases if norm(x)}),
                 "questions": questions,
+                "keywords": keywords,
                 "sections": sections,
                 "links": links,
                 "sources": sources,
@@ -705,6 +734,109 @@ def _tree_of(path: str) -> str:
     return "/".join(parts[:2]) if len(parts) >= 2 else ""
 
 
+def build_trees(nodes: list[dict]) -> dict:
+    """Build the nested tree hierarchy from indexed node paths."""
+    entries: dict[str, dict] = {}
+    for node in nodes:
+        entries[node["path"]] = {
+            "path": node["path"],
+            "tree": node["tree"],
+            "title": node["title"],
+            "title_en": node["title_en"],
+            "description_zh": node["description_zh"],
+            "order": node["order"],
+            "keywords": sorted({w for k in node.get("keywords", []) for w in k["keywords"]}),
+            "sections": [s["heading"] for s in node.get("sections", [])],
+            "questions": [q["q"] for q in node.get("questions", [])],
+        }
+    children_map: dict[str, list[dict]] = defaultdict(list)
+    for path, entry in entries.items():
+        parts = path.split("/")
+        parent = next(
+            ("/".join(parts[:i]) for i in range(len(parts) - 1, 0, -1)
+             if "/".join(parts[:i]) in entries),
+            "",
+        )
+        children_map[parent].append(entry)
+
+    def attach(items: list[dict]) -> list[dict]:
+        ordered = sorted(items, key=lambda x: (x["order"], x["path"]))
+        for item in ordered:
+            kids = children_map.get(item["path"], [])
+            item["child_count"] = len(kids)
+            if kids:
+                item["children"] = attach(kids)
+        return ordered
+
+    return {
+        "schema_version": 1,
+        "node_count": len(entries),
+        "roots": attach(children_map.get("", [])),
+    }
+
+
+def load_trees(index_dir: Path = DEFAULT_INDEX) -> dict:
+    return json.loads((index_dir / "trees.json").read_text(encoding="utf-8"))
+
+
+def iter_tree_nodes(roots: Iterable[dict]):
+    for root in roots:
+        yield root
+        yield from iter_tree_nodes(root.get("children", []))
+
+
+def tree_roots(index_dir: Path = DEFAULT_INDEX) -> list[dict]:
+    """Summaries of every tree root, without nested children."""
+    trees = load_trees(index_dir)
+    return [{k: v for k, v in node.items() if k != "children"} for node in trees["roots"]]
+
+
+def tree_children(path: str, index_dir: Path = DEFAULT_INDEX) -> dict:
+    """One level of children for a known tree path."""
+    trees = load_trees(index_dir)
+    for node in iter_tree_nodes(trees["roots"]):
+        if node["path"] == path:
+            return {
+                "path": path,
+                "title": node["title"],
+                "children": node.get("children", []),
+            }
+    raise ValueError(f"未知节点路径: {path}")
+
+
+def read_node_content(
+    path: str,
+    section: str | None = None,
+    index_dir: Path = DEFAULT_INDEX,
+    repo: Path = REPO,
+) -> dict:
+    """Read a known node's markdown body, optionally narrowed to one section."""
+    trees = load_trees(index_dir)
+    known = {n["path"]: n for n in iter_tree_nodes(trees["roots"])}
+    if path not in known:
+        raise ValueError(f"未知节点路径: {path}")
+    node_dir = repo / path
+    md = node_md(node_dir)
+    if md is None:
+        raise ValueError(f"节点缺少正文: {path}")
+    text = md.read_text(encoding="utf-8")
+    headings = known[path]["sections"]
+    if section:
+        target = section.strip().lower()
+        picked = next((h for h in headings if h.strip().lower() == target), None)
+        if picked is None:
+            picked = next((h for h in headings if target in h.strip().lower()), None)
+        if picked is None:
+            raise ValueError(f"未知小节: {section}")
+        _, body = parse_front_matter(text)
+        parsed = parse_sections(body, start_line=body_start_line(text, body))
+        chosen = next(s for s in parsed if s["heading"] == picked)
+        content = f"## {chosen['heading']}\n\n{chosen['text']}"
+    else:
+        content = text
+    return {"path": path, "title": known[path]["title"], "content": content, "sections": headings}
+
+
 def build_aliases(nodes: list[dict], manual: list[tuple[str, str]]) -> dict[str, list[str]]:
     known = {n["path"] for n in nodes}
     aliases: dict[str, list[str]] = defaultdict(set)
@@ -758,6 +890,11 @@ def build_index(
     (index_dir / "graph.json").write_text(
         json.dumps(graph, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    trees = build_trees(nodes)
+    trees["source_hash"] = digest
+    (index_dir / "trees.json").write_text(
+        json.dumps(trees, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
+    )
     (index_dir / "aliases.json").write_text(
         json.dumps(aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -772,18 +909,19 @@ def build_index(
     try:
         db.execute(
             "create virtual table nodes_fts using fts5("
-            "path unindexed, title, title_en, aliases, questions, sections, body, sources, "
+            "path unindexed, title, title_en, aliases, keywords, questions, sections, body, sources, "
             "tokenize='trigram')"
         )
         for node in nodes:
             db.execute(
-                "insert into nodes_fts(path, title, title_en, aliases, questions, sections, body, sources) "
-                "values (?, ?, ?, ?, ?, ?, ?, ?)",
+                "insert into nodes_fts(path, title, title_en, aliases, keywords, questions, sections, body, sources) "
+                "values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     node["path"],
                     node["title"],
                     node["title_en"],
                     " ".join(node["aliases"]),
+                    "\n".join(" ".join(x["keywords"]) for x in node["keywords"]),
                     "\n".join(x["q"] + (" " + " ".join(x["aliases"]) if x["aliases"] else "") for x in node["questions"]),
                     "\n".join("<" + x["heading"] + ">\n" + x["text"] for x in node["sections"]),
                     node["body"],
@@ -836,7 +974,7 @@ def verify_index(
         scenarios_path = repo / "scenarios"
     errors = []
     manifest_path = index_dir / "manifest.json"
-    required = [manifest_path, index_dir / "nodes.jsonl", index_dir / "graph.json", index_dir / "aliases.json", index_dir / "scenarios.json", index_dir / "fts.sqlite"]
+    required = [manifest_path, index_dir / "nodes.jsonl", index_dir / "graph.json", index_dir / "trees.json", index_dir / "aliases.json", index_dir / "scenarios.json", index_dir / "fts.sqlite"]
     for path in required:
         if not path.exists():
             errors.append(f"缺少 {path}")
@@ -861,6 +999,12 @@ def verify_index(
         errors.append(f"多余节点：{extra[:3]}")
     if manifest.get("node_count") != len(nodes):
         errors.append("manifest 节点数与 nodes.jsonl 不一致")
+    trees_doc = json.loads((index_dir / "trees.json").read_text(encoding="utf-8"))
+    if trees_doc.get("source_hash") != manifest.get("source_hash"):
+        errors.append("树结构索引已过期：source_hash 不一致")
+    tree_paths = [n["path"] for n in iter_tree_nodes(trees_doc.get("roots", []))]
+    if len(tree_paths) != len(nodes) or set(tree_paths) != indexed:
+        errors.append("树结构索引节点集合与 nodes.jsonl 不一致")
     db = sqlite3.connect(index_dir / "fts.sqlite")
     try:
         count = db.execute("select count(*) from nodes_fts").fetchone()[0]
@@ -904,7 +1048,7 @@ def load_nodes(index_dir: Path = DEFAULT_INDEX) -> dict[str, dict]:
 def _fts_search(db: sqlite3.Connection, match: str, limit: int) -> list[tuple[str, float]]:
     try:
         rows = db.execute(
-            "select path, bm25(nodes_fts, 0, 6, 5, 6, 4, 3, 1, 0.5) as score "
+            "select path, bm25(nodes_fts, 0, 6, 5, 6, 5, 4, 3, 1, 0.5) as score "
             "from nodes_fts where nodes_fts match ? order by score limit ?",
             (match, limit),
         ).fetchall()
@@ -918,6 +1062,9 @@ def _matched_section(node: dict, query: str) -> str:
     for q in node.get("questions", []):
         if norm(q["q"]) == nq or any(norm(alias) == nq for alias in q.get("aliases", [])):
             return q.get("section", "")
+    for entry in node.get("keywords", []):
+        if any(norm(word) == nq for word in entry["keywords"]):
+            return entry.get("section", "")
     sections = node.get("sections", [])
     if not sections:
         return ""
@@ -941,6 +1088,7 @@ def _fallback(nodes: dict[str, dict], query: str, limit: int) -> list[tuple[str,
         hay = norm(" ".join([
             node.get("title", ""), node.get("title_en", ""), " ".join(node.get("aliases", [])),
             " ".join(q["q"] for q in node.get("questions", [])),
+            " ".join(w for entry in node.get("keywords", []) for w in entry["keywords"]),
             " ".join(s["heading"] + " " + s["text"] for s in node.get("sections", [])),
             node.get("body", ""),
         ]))
@@ -980,6 +1128,18 @@ def search_index(
         for match, weight in ((phrase, 3.0), (term_query, 1.0)):
             for rank, (path, _) in enumerate(_fts_search(db, match, candidate_limit)):
                 merged[path] += weight / (60 + rank + 1)
+        keyword_hits: set[str] = set()
+        for column_match in (f"keywords : {phrase}", f"keywords : ({term_query})"):
+            try:
+                rows = db.execute(
+                    "select path from nodes_fts where nodes_fts match ? limit ?",
+                    (column_match, candidate_limit),
+                ).fetchall()
+                keyword_hits.update(row[0] for row in rows)
+            except sqlite3.OperationalError:
+                pass
+        for path in keyword_hits:
+            merged[path] += 1.0
         if not merged:
             for rank, (path, _) in enumerate(_fallback(nodes, query, candidate_limit)):
                 merged[path] += 1.0 / (60 + rank + 1)
@@ -995,6 +1155,8 @@ def search_index(
                 merged[path] += 2.0
             elif any(norm(alias) == nq for alias in q.get("aliases", [])):
                 merged[path] += 1.2
+        if nq and any(norm(word) == nq for entry in node.get("keywords", []) for word in entry["keywords"]):
+            merged[path] += 0.8
 
     ordered = sorted(merged.items(), key=lambda x: (-x[1], x[0]))
     via = {path: "fts" for path, _ in ordered}
@@ -1032,6 +1194,7 @@ def search_index(
             "volatility": node.get("volatility"),
             "scenarios": node.get("scenarios", []),
             "via": via.get(path, "fts"),
+            "keyword_hit": path in keyword_hits,
         })
     return results
 

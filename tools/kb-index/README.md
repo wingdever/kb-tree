@@ -13,14 +13,15 @@ python3 tools/kb-index/verify.py
 
 | 文件 | 内容 |
 |---|---|
-| `index/nodes.jsonl` | 一行一个节点，含路径、标题、aliases、章节（带源文件行号）、问题、链接、来源、object 坐标、复查日期、清单分组、场景归属 |
-| `index/fts.sqlite` | SQLite FTS5（trigram）索引，字段权重为标题/问题 > aliases/章节 > 正文 |
+| `index/nodes.jsonl` | 一行一个节点，含路径、标题、aliases、章节（带源文件行号）、问题、关键词、链接、来源、object 坐标、复查日期、清单分组、场景归属 |
+| `index/fts.sqlite` | SQLite FTS5（trigram）索引，字段权重为标题/问题/aliases/关键词 > 章节 > 正文 |
 | `index/graph.json` | 由 `links.csv` 生成的出边/入边图；边带 `status` 与 `cross_tree`，缺失目标/自指进 `unresolved_edges` |
+| `index/trees.json` | 按节点路径嵌套出的树结构，含每节点的标题、描述、顺序、关键词、小节标题、问题与 `child_count`；供逐层下探使用 |
 | `index/aliases.json` | 标题、问题 aliases、`object.json` 的 canonical、手工 `aliases.csv` 合并结果 |
 | `index/scenarios.json` | 由 `scenarios/*.json` 计算出的 include/exclude 闭包，含 `parent`/`inherit` 场景树；每个节点也写入 `scenarios` 字段 |
 | `index/manifest.json` | 源文件哈希、节点数、边数、场景数、生成时间、`build_info`（git HEAD、扫描文件数、schema 版本） |
 
-`verify.py` 用源文件哈希判断索引是否过期；修改任一节点的 md、`questions.jsonl`、`links.csv`、`object.json`、`.list.csv`，或改动复查队列/手工 alias、`scenarios/*.json` 后，都必须重建。
+`verify.py` 用源文件哈希判断索引是否过期；修改任一节点的 md、`questions.jsonl`、`keywords.jsonl`、`links.csv`、`object.json`、`.list.csv`，或改动复查队列/手工 alias、`scenarios/*.json` 后，都必须重建。
 
 ## 查询
 
@@ -34,10 +35,20 @@ python3 tools/kb-index/query.py "RAG 怎么做" --scenario agent-dev --strict
 
 1. 归一化全半角、大小写、标点。
 2. FTS5 BM25 分别跑完整查询短语和拆分词项，RRF 合并。
-3. 命中 `questions.jsonl` 的原始问题或 alias 时给强加权。
+3. 对 `keywords.jsonl`（FTS5 `keywords` 列）单独判定命中并加显著权重，使其优先于仅由正文或其他附属文件命中的节点；结果带 `keyword_hit` 标记命中来源。命中 `questions.jsonl` 的原始问题或 alias、以及关键词精确匹配时也给强加权，并优先定位对应小节。
 4. 取前 10 个节点做 `links.csv` 1 跳扩展，扩展项只补位，不压过直接命中。
 5. 可选按 `scenario` 软加权或 `strict` 硬过滤；场景闭包（含 parent/child 继承）来自 `index/scenarios.json`。
-6. 返回 `节点路径#章节`、命中问题、来源、复查日期、volatility 与场景归属。
+6. 返回 `节点路径#章节`、命中问题、来源、复查日期、volatility、场景归属与 `keyword_hit`。
+
+## 树结构探查
+
+```bash
+python3 tools/kb-index/explore.py roots
+python3 tools/kb-index/explore.py children strees/agent-dev
+python3 tools/kb-index/explore.py read strees/agent-dev --section 定义
+```
+
+三条子命令统一输出 JSON，路径只允许取自 `index/trees.json` 的已知节点，防止越界读取。`read` 不带 `--section` 时返回整篇 md，带 `--section` 时按小节标题精确/包含匹配并只返回该小节正文。
 
 ## 评测
 

@@ -1,4 +1,5 @@
 import http.client
+import http.server
 import json
 import sys
 import tempfile
@@ -30,6 +31,33 @@ def write_node(root: Path, rel: str, name: str, body: str, links: str = "", ques
     (d / "links.csv").write_text("term,target\n" + links, encoding="utf-8")
     if questions:
         (d / "questions.jsonl").write_text(questions, encoding="utf-8")
+
+
+class FakeAgentHandler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        return
+
+    def _json(self, code, data):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/v1/kb-answer/runs/7":
+            self._json(200, {"runId": 7, "status": "succeeded", "nodes": [{"nodeId": "s", "status": "succeeded"}]})
+        else:
+            self._json(404, {"error": "not found"})
+
+    def do_POST(self):
+        payload = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)))
+        q = payload.get("q", "")
+        if q == "timeout":
+            self._json(504, {"error": "request timed out"})
+            return
+        self._json(200, {"answer": "ans:" + q, "followUps": ["more?"], "usedPoints": ["gtrees/demo/agent"], "runId": 7})
 
 
 class WebServerTests(unittest.TestCase):
@@ -234,6 +262,74 @@ class WebServerTests(unittest.TestCase):
         self.assertEqual([r["path"] for r in root_data["roots"]], ["gtrees/zzz", "gtrees/aaa"])
         self.assertEqual(root_data["tables"], [])
         self.assertEqual(root_data["specs"], [])
+
+    def test_kb_answer_proxy(self):
+        fake = ThreadingHTTPServer(("127.0.0.1", 0), FakeAgentHandler)
+        threading.Thread(target=fake.serve_forever, daemon=True).start()
+        cfg = self.repo / "kb-service.json"
+        base_cfg = {
+            "enabled": True, "host": "127.0.0.1", "port": fake.server_address[1],
+            "queueLimit": 4, "queueWaitMs": 1000, "requestTimeoutMs": 5000,
+        }
+        cfg.write_text(json.dumps(base_cfg), encoding="utf-8")
+        old = web.AGENT_CONFIG
+        web.AGENT_CONFIG = cfg
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), web.Handler)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+
+        def post(payload):
+            conn = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=10)
+            conn.request(
+                "POST", "/api/kb-answer",
+                body=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            data = json.loads(resp.read())
+            conn.close()
+            return resp.status, data
+
+        def get(path):
+            conn = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=10)
+            conn.request("GET", path)
+            resp = conn.getresponse()
+            data = json.loads(resp.read())
+            conn.close()
+            return resp.status, data
+
+        try:
+            status, data = post({"q": "  Agent?  "})
+            self.assertEqual(status, 200)
+            self.assertEqual(data["answer"], "ans:Agent?")
+            self.assertEqual(data["usedPoints"], ["gtrees/demo/agent"])
+            self.assertEqual(data["runId"], 7)
+
+            status, trace = get("/api/kb-answer/run?runId=7")
+            self.assertEqual(status, 200)
+            self.assertEqual(trace["nodes"][0]["nodeId"], "s")
+
+            status, data = post({"q": ""})
+            self.assertEqual(status, 400)
+            status, data = get("/api/kb-answer/run?runId=abc")
+            self.assertEqual(status, 400)
+
+            status, data = post({"q": "timeout"})
+            self.assertEqual(status, 504)
+            self.assertEqual(data["error"], "request timed out")
+
+            cfg.write_text(json.dumps({**base_cfg, "enabled": False}), encoding="utf-8")
+            status, data = post({"q": "Agent?"})
+            self.assertEqual(status, 503)
+            cfg.write_text(json.dumps({**base_cfg, "host": "0.0.0.0"}), encoding="utf-8")
+            status, data = post({"q": "Agent?"})
+            self.assertEqual(status, 503)
+        finally:
+            web.AGENT_CONFIG = old
+            httpd.shutdown()
+            httpd.server_close()
+            fake.shutdown()
+            fake.server_close()
 
 
 if __name__ == "__main__":

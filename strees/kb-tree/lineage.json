@@ -1,0 +1,8 @@
+{
+  "parent": "gtrees/engineered-artifacts/computing/software",
+  "relation": "instance-of",
+  "reason": "kb-tree 是一份以 Git 管理的离线知识树软件仓库，关于它自身的组织、检索与问答写回按专用主题展开，不混入通用软件或知识库概念层",
+  "alternatives": [
+    "strees/rag/knowledge/knowledge-base"
+  ]
+}

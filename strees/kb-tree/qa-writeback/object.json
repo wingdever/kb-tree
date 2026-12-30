@@ -1,0 +1,8 @@
+{
+  "realm": "symbolic",
+  "kind": "event",
+  "generality": "type",
+  "canonical": "kb-tree 问答写回与迭代",
+  "volatility": "medium",
+  "verify": "agents/kb-answer/instructions.md 与仓库周期性重构记录"
+}

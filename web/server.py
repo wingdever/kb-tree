@@ -14,6 +14,8 @@ import os
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,6 +28,55 @@ REPO = ki.REPO
 INDEX_DIR = ki.DEFAULT_INDEX
 STATIC_DIR = Path(__file__).resolve().parent / "web"
 SOURCE_FILE = Path(__file__).resolve()
+AGENT_CONFIG = Path(__file__).resolve().parents[2] / "agent" / "user" / "kb-service.json"
+MAX_ANSWER_BODY = 64 * 1024
+
+
+class AgentUnavailable(Exception):
+    pass
+
+
+def agent_service_target() -> tuple[str, float]:
+    """读取 agent 服务的配置真值；只允许转发到本机监听。"""
+    try:
+        data = json.loads(AGENT_CONFIG.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise AgentUnavailable(f"无法读取 agent 服务配置 {AGENT_CONFIG}: {exc}") from exc
+    if not isinstance(data, dict) or data.get("enabled") is not True:
+        raise AgentUnavailable("agent kb-service 未启用")
+    host = str(data.get("host") or "").strip()
+    port = data.get("port")
+    timeout = data.get("requestTimeoutMs")
+    if host not in ("127.0.0.1", "localhost", "::1") or not isinstance(port, int) or not (0 <= port <= 65535):
+        raise AgentUnavailable("agent kb-service 配置不是有效的本机监听地址")
+    if not isinstance(timeout, (int, float)) or timeout <= 0:
+        raise AgentUnavailable("agent kb-service 配置缺少有效的 requestTimeoutMs")
+    base = f"http://[{host}]:{port}" if host == "::1" else f"http://{host}:{port}"
+    return base, (float(timeout) + 5000) / 1000
+
+
+def proxy_agent(path: str, payload=None):
+    base, timeout = agent_service_target()
+    body = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    headers = {"Content-Type": "application/json"} if body is not None else {}
+    req = urllib.request.Request(
+        base + path,
+        data=body,
+        headers=headers,
+        method="POST" if body is not None else "GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8")), resp.status
+    except urllib.error.HTTPError as exc:
+        with exc:
+            raw = exc.read().decode("utf-8", errors="replace")
+        try:
+            return json.loads(raw), exc.code
+        except ValueError as err:
+            raise AgentUnavailable(f"agent kb-service 返回 HTTP {exc.code}") from err
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise AgentUnavailable(f"agent kb-service 不可达：{exc}") from exc
 WATCHED_FILES = (
     SOURCE_FILE,
     STATIC_DIR / "index.html",
@@ -464,6 +515,12 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(orphans())
             elif path == "/api/broken":
                 self._json(broken())
+            elif path == "/api/kb-answer/run":
+                run_id = (query.get("runId") or [""])[0].strip()
+                if not run_id.isdigit():
+                    raise ValueError("runId 必须是数字")
+                data, code = proxy_agent(f"/v1/kb-answer/runs/{run_id}")
+                self._json(data, code)
             elif path in ("/", "/index.html"):
                 self._file("index.html")
             elif path == "/app.js":
@@ -474,6 +531,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._file("vendor/mermaid.min.js")
             else:
                 self.send_error(404)
+        except AgentUnavailable as exc:
+            self._json({"error": str(exc)}, 503)
         except ValueError as exc:
             self._json({"error": str(exc)}, 400)
         except Exception as exc:
@@ -483,17 +542,29 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local_ok():
             self.send_error(403)
             return
-        if urlparse(self.path).path != "/api/node":
+        path = urlparse(self.path).path
+        if path not in ("/api/node", "/api/kb-answer"):
             self.send_error(405)
             return
         try:
             length = int((self.headers.get("Content-Length") or "0").strip() or 0)
+            if path == "/api/kb-answer":
+                if length <= 0 or length > MAX_ANSWER_BODY:
+                    raise ValueError("请求体为空或过大")
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(payload, dict) or not isinstance(payload.get("q"), str) or not payload["q"].strip():
+                    raise ValueError('请求体必须是含非空 "q" 的 JSON 对象')
+                data, code = proxy_agent("/v1/kb-answer", {"q": payload["q"].strip()})
+                self._json(data, code)
+                return
             if length <= 0 or length > 10 * 1024 * 1024:
                 raise ValueError("请求体为空或过大")
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(payload, dict) or "body" not in payload:
                 raise ValueError("请求体必须是含 body 的 JSON 对象")
             self._json(save_node_body(payload.get("path", ""), payload["body"]))
+        except AgentUnavailable as exc:
+            self._json({"error": str(exc)}, 503)
         except ValueError as exc:
             self._json({"error": str(exc)}, 400)
         except Exception as exc:

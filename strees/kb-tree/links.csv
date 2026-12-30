@@ -1,0 +1,5 @@
+﻿term,target
+顶层容器,strees/kb-tree/containers
+节点形态,strees/kb-tree/nodes
+检索入口,strees/kb-tree/retrieval
+问答写回,strees/kb-tree/qa-writeback
