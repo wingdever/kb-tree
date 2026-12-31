@@ -1,5 +1,6 @@
 {
   "parent": "gtrees/engineered-artifacts/computing/software",
   "relation": "instance-of",
-  "reason": "产品免费额度逐家展开在软件概念下会形成冗余目录"
+  "reason": "产品免费额度逐家展开在软件概念下会形成冗余目录",
+  "split_from": "tables/software-products"
 }

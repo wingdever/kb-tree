@@ -230,6 +230,18 @@ def read_object(node_dir: Path) -> dict | None:
         return None
 
 
+def read_lineage(node_dir: Path) -> dict | None:
+    """Read a root's lineage.json; split_from declares a table split out of a parent table."""
+    path = node_dir / "lineage.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def read_child_orders(node_dir: Path) -> dict[str, int | float]:
     """Read a parent directory's children.csv: child name -> declared order."""
     path = node_dir / "children.csv"
@@ -591,7 +603,7 @@ def node_files(node_dir: Path) -> list[Path]:
     md = node_md(node_dir)
     if md:
         files.append(md)
-    for name in ("questions.jsonl", "keywords.jsonl", "links.csv", "object.json", "children.csv", "tables.csv", "seeds.csv"):
+    for name in ("lineage.json", "questions.jsonl", "keywords.jsonl", "links.csv", "object.json", "children.csv", "tables.csv", "seeds.csv"):
         p = node_dir / name
         if p.exists():
             files.append(p)
@@ -624,6 +636,7 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
             order = orders_cache[parent].get(node_dir.name, DEFAULT_ORDER)
             tables = read_tables(node_dir)
             seeds = read_seeds(node_dir)
+            lineage = read_lineage(node_dir)
             lists = read_lists(node_dir)
             sections = parse_sections(body, start_line=body_start_line(text, body))
             sources = extract_sources(body, node_dir)
@@ -658,6 +671,7 @@ def iter_nodes(repo: Path, tree_roots: Iterable[str], review_path: Path) -> list
                 "order": order,
                 "tables": tables,
                 "seeds": seeds,
+                "lineage": lineage,
                 "volatility": volatility,
                 "review_after": review.get(path),
                 "body": body.strip(),
@@ -719,12 +733,32 @@ def build_graph(nodes: list[dict]) -> dict:
                 "status": "resolved",
                 "cross_tree": _tree_of(node["path"]) != _tree_of(target),
             })
+    lineage_edges = []
+    for node in nodes:
+        lineage = node.get("lineage") or {}
+        split_from = lineage.get("split_from")
+        if not isinstance(split_from, str) or not split_from.strip():
+            continue
+        target = split_from.strip()
+        base = {"source": node["path"], "relation": "split-from", "target": target}
+        if target == node["path"]:
+            unresolved.append({**base, "status": "self"})
+            continue
+        if target not in known:
+            unresolved.append({**base, "status": "missing"})
+            continue
+        lineage_edges.append({
+            **base,
+            "status": "resolved",
+            "reason": lineage.get("reason", ""),
+        })
     return {
         "nodes": {
             path: {"out": sorted(out[path]), "in": sorted(inc[path])}
             for path in sorted(known)
         },
         "edges": edges,
+        "lineage_edges": lineage_edges,
         "unresolved_edges": unresolved,
     }
 
@@ -928,6 +962,12 @@ def build_index(
                     "\n".join(node["sources"]),
                 ),
             )
+        db.execute("create table lineage (source text, relation text, target text, reason text, status text)")
+        for edge in graph["lineage_edges"]:
+            db.execute(
+                "insert into lineage (source, relation, target, reason, status) values (?, ?, ?, ?, ?)",
+                (edge["source"], edge["relation"], edge["target"], edge.get("reason", ""), edge["status"]),
+            )
         db.execute("create table meta (key text primary key, value text)")
         for key, value in {
             "source_hash": digest,
@@ -946,6 +986,7 @@ def build_index(
         "node_count": len(nodes),
         "trees": list(tree_roots),
         "edges": len(graph["edges"]),
+        "lineage_edges": len(graph["lineage_edges"]),
         "unresolved_edges": len(graph["unresolved_edges"]),
         "aliases": len(aliases),
         "scenario_count": len(scenario_doc["scenarios"]),
@@ -1005,11 +1046,17 @@ def verify_index(
     tree_paths = [n["path"] for n in iter_tree_nodes(trees_doc.get("roots", []))]
     if len(tree_paths) != len(nodes) or set(tree_paths) != indexed:
         errors.append("树结构索引节点集合与 nodes.jsonl 不一致")
+    graph = json.loads((index_dir / "graph.json").read_text(encoding="utf-8"))
+    if manifest.get("lineage_edges") != len(graph.get("lineage_edges", [])):
+        errors.append("manifest 子表关系数与 graph.json 不一致")
     db = sqlite3.connect(index_dir / "fts.sqlite")
     try:
         count = db.execute("select count(*) from nodes_fts").fetchone()[0]
         if count != len(nodes):
             errors.append(f"FTS 行数 {count} != nodes {len(nodes)}")
+        lineage_count = db.execute("select count(*) from lineage").fetchone()[0]
+        if lineage_count != len(graph.get("lineage_edges", [])):
+            errors.append(f"lineage 表行数 {lineage_count} != 子表关系数 {len(graph.get('lineage_edges', []))}")
     finally:
         db.close()
     return {"ok": not errors, "errors": errors, "node_count": len(nodes), "source_hash": expected}
