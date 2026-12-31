@@ -2,3 +2,4 @@
 {"q": "CodeBuddy Free 的 CLI 和 SDK 能不能接？", "section": "接入方式"}
 {"q": "CodeBuddy 免费版为什么有两个额度口径？", "section": "限制与风险"}
 {"q": "CodeBuddy Free 适合做生产后端吗？", "section": "适合谁"}
+{"q": "你这里的codebuddy free似乎是错误的信息。因为正确的话就codebuddy和workbuddy共用额度，然后是每日签到可以获得100积分。", "section": "口径更正：共用积分池与每日签到", "aliases": ["CodeBuddy 每日签到 100 积分", "CodeBuddy WorkBuddy 共用额度", "CodeBuddy 30 积分活跃日 旧口径"]}

@@ -1,0 +1,8 @@
+{
+  "realm": "material",
+  "kind": "thing",
+  "generality": "particular",
+  "canonical": "Trae Agent",
+  "volatility": "high",
+  "verify": "官方仓库与版本发布"
+}
