@@ -1,0 +1,5 @@
+{"q": "你知道open code吗？", "section": "产品形态", "aliases": ["OpenCode 是什么", "open code", "opencode", "开源 AI 编程 Agent"]}
+{"q": "OpenCode 有哪些客户端入口和安装方式？", "section": "产品形态"}
+{"q": "OpenCode 开源免费，但模型要花钱吗？", "section": "来源与许可", "aliases": ["OpenCode 收费", "OpenCode 免费模型"]}
+{"q": "OpenCode 怎么接模型、MCP 和自定义配置？", "section": "外部接入方式", "aliases": ["opencode.json", "OpenCode 配置"]}
+{"q": "OpenCode 的权限规则怎么生效？", "section": "权限与执行边界", "aliases": ["OpenCode permissions", "OpenCode 安全"]}
