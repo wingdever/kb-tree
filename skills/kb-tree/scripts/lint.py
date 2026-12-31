@@ -607,6 +607,16 @@ def check_lineage(root):
         for alt in alts:
             if not isinstance(alt, str) or not os.path.isdir(os.path.normpath(os.path.join(base, alt))):
                 err(fp, f"lineage.json alternatives 目录不存在: {alt}")
+    split_from = data.get("split_from")
+    if split_from is not None:
+        if not isinstance(split_from, str) or not split_from.strip():
+            err(fp, "lineage.json split_from 应为非空字符串")
+        elif os.path.isabs(split_from):
+            err(fp, f"lineage.json split_from 应为相对仓库根的路径: {split_from}")
+        elif not os.path.isdir(os.path.normpath(os.path.join(base, split_from))):
+            err(fp, f"lineage.json split_from 目录不存在: {split_from}")
+        elif os.path.normpath(os.path.join(base, split_from)) == os.path.normpath(os.path.abspath(root)):
+            err(fp, "lineage.json split_from 不能指向自身")
     return 1
 
 

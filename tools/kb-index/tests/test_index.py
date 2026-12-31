@@ -362,6 +362,61 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(len(configs), 1)
             self.assertTrue(any("不在任何 include 子树内" in e for e in errors))
 
+    def test_lineage_split_from_is_indexed_and_searchable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.make_repo(repo)
+            lineage = {
+                "parent": "trees/demo/demo",
+                "relation": "instance-of",
+                "reason": "演示子表从母表独立",
+                "split_from": "trees/demo/demo",
+            }
+            (repo / "trees/demo/agent/lineage.json").write_text(
+                json.dumps(lineage, ensure_ascii=False), encoding="utf-8"
+            )
+            index = repo / "index"
+            manifest = ki.build_index(
+                repo=repo,
+                tree_roots=["trees/demo"],
+                index_dir=index,
+                review_path=repo / "review.json",
+                aliases_path=repo / "aliases.csv",
+            )
+            self.assertEqual(manifest["edges"], 1)
+            self.assertEqual(manifest["lineage_edges"], 1)
+            graph = json.loads((index / "graph.json").read_text(encoding="utf-8"))
+            self.assertEqual(graph["lineage_edges"], [{
+                "source": "trees/demo/agent",
+                "relation": "split-from",
+                "target": "trees/demo/demo",
+                "status": "resolved",
+                "reason": "演示子表从母表独立",
+            }])
+            nodes = {
+                json.loads(line)["path"]: json.loads(line)
+                for line in (index / "nodes.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
+            self.assertEqual(nodes["trees/demo/agent"]["lineage"]["split_from"], "trees/demo/demo")
+            self.assertIsNone(nodes["trees/demo/demo"]["lineage"])
+            import sqlite3
+            db = sqlite3.connect(index / "fts.sqlite")
+            try:
+                rows = db.execute("select source, relation, target from lineage").fetchall()
+            finally:
+                db.close()
+            self.assertEqual(rows, [("trees/demo/agent", "split-from", "trees/demo/demo")])
+            self.assertTrue(ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")["ok"])
+            found = ki.search_index("Agent 是能观察", top=5, index_dir=index, expand=True)
+            self.assertTrue(any(x["path"] == "trees/demo/demo" and x["via"] == "lineage" for x in found))
+
+            lineage["reason"] = "改动后应触发索引过期"
+            (repo / "trees/demo/agent/lineage.json").write_text(
+                json.dumps(lineage, ensure_ascii=False), encoding="utf-8"
+            )
+            self.assertFalse(ki.verify_index(repo, ["trees/demo"], index, repo / "review.json", repo / "aliases.csv")["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

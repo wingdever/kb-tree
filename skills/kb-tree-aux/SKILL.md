@@ -43,9 +43,9 @@ description: kb-tree 节点的附属夹具规范：questions.jsonl、keywords.js
 
 ## 附属根来源 lineage.json
 
-树与表作为顶层根另立时，根目录可放一份 `lineage.json` 登记类属来源。巡检会校验字段完整性、`relation` 枚举与 `parent` 目录存在性。
+树与表作为顶层根另立时，根目录可放一份 `lineage.json` 登记类属来源。巡检会校验字段完整性、`relation` 枚举、`parent` 目录存在性，以及可选 `split_from` 的路径有效性。
 
-字段为 `parent`（相对仓库根的知识节点目录）、`relation`（`is-a` / `instance-of` / `aspect-of`）、`reason`（另立根而非挂在父下的理由），可选 `alternatives` 数组记录次归属。它只作类属坐标，不参与场景闭包、词项链接与索引传播，也不改变正文自足与目录层级。
+字段为 `parent`（相对仓库根的知识节点目录）、`relation`（`is-a` / `instance-of` / `aspect-of`）、`reason`（另立根而非挂在父下的理由），可选 `alternatives` 数组记录次归属，可选 `split_from`（相对仓库根的母表目录）声明本表是从母表独立出的内容。类属坐标不参与场景闭包、词项链接，也不改变正文自足与目录层级；`split_from` 由索引构建器写入 `nodes.jsonl` 的 `lineage`、`graph.json` 的 `lineage_edges` 与 `fts.sqlite` 的 `lineage` 表，并参与检索时的父子表一跳扩展。
 
 ## 附属次序 children.csv
 

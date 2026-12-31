@@ -4,4 +4,4 @@
 {"q": "免费 Coding Agent 有哪些共同限制？", "section": "共同限制"}
 {"q": "哪些 Coding Agent 看起来免费其实不算？", "section": "边界与排除"}
 {"q": "你知道还有哪些提供免费额度的agent或者是API token吗？", "section": "清单", "aliases": ["免费额度 Agent 清单", "免费 API token", "免费额度 模型 API"]}
-{"q": "你这里的codebuddy free似乎是错误的信息。因为正确的话就codebuddy和workbuddy共用额度，然后是每日签到可以获得100积分。", "section": "口径更正：CodeBuddy Free 与每日签到", "aliases": ["CodeBuddy 签到 100", "CodeBuddy WorkBuddy 共用"]}
+{"q": "清单里 CodeBuddy Free 的免费额度和签到积分应如何理解？", "section": "口径更正：CodeBuddy Free 与每日签到", "aliases": ["CodeBuddy 签到 100", "CodeBuddy WorkBuddy 共用"]}

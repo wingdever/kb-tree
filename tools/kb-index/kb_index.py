@@ -1218,6 +1218,17 @@ def search_index(
                 if neighbor not in merged and neighbor in nodes:
                     merged[neighbor] = max(merged[neighbor], score * 0.35)
                     via[neighbor] = "graph"
+        for edge in graph.get("lineage_edges", []):
+            if edge.get("status") != "resolved":
+                continue
+            src, dst = edge["source"], edge["target"]
+            for anchor, neighbor in ((src, dst), (dst, src)):
+                if anchor not in merged or neighbor in merged or neighbor not in nodes:
+                    continue
+                if strict and scenario_nodes is not None and (anchor not in scenario_nodes or neighbor not in scenario_nodes):
+                    continue
+                merged[neighbor] = max(merged[neighbor], merged[anchor] * 0.35)
+                via[neighbor] = "lineage"
     ordered = sorted(merged.items(), key=lambda x: (-x[1], x[0]))
     if scenario_nodes is not None:
         if strict:
