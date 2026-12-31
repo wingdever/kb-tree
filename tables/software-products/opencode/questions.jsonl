@@ -5,3 +5,4 @@
 {"q": "OpenCode 的权限规则怎么生效？", "section": "权限与执行边界", "aliases": ["OpenCode permissions", "OpenCode 安全"]}
 {"q": "你知道open code的10美元订阅吗？", "section": "OpenCode Go 订阅（$10/月）", "aliases": ["OpenCode Go", "OpenCode 10 美元", "OpenCode Go 额度", "OpenCode Go Plus"]}
 {"q": "据说这个10美元额度能够拿到100美元额度的Deepseek。", "section": "Go 中的 DeepSeek 额度与启用条件", "aliases": ["OpenCode Go DeepSeek", "DeepSeek V4.1 Flash 1214 100美元", "OpenCode Go 怎么启用 DeepSeek"]}
+{"q": "opencode相当于deepseek官方价格的1/10，还有更便宜的方案吗？", "section": "Go 中的 DeepSeek 额度与启用条件"}

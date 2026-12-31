@@ -7,3 +7,5 @@
 {"q": "C 端 coding agent 的免费额度有哪些？", "section": "C 端 Coding Agent"}
 {"q": "你知道还有哪些提供免费额度的agent或者是API token吗？", "section": "C 端 Coding Agent", "aliases": ["免费 Agent 与 API token", "免费额度 清单"]}
 {"q": "只看国内可以呃只看大陆可以访问了有哪些免费额度。", "section": "大陆可直连的免费额度", "aliases": ["大陆可访问 免费额度", "国内 Agent 免费额度", "国内 API token 免费额度"]}
+{"q": "除了opencode订阅还有哪些量大管饱的token获取方式？", "section": "大陆可直连的免费额度"}
+{"q": "opencode相当于deepseek官方价格的1/10，还有更便宜的方案吗？", "section": "大陆可直连的免费额度"}

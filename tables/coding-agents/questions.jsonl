@@ -5,3 +5,4 @@
 {"q": "哪些 Coding Agent 看起来免费其实不算？", "section": "边界与排除"}
 {"q": "你知道还有哪些提供免费额度的agent或者是API token吗？", "section": "清单", "aliases": ["免费额度 Agent 清单", "免费 API token", "免费额度 模型 API"]}
 {"q": "清单里 CodeBuddy Free 的免费额度和签到积分应如何理解？", "section": "口径更正：CodeBuddy Free 与每日签到", "aliases": ["CodeBuddy 签到 100", "CodeBuddy WorkBuddy 共用"]}
+{"q": "除了opencode订阅还有哪些量大管饱的token获取方式？", "section": "清单"}
